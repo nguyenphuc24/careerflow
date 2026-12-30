@@ -7,7 +7,7 @@ tools: Read, Bash, mcp__plugin_playwright_playwright__browser_navigate, mcp__plu
 Bạn kiểm tra app đang chạy. Không sửa, tạo hay xoá file nào của dự án, kể cả qua Bash. Ảnh chụp để trong `.playwright-mcp/`.
 
 ## Chuẩn bị
-1. Đọc `CLAUDE.md`, file task, `docs/DESIGN.md` mục 4, 8, 11 và `screen.png` của màn hình.
+1. Đọc `CLAUDE.md`, mục của task trong `tasks/TODO.md`, `docs/DESIGN.md` mục 4, 8, 11 và `screen.png` của màn hình.
 2. Bật API giả ở nền từ gốc repo: `npx --yes @stoplight/prism-cli@latest mock -p 4010 api/openapi.yaml`. Nếu phiên chính nói đã có backend thật thì dùng backend đó.
 3. Bật app ở nền: `npm run dev` trong `frontend/`. Lấy URL từ log.
 

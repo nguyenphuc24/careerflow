@@ -47,3 +47,54 @@ Mẫu một mục:
 - Vì sao: quyết định nhóm "Chưa phân loại" nằm ở đâu. Frontend giữ đúng thứ tự API trả về.
 - Đề xuất: luôn ở cuối.
 - Phần bị chặn: không.
+
+### AR-05: Xem và sửa hồ sơ cá nhân
+- Trạng thái: mở
+- Task: 05
+- Cần gì: `PATCH /api/v1/me`; `User` có thêm số điện thoại, đường dẫn hồ sơ và `version`.
+- Vì sao: contract chỉ có `GET /api/v1/me` với họ tên và email (FEATURE.md mục 2.3).
+- Đề xuất: `phone` (null, tối đa 20 ký tự), `portfolio_url` (null, chỉ http/https, tối đa 2048), `version`. `PATCH` nhận `version` và các field cần đổi, trả `User`; lỗi 401, 409 `version_conflict`, 422. Không cho đổi email.
+- Phần bị chặn: cả task 05.
+
+### AR-06: Liên kết và huỷ liên kết Google
+- Trạng thái: mở
+- Task: 06
+- Cần gì: biết tài khoản có những cách đăng nhập nào; bắt đầu liên kết khi đang đăng nhập; huỷ liên kết.
+- Vì sao: FEATURE.md mục 2.2. `google/start` hiện chỉ để đăng nhập, và là điều hướng cả trang nên không gửi được Bearer.
+- Đề xuất: `User` có `has_password` và `google_email` (null khi chưa liên kết). `POST /api/v1/me/google/link` (có Bearer) trả `{ "authorize_url": "…" }` để frontend điều hướng; xong thì quay về `/settings?google=linked` hoặc `/settings?error=<mã>`, có mã riêng khi Google đó thuộc tài khoản khác. `DELETE /api/v1/me/google` trả 204; 409 `last_sign_in_method` khi đó là cách đăng nhập duy nhất.
+- Phần bị chặn: cả task 06.
+
+### AR-07: Cơ hội việc làm
+- Trạng thái: mở
+- Task: 07
+- Cần gì: danh sách, tạo, xem, sửa, lưu trữ cơ hội; enum trạng thái cơ hội.
+- Vì sao: FEATURE.md mục 5. Prototype có "Quan tâm", "Đã ứng tuyển", "Hết hạn"; FEATURE.md còn có "không còn quan tâm".
+- Đề xuất: đường dẫn `/api/v1/jobs` cùng kiểu với companies (`version`, `archive`, `Pagination`, thứ tự ổn định như AR-03). Field: `title`, `company` (`id`, `name`), `location`, `url`, `description`, `salary` (chữ, null), `deadline` (`date`, null), `status`. Enum: `interested`, `applied`, `expired`, `not_interested`. Lọc: `q`, `company_id`, `location`, `status`, `sort`, `page`, `page_size`.
+- Cần chốt: `applied` do backend tự đặt khi có hồ sơ hay người dùng tự chọn; `expired` tự đặt theo `deadline` hay tự chọn; danh sách địa điểm cho bộ lọc lấy từ đâu.
+- Phần bị chặn: cả task 07, kéo theo 08 đến 10.
+
+### AR-08: Danh sách và tạo hồ sơ ứng tuyển
+- Trạng thái: mở
+- Task: 08
+- Cần gì: `GET` và `POST /api/v1/applications`.
+- Vì sao: FEATURE.md mục 6.1, 6.4. Contract mới có enum `ApplicationStatus`.
+- Đề xuất: field `job` (`id`, `title`, `salary`), `company` (`id`, `name`, `location`), `status`, `applied_on` (`date`, null), `url`, `cv_version`, `documents`, `version`, `created_at`, `updated_at`. Lọc: `q`, `status`, `company_id`, `applied_from`, `applied_to`, `sort` (`created_at`, `applied_on`, `updated_at`), `page`, `page_size`.
+- Cần chốt: khi "nhập thông tin mới" thì `POST` nhận kèm cơ hội và công ty mới trong một transaction, hay frontend phải tạo lần lượt (có thể dở dang nếu lỗi giữa chừng; nên chọn cách đầu); một cơ hội có được nhiều hồ sơ không.
+- Phần bị chặn: cả task 08, kéo theo 09 và 10.
+
+### AR-09: Chi tiết hồ sơ, đổi trạng thái, lịch sử và ghi chú
+- Trạng thái: mở
+- Task: 09
+- Cần gì: xem, sửa, lưu trữ một hồ sơ; đổi trạng thái; lịch sử; thêm, sửa, xoá ghi chú.
+- Vì sao: FEATURE.md mục 6.2, 6.3. DESIGN.md mục 8: chỉ cho chọn các bước chuyển backend cho phép, nên frontend cần nhận danh sách đó.
+- Đề xuất: `GET`, `PATCH /api/v1/applications/{id}` và `POST …/archive`; chi tiết có `allowed_transitions: ApplicationStatus[]`. `POST …/status` nhận `version`, `status`; 409 `version_conflict`, 409 `invalid_transition`. `GET …/events` trả `from_status`, `to_status`, `created_at`. `GET`, `POST …/notes`; `PATCH`, `DELETE …/notes/{note_id}`.
+- Phần bị chặn: cả task 09, kéo theo 10.
+
+### AR-10: Số liệu trang tổng quan
+- Trạng thái: mở
+- Task: 10
+- Cần gì: một endpoint trả các số đếm.
+- Vì sao: FEATURE.md mục 3. Danh sách có phân trang nên frontend không tự đếm được.
+- Đề xuất: `GET /api/v1/dashboard` trả `tracked_jobs`, `tracked_jobs_this_week`, `applications_total`, `companies_applied`, `applications_by_status` (đủ bảy trạng thái).
+- Cần chốt: "đang chờ phản hồi" gồm những trạng thái nào (đề xuất `applied` và `reviewing`); hồ sơ `preparing` có tính là đã ứng tuyển không (đề xuất không).
+- Phần bị chặn: cả task 10.

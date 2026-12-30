@@ -17,7 +17,8 @@ Không lách qua Bash để sửa `backend/`, `migrations/`, `api/` hoặc đọ
 | Giao diện, token, component, hành vi, điều cấm | `docs/DESIGN.md` |
 | Bố cục từng màn hình | `docs/prototype/<màn hình>/screen.png`, `code.html` |
 | Endpoint, kiểu dữ liệu, mã lỗi | `api/openapi.yaml` |
-| Đang làm tới đâu | `docs/STATE.md`, `tasks/` |
+| Task cần làm (chi tiết) | `tasks/TODO.md` |
+| Đang làm tới đâu, task đã xong | `docs/STATE.md`, `tasks/DONE.md` |
 | Lộ trình chung | `PLAN.md` |
 
 Khi tài liệu mâu thuẫn: theo thứ tự ở `docs/DESIGN.md` mục 0. Vẫn chưa rõ thì hỏi.
@@ -31,12 +32,12 @@ Khi tài liệu mâu thuẫn: theo thứ tự ở `docs/DESIGN.md` mục 0. Vẫ
 ## Cách viết code
 - Thay đổi nhỏ nhất đáp ứng đủ task; dùng lại thứ có sẵn trước khi viết mới.
 - Không thêm dependency ngoài `docs/DESIGN.md` mục 1 nếu task không ghi.
-- Commit theo task: reviewer và tester đều PASS, đã cập nhật STATE.md và file task thì phiên chính tạo đúng một commit cho task đó, dạng `feat(frontend): <nội dung> (task NN)`. Chỉ stage file thuộc task. Task chưa PASS thì không commit; subagent không commit; không push khi chưa được yêu cầu.
+- Commit theo lượt: mọi task ở "Lượt này" trong `tasks/TODO.md` đã PASS thì phiên chính tạo một commit chung, dạng `feat(frontend): <nội dung> (task NN-MM)`. Chỉ stage file thuộc lượt đó. Lượt còn task chưa PASS thì chưa commit; task viết thêm giữa chừng để "Lượt sau". Subagent không commit; không push khi chưa được yêu cầu.
 
 ## Định nghĩa hoàn thành
-1. Đạt mọi tiêu chí trong file task và `docs/DESIGN.md` mục 11.
+1. Đạt mọi tiêu chí của task trong `tasks/TODO.md` và `docs/DESIGN.md` mục 11.
 2. `npm run typecheck` và `npm run lint` trong `frontend/` không lỗi.
 3. Reviewer và tester đều PASS.
-4. `docs/STATE.md` và trạng thái trong file task đã cập nhật.
+4. Task đã chuyển từ `tasks/TODO.md` sang một dòng trong `tasks/DONE.md`; `docs/STATE.md` đã cập nhật.
 
-Chạy task tiếp theo: `/next-task`.
+Chạy lượt task tiếp theo: `/next-task`.

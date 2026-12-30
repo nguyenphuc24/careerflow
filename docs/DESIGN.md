@@ -86,6 +86,8 @@ Số, ngày, lương luôn dùng `tabular-nums`.
 | StatusPill | pill viền, nền card, chấm 6px + nhãn tiếng Việt |
 | StatCard | nhãn + icon trên; số lớn + ghi chú dưới |
 | Pagination | Trước / số trang / Sau |
+| KanbanColumn | nền subtle, viền, radius lg, padding 12px, rộng tối thiểu 264px, cao tối thiểu 440px; đầu cột: nhãn + số đếm + nút thêm. Đang nhận thẻ: viền primary, nền primary-soft |
+| KanbanCard | nền card, viền, radius lg, padding 14px, gap 12px; vị trí, avatar chữ vuông 20px + công ty, ngày ứng tuyển, menu `more_horiz`. Đang kéo: mờ 50% |
 | EmptyState, Skeleton, ErrorState | icon, một câu, một nút hành động |
 | Dialog, Toast | shadow chỉ dùng cho lớp nổi |
 
@@ -116,6 +118,11 @@ Avatar chữ: chọn 1 trong 5 cặp màu soft theo hash của company id.
 
 Phần MVP của dashboard chưa gồm phỏng vấn và công việc (Release 2): ẩn hai khối đó.
 
+`/applications` mở mặc định ở chế độ Phân loại (bảng kanban, `screen.png`); khung chi tiết ở `screen-detail.png`. Khác prototype:
+- Đủ bảy cột theo thứ tự và nhãn ở mục 6. Cột "Đã lưu" của prototype chính là `preparing`, nhãn "Chuẩn bị ứng tuyển".
+- Ẩn phần Release 2: nút "Thêm lịch phỏng vấn", thông tin vòng phỏng vấn trên thẻ, tab "Công việc".
+- Bỏ tab "Liên hệ" vì không có trong FEATURE.md. Nút "Xóa" là "Lưu trữ".
+
 ## 8. Hành vi bắt buộc
 - Mỗi màn hình có đủ: loading, rỗng, lỗi, có dữ liệu. Prototype chỉ vẽ trạng thái có dữ liệu.
 - Nút submit khóa khi đang gửi. Xóa/lưu trữ phải xác nhận.
@@ -123,6 +130,8 @@ Phần MVP của dashboard chưa gồm phỏng vấn và công việc (Release 2
 - Phiên hết hạn: về /login, sau đó quay lại trang cũ.
 - Lỗi 409 (dữ liệu đã đổi): báo và tải lại.
 - Trạng thái chỉ cho chọn các bước chuyển backend cho phép.
+- Kéo thả trên bảng kanban: dùng sự kiện kéo thả có sẵn của trình duyệt, không thêm thư viện. Chỉ cột được phép mới nhận thẻ. Thẻ sang cột mới ngay khi thả; backend từ chối thì về cột cũ kèm thông báo.
+- Mọi thao tác kéo phải có cách làm tương đương bằng bàn phím và cảm ứng: menu "Chuyển sang" trên thẻ.
 - Chuyển động 150ms ease-out. Có focus ring; nút chỉ có icon phải có `aria-label`.
 
 ## 9. Giọng văn

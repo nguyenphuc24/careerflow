@@ -65,6 +65,7 @@ NextOffer giúp người dùng tổ chức và theo dõi quá trình tìm kiếm
 - Người dùng có thể cập nhật trạng thái của từng hồ sơ theo tiến trình tuyển dụng.
 - Các trạng thái có thể bao gồm: chuẩn bị ứng tuyển, đã ứng tuyển, đang xem xét, phỏng vấn, nhận đề nghị, bị từ chối hoặc đã rút hồ sơ.
 - Người dùng có thể xem trạng thái hiện tại của từng hồ sơ.
+- Người dùng có thể xem hồ sơ dạng bảng, mỗi trạng thái một cột, và kéo thẻ hồ sơ sang cột khác để đổi trạng thái.
 - Người dùng có thể xem lại các lần thay đổi trạng thái trước đó.
 
 ### 6.3. Ghi chú hồ sơ

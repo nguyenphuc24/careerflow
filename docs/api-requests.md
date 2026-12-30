@@ -77,18 +77,19 @@ Mẫu một mục:
 - Trạng thái: mở
 - Task: 08
 - Cần gì: `GET` và `POST /api/v1/applications`.
-- Vì sao: FEATURE.md mục 6.1, 6.4. Contract mới có enum `ApplicationStatus`.
-- Đề xuất: field `job` (`id`, `title`, `salary`), `company` (`id`, `name`, `location`), `status`, `applied_on` (`date`, null), `url`, `cv_version`, `documents`, `version`, `created_at`, `updated_at`. Lọc: `q`, `status`, `company_id`, `applied_from`, `applied_to`, `sort` (`created_at`, `applied_on`, `updated_at`), `page`, `page_size`.
-- Cần chốt: khi "nhập thông tin mới" thì `POST` nhận kèm cơ hội và công ty mới trong một transaction, hay frontend phải tạo lần lượt (có thể dở dang nếu lỗi giữa chừng; nên chọn cách đầu); một cơ hội có được nhiều hồ sơ không.
-- Phần bị chặn: cả task 08, kéo theo 09 và 10.
+- Vì sao: FEATURE.md mục 6.1, 6.2, 6.4. Contract mới có enum `ApplicationStatus`. Bảng kanban gọi danh sách một lần cho mỗi trạng thái (7 request) và lấy số đếm từ `total_items`; khi kéo thẻ phải biết ngay cột nào được nhận, nên từng hồ sơ trong danh sách cần `allowed_transitions` và `version`.
+- Đề xuất: field `job` (`id`, `title`, `salary`), `company` (`id`, `name`, `location`), `status`, `applied_on` (`date`, null), `url`, `cv_version`, `documents`, `allowed_transitions` (`ApplicationStatus[]`), `version`, `created_at`, `updated_at`. `POST` nhận `status` ban đầu, mặc định `preparing`. Lọc: `q`, `status`, `company_id`, `applied_from`, `applied_to`, `sort` (`created_at`, `applied_on`, `updated_at`), `page`, `page_size`.
+- Cần chốt: khi "nhập thông tin mới" thì `POST` nhận kèm cơ hội và công ty mới trong một transaction, hay frontend phải tạo lần lượt (có thể dở dang nếu lỗi giữa chừng; nên chọn cách đầu); một cơ hội có được nhiều hồ sơ không; tạo hồ sơ với trạng thái ban đầu nào thì được (đề xuất cả bảy: nút thêm có ở mọi cột, và người dùng có thể nhập lại hồ sơ đã nộp từ trước).
+- Phần bị chặn: cả task 08, kéo theo 09, 10 và 12.
 
 ### AR-09: Chi tiết hồ sơ, đổi trạng thái, lịch sử và ghi chú
 - Trạng thái: mở
-- Task: 09
+- Task: 09, 12
 - Cần gì: xem, sửa, lưu trữ một hồ sơ; đổi trạng thái; lịch sử; thêm, sửa, xoá ghi chú.
 - Vì sao: FEATURE.md mục 6.2, 6.3. DESIGN.md mục 8: chỉ cho chọn các bước chuyển backend cho phép, nên frontend cần nhận danh sách đó.
 - Đề xuất: `GET`, `PATCH /api/v1/applications/{id}` và `POST …/archive`; chi tiết có `allowed_transitions: ApplicationStatus[]`. `POST …/status` nhận `version`, `status`; 409 `version_conflict`, 409 `invalid_transition`. `GET …/events` trả `from_status`, `to_status`, `created_at`. `GET`, `POST …/notes`; `PATCH`, `DELETE …/notes/{note_id}`.
-- Phần bị chặn: cả task 09, kéo theo 10.
+- Cần chốt: luật chuyển trạng thái, gồm có cho chuyển ngược không (đề xuất có, ví dụ `interview` về `reviewing`, và mở lại được `rejected`, `withdrawn`: kéo thả dễ thả nhầm cột, chỉ cho đi tới thì không sửa lại được; lịch sử vẫn ghi đủ từng lần chuyển).
+- Phần bị chặn: cả task 09 và 12, kéo theo 10.
 
 ### AR-10: Số liệu trang tổng quan
 - Trạng thái: mở

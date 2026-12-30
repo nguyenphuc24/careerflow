@@ -26,7 +26,7 @@ Phụ thuộc: <số task hoặc "không có">
 
 ## Lượt sau
 
-Task 05 đến 10 chờ contract; task 11 làm được ngay. Endpoint ghi ở đây là đề xuất trong `docs/api-requests.md`; khi làm thì theo `api/openapi.yaml`.
+Task 05 đến 10 và 12 chờ contract; task 11 làm được ngay. Endpoint ghi ở đây là đề xuất trong `docs/api-requests.md`; khi làm thì theo `api/openapi.yaml`.
 
 ### 05: Sửa hồ sơ cá nhân
 Trạng thái: blocked (AR-05)
@@ -129,33 +129,38 @@ Phụ thuộc: 07
 **Tài liệu cần đọc**
 - `docs/FEATURE.md` mục 6.1, 6.4, 11
 - `docs/DESIGN.md` mục 3, 5 đến 11
-- `docs/prototype/applications/` (bảng và chế độ Phân loại)
+- `docs/prototype/applications/` (`screen.png` là chế độ Phân loại; chế độ Danh sách xem trong `code.html`)
 
 **Endpoint**
 - `GET`, `POST /api/v1/applications` (AR-08)
 - `GET /api/v1/jobs`, `GET /api/v1/jobs/{job_id}`
 
 **Phạm vi**
-- `/applications`: chế độ Danh sách và Phân loại; tìm theo công ty hoặc vị trí; lọc trạng thái, khoảng ngày ứng tuyển, công ty; sắp xếp theo ngày tạo, ngày ứng tuyển, cập nhật gần nhất; phân trang. Tất cả nằm trên URL.
+- `/applications`: chế độ Phân loại (mặc định) và Danh sách; tìm theo công ty hoặc vị trí; lọc trạng thái, khoảng ngày ứng tuyển, công ty; sắp xếp theo ngày tạo, ngày ứng tuyển, cập nhật gần nhất. Tất cả nằm trên URL.
+- Phân loại là bảng kanban bảy cột theo DESIGN.md mục 5 đến 7. Mỗi cột gọi `GET /api/v1/applications` riêng với `status` của cột và các bộ lọc đang chọn; số đếm lấy từ `total_items`; còn hồ sơ thì có nút "Xem thêm" ở cuối cột. Đang lọc một trạng thái thì chỉ hiện cột đó.
+- Danh sách là bảng có phân trang; số trang nằm trên URL.
+- Nút thêm ở đầu cột mở dialog tạo hồ sơ với trạng thái của cột đó; "Tạo hồ sơ mới" dùng `preparing`.
 - `src/lib/status.ts` theo DESIGN.md mục 6, dùng chung với StatusPill.
 - Dialog tạo hồ sơ: chọn một cơ hội đã lưu, hoặc nhập mới; ngày ứng tuyển, đường dẫn, phiên bản CV, tài liệu đã dùng. `?new=1&job_id=…` mở sẵn dialog với cơ hội đó.
 
 **Khác biệt được phép so với prototype**
 - Bỏ cột ô chọn: không có thao tác hàng loạt trong FEATURE.md.
-- Lọc được đủ bảy trạng thái; prototype chỉ vẽ bốn.
-- Phân loại chỉ nhóm trong trang hiện tại, không ghi tổng số của nhóm.
+- Lọc được đủ bảy trạng thái và có bảy cột; prototype vẽ bốn tab và năm cột. Các khác biệt khác ở DESIGN.md mục 7.
+- Thẻ chưa kéo được, chưa có menu và chưa mở chi tiết (task 09, 12).
 
 **Ngoài phạm vi**
-Chi tiết, đổi trạng thái, lịch sử và ghi chú (task 09); tải file CV lên.
+Chi tiết, đổi trạng thái, lịch sử và ghi chú (task 09); kéo thả (task 12); tải file CV lên.
 
 **Tiêu chí xong**
 - [ ] Hai chế độ hiện đúng dữ liệu; tải lại hoặc Back giữ nguyên bộ lọc. Khoảng ngày ngược bị chặn kèm thông báo.
+- [ ] Số đếm của cột đúng `total_items` kể cả khi chưa tải hết; "Xem thêm" không lặp hồ sơ; một cột lỗi thì các cột khác vẫn hiện, cột lỗi có nút thử lại.
+- [ ] Nút thêm ở cột mở dialog đúng trạng thái; tạo xong thẻ nằm ở cột đó.
 - [ ] Từ `/companies` bấm "Xem hồ sơ liên quan" thì chỉ thấy hồ sơ của công ty đó.
 - [ ] Từ `/jobs` bấm "Tạo hồ sơ" thì dialog mở sẵn đúng cơ hội; tạo xong danh sách cập nhật. `job_id` không tồn tại có thông báo.
 - [ ] Đủ trạng thái đang tải, có dữ liệu, lỗi kèm thử lại, chưa có hồ sơ, lọc không thấy.
 - [ ] Nhãn và màu trạng thái chỉ khai báo ở `src/lib/status.ts`.
 - [ ] Body đúng contract, 422 cạnh field, bấm nhanh hai lần chỉ một request.
-- [ ] 1280×1024 khớp `applications/screen.png` trừ khác biệt được phép; 390px bảng cuộn trong khung, trang không cuộn ngang.
+- [ ] 1280×1024 khớp `applications/screen.png` trừ khác biệt được phép; 390px bảng và các cột cuộn trong khung, trang không cuộn ngang.
 
 ### 09: Chi tiết hồ sơ: trạng thái, lịch sử, ghi chú
 Trạng thái: blocked (AR-09)
@@ -164,13 +169,13 @@ Phụ thuộc: 08
 **Tài liệu cần đọc**
 - `docs/FEATURE.md` mục 6.2, 6.3, 11, 12
 - `docs/DESIGN.md` mục 5, 6, 8 đến 11
-- `docs/prototype/applications/` (khung chi tiết trong `code.html`)
+- `docs/prototype/applications/` (`screen-detail.png`)
 
 **Endpoint**
 - Chi tiết, sửa, đổi trạng thái, lịch sử, ghi chú, lưu trữ hồ sơ (AR-09)
 
 **Phạm vi**
-- Khung chi tiết mở từ danh sách và nằm trên URL, đóng lại thì danh sách giữ nguyên bộ lọc và vị trí.
+- Khung chi tiết là dialog ba phần như prototype: menu trái (Tổng quan, Công ty, Ghi chú, Tài liệu), nội dung, dòng thời gian. Mở từ thẻ kanban hoặc dòng trong danh sách, nằm trên URL; đóng lại thì chế độ xem, bộ lọc và vị trí giữ nguyên.
 - Sửa thông tin hồ sơ. Đổi trạng thái: chỉ cho chọn các bước backend trả về; danh sách phía sau cập nhật theo.
 - Lịch sử thay đổi trạng thái, mới nhất ở trên.
 - Nhiều ghi chú cho mỗi hồ sơ: thêm, sửa, xoá (có xác nhận).
@@ -178,9 +183,10 @@ Phụ thuộc: 08
 
 **Khác biệt được phép so với prototype**
 - Nhiều ghi chú thay cho một ô duy nhất, theo FEATURE.md mục 6.3.
+- Không có tab "Liên hệ" và "Công việc"; "Lưu trữ" thay cho "Xóa" (DESIGN.md mục 7).
 
 **Ngoài phạm vi**
-Lịch phỏng vấn, công việc, tự viết luật chuyển trạng thái ở frontend.
+Kéo thả (task 12), lịch phỏng vấn, công việc, tự viết luật chuyển trạng thái ở frontend.
 
 **Tiêu chí xong**
 - [ ] Mở thẳng URL chi tiết chạy được; Back đóng khung và giữ bộ lọc; hồ sơ không tồn tại có thông báo và đường quay lại.
@@ -188,7 +194,40 @@ Lịch phỏng vấn, công việc, tự viết luật chuyển trạng thái �
 - [ ] Đổi trạng thái xong, lịch sử và danh sách cùng cập nhật; 409 không ghi đè.
 - [ ] Ghi chú thêm, sửa, xoá đúng; đóng khung khi ghi chú chưa lưu thì hỏi lại. Nội dung hiện dạng chữ, không render HTML.
 - [ ] Focus ở trong khung, Esc đóng, focus trả về nút đã mở.
-- [ ] 1280×1024 khớp khung chi tiết trong prototype trừ khác biệt được phép; 390px không cuộn ngang.
+- [ ] 1280×1024 khớp `applications/screen-detail.png` trừ khác biệt được phép; 390px không cuộn ngang.
+
+### 12: Kéo thả thẻ hồ sơ trên bảng kanban
+Trạng thái: blocked (AR-08, AR-09)
+Phụ thuộc: 09
+
+**Tài liệu cần đọc**
+- `docs/FEATURE.md` mục 6.2
+- `docs/DESIGN.md` mục 5 đến 8, 11
+- `docs/prototype/applications/` (kéo thử trong `code.html`)
+
+**Endpoint**
+- `POST /api/v1/applications/{id}/status` (AR-09)
+- `allowed_transitions` và `version` trên từng hồ sơ của `GET /api/v1/applications` (AR-08)
+
+**Phạm vi**
+- Kéo thẻ sang cột khác để đổi trạng thái, theo DESIGN.md mục 8. Dùng lại lời gọi API đổi trạng thái của task 09.
+- Menu trên thẻ: "Xem chi tiết", "Chuyển sang" với các trạng thái được phép.
+- Đổi xong thì tải lại hai cột liên quan; vị trí trong cột theo cách sắp xếp đang chọn.
+
+**Khác biệt được phép so với prototype**
+- Cột không được phép thì không nhận thẻ; prototype cho thả vào mọi cột.
+
+**Ngoài phạm vi**
+Tự sắp thứ tự thẻ trong một cột, kéo nhiều thẻ, kéo bằng cảm ứng (dùng menu), thêm thư viện kéo thả.
+
+**Tiêu chí xong**
+- [ ] Thả vào cột được phép: thẻ sang cột mới ngay, số đếm hai cột đúng, gửi đúng một request có `version`; dòng thời gian có thêm một mục.
+- [ ] Khi đang kéo, cột được phép nổi bật; thả vào cột không được phép, cột cũ hoặc ra ngoài thì không gửi request.
+- [ ] 409 (`version_conflict`, `invalid_transition`), 404, 500 hoặc mất mạng: thẻ về cột cũ, có thông báo; 409 và 404 thì tải lại.
+- [ ] Thẻ đang gửi không kéo tiếp được.
+- [ ] Chỉ dùng bàn phím, hoặc ở 390px, vẫn đổi được trạng thái qua menu; kết quả được đọc cho trình đọc màn hình.
+- [ ] Thẻ ở trạng thái cuối không kéo được và menu nói rõ lý do.
+- [ ] 1280×1024 khớp `applications/screen.png` trừ khác biệt được phép; 390px trang không cuộn ngang.
 
 ### 10: Trang tổng quan
 Trạng thái: blocked (AR-10)

@@ -1,0 +1,808 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hồ sơ ứng tuyển — CareerFlow</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'status-pending': '#F59E0B',
+        'status-success': '#10B981',
+        'status-danger': '#EF4444',
+        'status-info': '#3B82F6',
+        'status-neutral': '#6B7280',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'info-container': '#EFF6FF',
+        'on-info-container': '#1E40AF',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF2FF',
+        'light-on-primary-container': '#1E3A8A',
+        'light-secondary': '#111827',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F3F4F6',
+        'light-on-secondary-container': '#1F2937',
+        'light-tertiary': '#0D9488',
+        'light-on-tertiary': '#1D1D1D',
+        'light-tertiary-container': '#F0FDFA',
+        'light-on-tertiary-container': '#115E59',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEF2F2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8F9FB',
+        'light-on-background': '#111827',
+        'light-surface': '#F8F9FB',
+        'light-surface-dim': '#E5E7EB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F6',
+        'light-surface-container': '#EBEEF2',
+        'light-surface-container-high': '#E5E7EB',
+        'light-surface-container-highest': '#D1D5DB',
+        'light-on-surface': '#111827',
+        'light-surface-variant': '#F3F4F6',
+        'light-on-surface-variant': '#4B5563',
+        'light-outline': '#6B7280',
+        'light-outline-variant': '#E5E7EB',
+        'light-inverse-surface': '#111827',
+        'light-inverse-on-surface': '#F9FAFB',
+        'light-inverse-primary': '#B4C5FF',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#182D63',
+        'dark-secondary-container': '#33467E',
+        'dark-on-secondary-container': '#A4B6F5',
+        'dark-tertiary': '#5EEAD4',
+        'dark-on-tertiary': '#042F2E',
+        'dark-tertiary-container': '#115E59',
+        'dark-on-tertiary-container': '#CCFBF1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0053DB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Sidebar (identical shell) -->
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="h-16 px-5 flex items-center justify-between border-b border-light-outline-variant">
+          <a href="../dashboard/TongQuan.html" class="flex items-center gap-2.5">
+            <svg width="26" height="20" viewBox="0 0 26 20" fill="none" aria-hidden="true">
+              <circle cx="8" cy="10" r="6" fill="#004AC6"></circle>
+              <circle cx="14" cy="10" r="6" fill="#0D9488" fill-opacity="0.85"></circle>
+              <circle cx="20" cy="10" r="5" fill="#F59E0B" fill-opacity="0.9"></circle>
+            </svg>
+            <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">careerflow</span>
+          </a>
+          <button type="button" aria-label="Thu gọn thanh bên" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-outline hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]">dock_to_left</span>
+          </button>
+        </div>
+
+        <nav aria-label="Điều hướng chính" class="p-4 flex flex-col gap-6">
+          <div class="flex flex-col gap-1">
+            <span class="px-3 pb-1 font-label text-label-sm text-light-outline uppercase" data-design-text-token="label-sm">CHÍNH</span>
+            <a href="../dashboard/TongQuan.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]">dashboard</span>
+              <span data-design-text-token="label-lg">Tổng quan</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span class="px-3 pb-1 font-label text-label-sm text-light-outline uppercase" data-design-text-token="label-sm">THEO DÕI</span>
+            <a href="../companies/CongTy.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]">apartment</span>
+              <span data-design-text-token="label-lg">Công ty</span>
+            </a>
+            <a href="../opportunities/CoHoiViecLam.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]">work</span>
+              <span data-design-text-token="label-lg">Cơ hội việc làm</span>
+            </a>
+            <a href="../applications/HoSoUngTuyen.html" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-light-surface-container-low text-light-on-surface font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px]">description</span>
+              <span data-design-text-token="label-lg">Hồ sơ ứng tuyển</span>
+            </a>
+            <a href="../interviews/LichPhongVan.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]">event_available</span>
+              <span data-design-text-token="label-lg">Quản lý lịch trình</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span class="px-3 pb-1 font-label text-label-sm text-light-outline uppercase" data-design-text-token="label-sm">CÔNG CỤ</span>
+            <a href="../analytics/ThongKeHanhTrinh.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]">bar_chart</span>
+              <span data-design-text-token="label-lg">Thống kê hành trình</span>
+            </a>
+            <a href="../profile/HoSoCaNhan.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]">settings</span>
+              <span data-design-text-token="label-lg">Hồ sơ &amp; Cài đặt</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-light-outline-variant">
+        <a href="../profile/HoSoCaNhan.html" class="flex items-center gap-3 p-2 rounded hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <img src="images/image_1.png" alt="Minh Anh Nguyễn" class="w-9 h-9 rounded-full object-cover shrink-0">
+          <div class="min-w-0 flex-1">
+            <p class="font-title text-title-sm text-light-on-surface truncate" data-design-text-token="title-sm">Minh Anh Nguyễn</p>
+            <p class="font-body text-body-sm text-light-outline truncate" data-design-text-token="body-sm">minhanh.dev@gmail.com</p>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-light-outline">chevron_right</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-6 flex items-center justify-between gap-4 shrink-0">
+        <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Hồ sơ ứng tuyển</h1>
+        <div class="flex items-center gap-3">
+          <div class="relative w-64">
+            <span class="material-symbols-outlined text-[18px] text-light-outline absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Tìm nhanh công ty, vị trí..." class="w-full pl-9 pr-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder-light-outline font-body text-body-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Thông báo" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span class="w-2 h-2 rounded-full bg-status-danger absolute top-1.5 right-1.5"></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 flex flex-col gap-5">
+        <!-- Summary Header Card (matching reference screenshot) -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-5 py-4 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant">work_outline</span>
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Hồ sơ bạn đã ứng tuyển</h2>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="font-body text-body-sm text-light-outline tabular-nums" data-design-text-token="body-sm">26 hồ sơ đã tạo</span>
+            <button id="open-new-app" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-md">Tạo hồ sơ mới</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Main Table Card -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-visible">
+          <!-- Filter Tabs & Inline Search + Sort -->
+          <div class="p-4 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-4">
+            <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+              <div role="tablist" aria-label="Lọc trạng thái hồ sơ" class="inline-flex flex-wrap items-center p-1 rounded bg-light-surface-container-low border border-light-outline-variant gap-1">
+                <button role="tab" aria-selected="true" data-filter="all" class="filter-tab px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">Tất cả</span>
+                </button>
+                <button role="tab" aria-selected="false" data-filter="pending" class="filter-tab px-3 py-1.5 rounded-sm text-light-on-surface-variant font-label text-label-md hover:text-light-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">Đang xem xét</span>
+                </button>
+                <button role="tab" aria-selected="false" data-filter="interview" class="filter-tab px-3 py-1.5 rounded-sm text-light-on-surface-variant font-label text-label-md hover:text-light-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">Phỏng vấn</span>
+                </button>
+                <button role="tab" aria-selected="false" data-filter="offer" class="filter-tab px-3 py-1.5 rounded-sm text-light-on-surface-variant font-label text-label-md hover:text-light-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">Nhận đề nghị</span>
+                </button>
+                <button role="tab" aria-selected="false" data-filter="rejected" class="filter-tab px-3 py-1.5 rounded-sm text-light-on-surface-variant font-label text-label-md hover:text-light-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">Bị từ chối</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <div class="relative w-52">
+                <span class="material-symbols-outlined text-[18px] text-light-outline absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                <input id="table-search" type="search" placeholder="Tìm công ty, vị trí..." class="w-full pl-9 pr-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder-light-outline font-body text-body-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <select aria-label="Sắp xếp" class="px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option>Mới nhất</option>
+                <option>Ngày ứng tuyển</option>
+                <option>Cập nhật gần nhất</option>
+              </select>
+              <div role="tablist" aria-label="Cách hiển thị" class="inline-flex items-center p-1 rounded bg-light-surface-container-low border border-light-outline-variant gap-1">
+                <button id="app-btn-list" role="tab" aria-selected="true" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-light-surface-container-lowest text-light-on-surface font-label text-label-md">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">view_list</span>
+                  <span data-design-text-token="label-md">Danh sách</span>
+                </button>
+                <button id="app-btn-cat" role="tab" aria-selected="false" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm text-light-on-surface-variant font-label text-label-md hover:text-light-on-surface">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">view_kanban</span>
+                  <span data-design-text-token="label-md">Phân loại</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="app-view-list">
+            <!-- Selectable Data Table -->
+            <div data-component-id="table-selectable" data-component-type="table" data-component-variant="selectable" class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-light-outline-variant">
+                    <th scope="col" class="py-3 pl-5 pr-2 w-10">
+                      <input type="checkbox" aria-label="Chọn tất cả" class="w-4 h-4 rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary">
+                    </th>
+                    <th scope="col" class="py-3 px-3 font-label text-label-md text-light-outline"><span data-design-text-token="label-md">Công ty</span></th>
+                    <th scope="col" class="py-3 px-3 font-label text-label-md text-light-outline"><span data-design-text-token="label-md">Vị trí ứng tuyển</span></th>
+                    <th scope="col" class="py-3 px-3 font-label text-label-md text-light-outline"><span data-design-text-token="label-md">Mức lương</span></th>
+                    <th scope="col" class="py-3 px-3 font-label text-label-md text-light-outline"><span data-design-text-token="label-md">Ngày ứng tuyển</span></th>
+                    <th scope="col" class="py-3 px-3 font-label text-label-md text-light-outline"><span data-design-text-token="label-md">Phiên bản CV</span></th>
+                    <th scope="col" class="py-3 px-3 font-label text-label-md text-light-outline"><span data-design-text-token="label-md">Giai đoạn</span></th>
+                    <th scope="col" class="py-3 pl-2 pr-5 w-12"></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <!-- Row 1 -->
+                  <tr data-status="pending" class="app-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="py-3.5 pl-5 pr-2"><input type="checkbox" aria-label="Chọn VNG Corporation" class="w-4 h-4 rounded-sm border-light-outline-variant text-light-primary"></td>
+                    <td class="py-3.5 px-3">
+                      <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-info-container text-on-info-container flex items-center justify-center font-title text-title-sm">V</div>
+                        <div>
+                          <p class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">VNG Corporation</p>
+                          <p class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">TP. Hồ Chí Minh</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-3.5 px-3 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">Product Designer Intern</span></td>
+                    <td class="py-3.5 px-3 font-body text-body-md text-light-on-surface-variant tabular-nums"><span data-design-text-token="body-md">8–12 triệu</span></td>
+                    <td class="py-3.5 px-3 font-body text-body-md text-light-on-surface-variant tabular-nums"><span data-design-text-token="body-md">16 Th03 2025</span></td>
+                    <td class="py-3.5 px-3 font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">CV_Design_v2.pdf</span></td>
+                    <td class="py-3.5 px-3">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface">
+                        <span class="w-1.5 h-1.5 rounded-full bg-status-pending"></span>
+                        <span data-design-text-token="label-md">Đang xem xét</span>
+                      </span>
+                    </td>
+                    <td class="py-3.5 pl-2 pr-5 text-right relative">
+                      <button type="button" class="row-menu-btn inline-flex items-center justify-center w-8 h-8 rounded-full text-light-outline hover:bg-light-surface-container-low hover:text-light-on-surface" aria-label="Tùy chọn">
+                        <span class="material-symbols-outlined text-[18px]">more_vert</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 2 -->
+                  <tr data-status="interview" class="app-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="py-3.5 pl-5 pr-2"><input type="checkbox" aria-label="Chọn Shopee Vietnam" class="w-4 h-4 rounded-sm border-light-outline-variant text-light-primary"></td>
+                    <td class="py-3.5 px-3">
+                      <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center font-title text-title-sm">S</div>
+                        <div>
+                          <p class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Shopee Vietnam</p>
+                          <p class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">TP. Hồ Chí Minh</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-3.5 px-3 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">Product Manager Intern</span></td>
+                    <td class="py-3.5 px-3 font-body text-body-md text-light-on-surface-variant tabular-nums"><span data-design-text-token="body-md">10–15 triệu</span></td>
+                    <td class="py-3.5 px-3 font-body text-body-md text-light-on-surface-variant tabular-nums"><span data-design-text-token="body-md">12 Th03 2025</span></td>
+                    <td class="py-3.5 px-3 font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">CV_PM_v3.pdf</span></td>
+                    <td class="py-3.5 px-3">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface">
+                        <span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+                        <span data-design-text-token="label-md">Phỏng vấn</span>
+                      </span>
+                    </td>
+                    <td class="py-3.5 pl-2 pr-5 text-right relative">
+                      <button type="button" class="row-menu-btn inline-flex items-center justify-center w-8 h-8 rounded-full text-light-outline hover:bg-light-surface-container-low hover:text-light-on-surface" aria-label="Tùy chọn">
+                        <span class="material-symbols-outlined text-[18px]">more_vert</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 3 -->
+                  <tr data-status="offer" class="app-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="py-3.5 pl-5 pr-2"><input type="checkbox" aria-label="Chọn MoMo" class="w-4 h-4 rounded-sm border-light-outline-variant text-light-primary"></td>
+                    <td class="py-3.5 px-3">
+                      <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-title text-title-sm">M</div>
+                        <div>
+                          <p class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">MoMo (M_Service)</p>
+                          <p class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">TP. Hồ Chí Minh</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-3.5 px-3 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">UX Researcher Intern</span></td>
+                    <td class="py-3.5 px-3 font-body text-body-md text-light-on-surface-variant tabular-nums"><span data-design-text-token="body-md">9–13 triệu</span></td>
+                    <td class="py-3.5 px-3 font-body text-body-md text-light-on-surface-variant tabular-nums"><span data-design-text-token="body-md">08 Th03 2025</span></td>
+                    <td class="py-3.5 px-3 font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">CV_UXR_v1.pdf</span></td>
+                    <td class="py-3.5 px-3">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface">
+                        <span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+                        <span data-design-text-token="label-md">Nhận đề nghị</span>
+                      </span>
+                    </td>
+                    <td class="py-3.5 pl-2 pr-5 text-right relative">
+                      <button type="button" class="row-menu-btn inline-flex items-center justify-center w-8 h-8 rounded-full text-light-outline hover:bg-light-surface-container-low hover:text-light-on-surface" aria-label="Tùy chọn">
+                        <span class="material-symbols-outlined text-[18px]">more_vert</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 4 -->
+                  <tr data-status="rejected" class="app-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="py-3.5 pl-5 pr-2"><input type="checkbox" aria-label="Chọn FPT Software" class="w-4 h-4 rounded-sm border-light-outline-variant text-light-primary"></td>
+                    <td class="py-3.5 px-3">
+                      <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-light-error-container text-light-on-error-container flex items-center justify-center font-title text-title-sm">F</div>
+                        <div>
+                          <p class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">FPT Software</p>
+                          <p class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Hà Nội</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-3.5 px-3 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">Frontend Developer Intern</span></td>
+                    <td class="py-3.5 px-3 font-body text-body-md text-light-on-surface-variant tabular-nums"><span data-design-text-token="body-md">6–8 triệu</span></td>
+                    <td class="py-3.5 px-3 font-body text-body-md text-light-on-surface-variant tabular-nums"><span data-design-text-token="body-md">02 Th03 2025</span></td>
+                    <td class="py-3.5 px-3 font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">CV_FE_v2.pdf</span></td>
+                    <td class="py-3.5 px-3">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface">
+                        <span class="w-1.5 h-1.5 rounded-full bg-status-danger"></span>
+                        <span data-design-text-token="label-md">Bị từ chối</span>
+                      </span>
+                    </td>
+                    <td class="py-3.5 pl-2 pr-5 text-right relative">
+                      <button type="button" class="row-menu-btn inline-flex items-center justify-center w-8 h-8 rounded-full text-light-outline hover:bg-light-surface-container-low hover:text-light-on-surface" aria-label="Tùy chọn">
+                        <span class="material-symbols-outlined text-[18px]">more_vert</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 5 -->
+                  <tr data-status="pending" class="app-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="py-3.5 pl-5 pr-2"><input type="checkbox" aria-label="Chọn Grab Vietnam" class="w-4 h-4 rounded-sm border-light-outline-variant text-light-primary"></td>
+                    <td class="py-3.5 px-3">
+                      <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-success-container text-on-success-container flex items-center justify-center font-title text-title-sm">G</div>
+                        <div>
+                          <p class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Grab Vietnam</p>
+                          <p class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Hà Nội</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-3.5 px-3 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">Business Analyst Intern</span></td>
+                    <td class="py-3.5 px-3 font-body text-body-md text-light-on-surface-variant tabular-nums"><span data-design-text-token="body-md">10–14 triệu</span></td>
+                    <td class="py-3.5 px-3 font-body text-body-md text-light-on-surface-variant tabular-nums"><span data-design-text-token="body-md">28 Th02 2025</span></td>
+                    <td class="py-3.5 px-3 font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">CV_BA_v1.pdf</span></td>
+                    <td class="py-3.5 px-3">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface">
+                        <span class="w-1.5 h-1.5 rounded-full bg-status-pending"></span>
+                        <span data-design-text-token="label-md">Đang xem xét</span>
+                      </span>
+                    </td>
+                    <td class="py-3.5 pl-2 pr-5 text-right relative">
+                      <button type="button" class="row-menu-btn inline-flex items-center justify-center w-8 h-8 rounded-full text-light-outline hover:bg-light-surface-container-low hover:text-light-on-surface" aria-label="Tùy chọn">
+                        <span class="material-symbols-outlined text-[18px]">more_vert</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 6 -->
+                  <tr data-status="interview" class="app-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="py-3.5 pl-5 pr-2"><input type="checkbox" aria-label="Chọn Tiki Corporation" class="w-4 h-4 rounded-sm border-light-outline-variant text-light-primary"></td>
+                    <td class="py-3.5 px-3">
+                      <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-info-container text-on-info-container flex items-center justify-center font-title text-title-sm">T</div>
+                        <div>
+                          <p class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Tiki Corporation</p>
+                          <p class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">TP. Hồ Chí Minh</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-3.5 px-3 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">UI/UX Designer</span></td>
+                    <td class="py-3.5 px-3 font-body text-body-md text-light-on-surface-variant tabular-nums"><span data-design-text-token="body-md">15–20 triệu</span></td>
+                    <td class="py-3.5 px-3 font-body text-body-md text-light-on-surface-variant tabular-nums"><span data-design-text-token="body-md">24 Th02 2025</span></td>
+                    <td class="py-3.5 px-3 font-mono text-mono-sm text-light-on-surface-variant"><span data-design-text-token="mono-sm">CV_Design_v2.pdf</span></td>
+                    <td class="py-3.5 px-3">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface">
+                        <span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+                        <span data-design-text-token="label-md">Phỏng vấn</span>
+                      </span>
+                    </td>
+                    <td class="py-3.5 pl-2 pr-5 text-right relative">
+                      <button type="button" class="row-menu-btn inline-flex items-center justify-center w-8 h-8 rounded-full text-light-outline hover:bg-light-surface-container-low hover:text-light-on-surface" aria-label="Tùy chọn">
+                        <span class="material-symbols-outlined text-[18px]">more_vert</span>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Pagination Footer (matching reference screenshot) -->
+            <div class="px-5 py-3.5 border-t border-light-outline-variant flex items-center justify-between gap-4">
+              <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+                <span data-design-text-token="label-md">Trước</span>
+              </button>
+              <div class="flex items-center gap-1">
+                <button type="button" class="w-8 h-8 rounded bg-light-surface-container-low font-label text-label-md text-light-on-surface tabular-nums">1</button>
+                <button type="button" class="w-8 h-8 rounded hover:bg-light-surface-container-low font-label text-label-md text-light-outline tabular-nums">2</button>
+                <button type="button" class="w-8 h-8 rounded hover:bg-light-surface-container-low font-label text-label-md text-light-outline tabular-nums">3</button>
+                <span class="px-1.5 font-label text-label-md text-light-outline">...</span>
+                <button type="button" class="w-8 h-8 rounded hover:bg-light-surface-container-low font-label text-label-md text-light-outline tabular-nums">5</button>
+              </div>
+              <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low">
+                <span data-design-text-token="label-md">Sau</span>
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Category / Stage Board View -->
+          <div id="app-view-cat" hidden class="p-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Column 1: Đang xem xét -->
+            <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-3 flex flex-col gap-3">
+              <div class="flex items-center justify-between px-1">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-status-pending"></span>
+                  <h3 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Đang xem xét</h3>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">2</span>
+              </div>
+
+              <div class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-3.5 flex flex-col gap-2.5 hover:border-light-outline transition-colors">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-full bg-info-container text-on-info-container flex items-center justify-center font-title text-title-sm">V</div>
+                    <div>
+                      <p class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Product Designer Intern</p>
+                      <p class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">VNG Corporation · TP. HCM</p>
+                    </div>
+                  </div>
+                  <button type="button" class="row-menu-btn w-7 h-7 rounded-full flex items-center justify-center text-light-outline hover:bg-light-surface-container-low hover:text-light-on-surface" aria-label="Chi tiết">
+                    <span class="material-symbols-outlined text-[16px]">more_vert</span>
+                  </button>
+                </div>
+                <div class="flex items-center justify-between text-body-sm text-light-on-surface-variant pt-2 border-t border-light-outline-variant">
+                  <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">CV_Design_v2.pdf</span>
+                  <span class="tabular-nums" data-design-text-token="body-sm">16 Th03</span>
+                </div>
+              </div>
+
+              <div class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-3.5 flex flex-col gap-2.5 hover:border-light-outline transition-colors">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-full bg-success-container text-on-success-container flex items-center justify-center font-title text-title-sm">G</div>
+                    <div>
+                      <p class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Business Analyst Intern</p>
+                      <p class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Grab Vietnam · Hà Nội</p>
+                    </div>
+                  </div>
+                  <button type="button" class="row-menu-btn w-7 h-7 rounded-full flex items-center justify-center text-light-outline hover:bg-light-surface-container-low hover:text-light-on-surface" aria-label="Chi tiết">
+                    <span class="material-symbols-outlined text-[16px]">more_vert</span>
+                  </button>
+                </div>
+                <div class="flex items-center justify-between text-body-sm text-light-on-surface-variant pt-2 border-t border-light-outline-variant">
+                  <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">CV_BA_v1.pdf</span>
+                  <span class="tabular-nums" data-design-text-token="body-sm">28 Th02</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Column 2: Phỏng vấn -->
+            <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-3 flex flex-col gap-3">
+              <div class="flex items-center justify-between px-1">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-status-success"></span>
+                  <h3 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Phỏng vấn</h3>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">2</span>
+              </div>
+
+              <div class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-3.5 flex flex-col gap-2.5 hover:border-light-outline transition-colors">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center font-title text-title-sm">S</div>
+                    <div>
+                      <p class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Product Manager Intern</p>
+                      <p class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Shopee Vietnam · TP. HCM</p>
+                    </div>
+                  </div>
+                  <button type="button" class="row-menu-btn w-7 h-7 rounded-full flex items-center justify-center text-light-outline hover:bg-light-surface-container-low hover:text-light-on-surface" aria-label="Chi tiết">
+                    <span class="material-symbols-outlined text-[16px]">more_vert</span>
+                  </button>
+                </div>
+                <div class="flex items-center justify-between text-body-sm text-light-on-surface-variant pt-2 border-t border-light-outline-variant">
+                  <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">CV_PM_v3.pdf</span>
+                  <span class="tabular-nums" data-design-text-token="body-sm">12 Th03</span>
+                </div>
+              </div>
+
+              <div class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-3.5 flex flex-col gap-2.5 hover:border-light-outline transition-colors">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-full bg-info-container text-on-info-container flex items-center justify-center font-title text-title-sm">T</div>
+                    <div>
+                      <p class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">UI/UX Designer</p>
+                      <p class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Tiki Corporation · TP. HCM</p>
+                    </div>
+                  </div>
+                  <button type="button" class="row-menu-btn w-7 h-7 rounded-full flex items-center justify-center text-light-outline hover:bg-light-surface-container-low hover:text-light-on-surface" aria-label="Chi tiết">
+                    <span class="material-symbols-outlined text-[16px]">more_vert</span>
+                  </button>
+                </div>
+                <div class="flex items-center justify-between text-body-sm text-light-on-surface-variant pt-2 border-t border-light-outline-variant">
+                  <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">CV_Design_v2.pdf</span>
+                  <span class="tabular-nums" data-design-text-token="body-sm">24 Th02</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Column 3: Nhận đề nghị -->
+            <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-3 flex flex-col gap-3">
+              <div class="flex items-center justify-between px-1">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-status-info"></span>
+                  <h3 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Nhận đề nghị</h3>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">1</span>
+              </div>
+
+              <div class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-3.5 flex flex-col gap-2.5 hover:border-light-outline transition-colors">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-title text-title-sm">M</div>
+                    <div>
+                      <p class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">UX Researcher Intern</p>
+                      <p class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">MoMo (M_Service) · TP. HCM</p>
+                    </div>
+                  </div>
+                  <button type="button" class="row-menu-btn w-7 h-7 rounded-full flex items-center justify-center text-light-outline hover:bg-light-surface-container-low hover:text-light-on-surface" aria-label="Chi tiết">
+                    <span class="material-symbols-outlined text-[16px]">more_vert</span>
+                  </button>
+                </div>
+                <div class="flex items-center justify-between text-body-sm text-light-on-surface-variant pt-2 border-t border-light-outline-variant">
+                  <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">CV_UXR_v1.pdf</span>
+                  <span class="tabular-nums" data-design-text-token="body-sm">08 Th03</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Column 4: Bị từ chối -->
+            <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-3 flex flex-col gap-3">
+              <div class="flex items-center justify-between px-1">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-status-danger"></span>
+                  <h3 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Bị từ chối</h3>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">1</span>
+              </div>
+
+              <div class="rounded bg-light-surface-container-lowest border border-light-outline-variant p-3.5 flex flex-col gap-2.5 hover:border-light-outline transition-colors">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-full bg-light-error-container text-light-on-error-container flex items-center justify-center font-title text-title-sm">F</div>
+                    <div>
+                      <p class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Frontend Developer Intern</p>
+                      <p class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">FPT Software · Hà Nội</p>
+                    </div>
+                  </div>
+                  <button type="button" class="row-menu-btn w-7 h-7 rounded-full flex items-center justify-center text-light-outline hover:bg-light-surface-container-low hover:text-light-on-surface" aria-label="Chi tiết">
+                    <span class="material-symbols-outlined text-[16px]">more_vert</span>
+                  </button>
+                </div>
+                <div class="flex items-center justify-between text-body-sm text-light-on-surface-variant pt-2 border-t border-light-outline-variant">
+                  <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">CV_FE_v2.pdf</span>
+                  <span class="tabular-nums" data-design-text-token="body-sm">02 Th03</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Application Detail & Notes Drawer (opens when clicking a row or menu) -->
+  <div id="app-drawer" hidden class="fixed inset-0 z-40 flex justify-end bg-light-inverse-surface/25">
+    <div class="w-full max-w-md bg-light-surface-container-lowest h-full min-h-[1024px] border-l border-light-outline-variant p-6 flex flex-col justify-between overflow-y-auto" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-5">
+        <div class="flex items-start justify-between gap-3 pb-4 border-b border-light-outline-variant">
+          <div>
+            <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Product Manager Intern</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Shopee Vietnam · TP. Hồ Chí Minh</p>
+          </div>
+          <button id="close-drawer" type="button" aria-label="Đóng" class="w-8 h-8 rounded flex items-center justify-center text-light-outline hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 text-body-sm">
+          <div>
+            <span class="font-label text-label-md text-light-outline block">Trạng thái hiện tại</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-light-outline-variant font-label text-label-md text-light-on-surface mt-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+              <span data-design-text-token="label-md">Phỏng vấn</span>
+            </span>
+          </div>
+          <div>
+            <span class="font-label text-label-md text-light-outline block">Phiên bản CV</span>
+            <span class="font-mono text-mono-sm text-light-on-surface mt-1 block">CV_PM_v3.pdf</span>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-title text-title-sm text-light-on-surface mb-2" data-design-text-token="title-sm">Lịch sử thay đổi trạng thái</h4>
+          <ul class="flex flex-col gap-2 border-l-2 border-light-outline-variant pl-3">
+            <li class="font-body text-body-sm text-light-on-surface">15 Th03 · Chuyển sang <span class="font-medium">Phỏng vấn</span></li>
+            <li class="font-body text-body-sm text-light-outline">13 Th03 · Chuyển sang Đang xem xét</li>
+            <li class="font-body text-body-sm text-light-outline">12 Th03 · Tạo hồ sơ (Đã ứng tuyển)</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-title text-title-sm text-light-on-surface mb-2" data-design-text-token="title-sm">Ghi chú hồ sơ</h4>
+          <textarea rows="4" class="w-full p-3 rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">HR liên hệ hẹn phỏng vấn vòng chuyên môn với Lead PM. Cần ôn lại bài tập phân tích tính năng ShopeePay.</textarea>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-light-outline-variant flex items-center justify-end gap-2">
+        <button id="cancel-drawer" type="button" class="px-4 py-2 rounded border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low">Đóng</button>
+        <button type="button" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95">Lưu ghi chú</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.filter-tab');
+    const rows = document.querySelectorAll('.app-row');
+    const searchInput = document.getElementById('table-search');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => {
+          t.setAttribute('aria-selected', 'false');
+          t.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface');
+          t.classList.add('text-light-on-surface-variant');
+        });
+        tab.setAttribute('aria-selected', 'true');
+        tab.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface');
+        tab.classList.remove('text-light-on-surface-variant');
+        const filter = tab.dataset.filter;
+        rows.forEach(row => {
+          row.hidden = filter !== 'all' && row.dataset.status !== filter;
+        });
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        const q = e.target.value.toLowerCase();
+        rows.forEach(row => {
+          row.hidden = q && !row.textContent.toLowerCase().includes(q);
+        });
+      });
+    }
+
+    const drawer = document.getElementById('app-drawer');
+    document.querySelectorAll('.row-menu-btn').forEach(btn => {
+      btn.addEventListener('click', () => { drawer.hidden = false; });
+    });
+    ['close-drawer', 'cancel-drawer'].forEach(id => {
+      document.getElementById(id)?.addEventListener('click', () => { drawer.hidden = true; });
+    });
+
+    const btnList = document.getElementById('app-btn-list');
+    const btnCat = document.getElementById('app-btn-cat');
+    const viewList = document.getElementById('app-view-list');
+    const viewCat = document.getElementById('app-view-cat');
+
+    function setAppView(mode) {
+      const isList = mode === 'list';
+      if (viewList) viewList.hidden = !isList;
+      if (viewCat) viewCat.hidden = isList;
+      if (btnList) {
+        btnList.setAttribute('aria-selected', String(isList));
+        btnList.classList.toggle('bg-light-surface-container-lowest', isList);
+        btnList.classList.toggle('text-light-on-surface', isList);
+        btnList.classList.toggle('text-light-on-surface-variant', !isList);
+      }
+      if (btnCat) {
+        btnCat.setAttribute('aria-selected', String(!isList));
+        btnCat.classList.toggle('bg-light-surface-container-lowest', !isList);
+        btnCat.classList.toggle('text-light-on-surface', !isList);
+        btnCat.classList.toggle('text-light-on-surface-variant', isList);
+      }
+    }
+
+    btnList?.addEventListener('click', () => setAppView('list'));
+    btnCat?.addEventListener('click', () => setAppView('cat'));
+  </script>
+
+
+</body></html>

@@ -1,0 +1,26 @@
+{
+  "enabledPlugins": {
+    "typescript-lsp@anthropic-plugin-directory": true
+  },
+  "permissions": {
+    "deny": [
+      "Edit(/backend/**)",
+      "Edit(/migrations/**)",
+      "Edit(/api/**)",
+      "Read(.env)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/gate.sh\"",
+            "timeout": 300
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,428 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý công ty — CareerFlow</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'status-pending': '#F59E0B',
+        'status-success': '#10B981',
+        'status-danger': '#EF4444',
+        'status-info': '#3B82F6',
+        'status-neutral': '#6B7280',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'info-container': '#EFF6FF',
+        'on-info-container': '#1E40AF',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF2FF',
+        'light-on-primary-container': '#1E3A8A',
+        'light-secondary': '#111827',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F3F4F6',
+        'light-on-secondary-container': '#1F2937',
+        'light-tertiary': '#0D9488',
+        'light-on-tertiary': '#1D1D1D',
+        'light-tertiary-container': '#F0FDFA',
+        'light-on-tertiary-container': '#115E59',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEF2F2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8F9FB',
+        'light-on-background': '#111827',
+        'light-surface': '#F8F9FB',
+        'light-surface-dim': '#E5E7EB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F6',
+        'light-surface-container': '#EBEEF2',
+        'light-surface-container-high': '#E5E7EB',
+        'light-surface-container-highest': '#D1D5DB',
+        'light-on-surface': '#111827',
+        'light-surface-variant': '#F3F4F6',
+        'light-on-surface-variant': '#4B5563',
+        'light-outline': '#6B7280',
+        'light-outline-variant': '#E5E7EB',
+        'light-inverse-surface': '#111827',
+        'light-inverse-on-surface': '#F9FAFB',
+        'light-inverse-primary': '#B4C5FF',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#182D63',
+        'dark-secondary-container': '#33467E',
+        'dark-on-secondary-container': '#A4B6F5',
+        'dark-tertiary': '#5EEAD4',
+        'dark-on-tertiary': '#042F2E',
+        'dark-tertiary-container': '#115E59',
+        'dark-on-tertiary-container': '#CCFBF1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E2ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#32343D',
+        'dark-on-surface': '#E1E2ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E2ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0053DB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Sidebar -->
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="h-16 px-5 flex items-center justify-between border-b border-light-outline-variant">
+          <a href="../dashboard/TongQuan.html" class="flex items-center gap-2.5">
+            <svg width="26" height="20" viewBox="0 0 26 20" fill="none" aria-hidden="true">
+              <circle cx="8" cy="10" r="6" fill="#004AC6"></circle>
+              <circle cx="14" cy="10" r="6" fill="#0D9488" fill-opacity="0.85"></circle>
+              <circle cx="20" cy="10" r="5" fill="#F59E0B" fill-opacity="0.9"></circle>
+            </svg>
+            <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">careerflow</span>
+          </a>
+          <button type="button" aria-label="Thu gọn thanh bên" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-outline hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]">dock_to_left</span>
+          </button>
+        </div>
+
+        <nav aria-label="Điều hướng chính" class="p-4 flex flex-col gap-6">
+          <div class="flex flex-col gap-1">
+            <span class="px-3 pb-1 font-label text-label-sm text-light-outline uppercase" data-design-text-token="label-sm">CHÍNH</span>
+            <a href="../dashboard/TongQuan.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]">dashboard</span>
+              <span data-design-text-token="label-lg">Tổng quan</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span class="px-3 pb-1 font-label text-label-sm text-light-outline uppercase" data-design-text-token="label-sm">THEO DÕI</span>
+            <a href="../companies/CongTy.html" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-light-surface-container-low text-light-on-surface font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px]">apartment</span>
+              <span data-design-text-token="label-lg">Công ty</span>
+            </a>
+            <a href="../opportunities/CoHoiViecLam.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]">work</span>
+              <span data-design-text-token="label-lg">Cơ hội việc làm</span>
+            </a>
+            <a href="../applications/HoSoUngTuyen.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]">description</span>
+              <span data-design-text-token="label-lg">Hồ sơ ứng tuyển</span>
+            </a>
+            <a href="../interviews/LichPhongVan.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]">event_available</span>
+              <span data-design-text-token="label-lg">Quản lý lịch trình</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span class="px-3 pb-1 font-label text-label-sm text-light-outline uppercase" data-design-text-token="label-sm">CÔNG CỤ</span>
+            <a href="../analytics/ThongKeHanhTrinh.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]">bar_chart</span>
+              <span data-design-text-token="label-lg">Thống kê hành trình</span>
+            </a>
+            <a href="../profile/HoSoCaNhan.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]">settings</span>
+              <span data-design-text-token="label-lg">Hồ sơ &amp; Cài đặt</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-light-outline-variant">
+        <a href="../profile/HoSoCaNhan.html" class="flex items-center gap-3 p-2 rounded hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <img src="images/image_1.png" alt="Minh Anh Nguyễn" class="w-9 h-9 rounded-full object-cover shrink-0">
+          <div class="min-w-0 flex-1">
+            <p class="font-title text-title-sm text-light-on-surface truncate" data-design-text-token="title-sm">Minh Anh Nguyễn</p>
+            <p class="font-body text-body-sm text-light-outline truncate" data-design-text-token="body-sm">minhanh.dev@gmail.com</p>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-light-outline">chevron_right</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-6 flex items-center justify-between gap-4 shrink-0">
+        <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Quản lý công ty</h1>
+        <div class="flex items-center gap-3">
+          <div class="relative w-64">
+            <span class="material-symbols-outlined text-[18px] text-light-outline absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Tìm nhanh công ty, vị trí..." class="w-full pl-9 pr-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder-light-outline font-body text-body-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Thông báo" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span class="w-2 h-2 rounded-full bg-status-danger absolute top-1.5 right-1.5"></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 flex flex-col gap-5">
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-5 py-4 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant">apartment</span>
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Danh sách công ty quan tâm</h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <div role="tablist" aria-label="Cách hiển thị" class="inline-flex items-center p-1 rounded bg-light-surface-container-low border border-light-outline-variant gap-1">
+              <button id="comp-btn-grid" role="tab" aria-selected="true" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-light-surface-container-lowest text-light-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">grid_view</span>
+                <span data-design-text-token="label-md">Thẻ</span>
+              </button>
+              <button id="comp-btn-list" role="tab" aria-selected="false" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm text-light-on-surface-variant font-label text-label-md hover:text-light-on-surface">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">view_list</span>
+                <span data-design-text-token="label-md">Danh sách</span>
+              </button>
+              <button id="comp-btn-cat" role="tab" aria-selected="false" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm text-light-on-surface-variant font-label text-label-md hover:text-light-on-surface">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">category</span>
+                <span data-design-text-token="label-md">Phân loại</span>
+              </button>
+            </div>
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-md">Thêm công ty</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Companies Grid -->
+        <section id="comp-view-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center font-title text-title-md shrink-0">S</div>
+                <div>
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Shopee Vietnam</h3>
+                  <p class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Thương mại điện tử · TP. Hồ Chí Minh</p>
+                </div>
+              </header>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Ghi chú: Văn hóa nhanh, chú trọng số liệu. Liên hệ: Chị Lan Anh (lananh.hr@shopee.com).</p>
+              <div class="flex items-center gap-4 font-label text-label-md text-light-outline tabular-nums">
+                <span>2 cơ hội đã lưu</span>
+                <span>·</span>
+                <span>1 hồ sơ ứng tuyển</span>
+              </div>
+            </div>
+            <footer class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+              <a href="../applications/HoSoUngTuyen.html" class="font-label text-label-md text-light-primary hover:underline"><span data-design-text-token="label-md">Xem hồ sơ liên quan</span></a>
+              <button type="button" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface"><span data-design-text-token="label-md">Chỉnh sửa</span></button>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-info-container text-on-info-container flex items-center justify-center font-title text-title-md shrink-0">V</div>
+                <div>
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">VNG Corporation</h3>
+                  <p class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Công nghệ &amp; Fintech · TP. Hồ Chí Minh</p>
+                </div>
+              </header>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Ghi chú: Tìm hiểu thêm về ZaloPay Design System và quy trình review sản phẩm.</p>
+              <div class="flex items-center gap-4 font-label text-label-md text-light-outline tabular-nums">
+                <span>3 cơ hội đã lưu</span>
+                <span>·</span>
+                <span>2 hồ sơ ứng tuyển</span>
+              </div>
+            </div>
+            <footer class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+              <a href="../opportunities/CoHoiViecLam.html" class="font-label text-label-md text-light-primary hover:underline"><span data-design-text-token="label-md">Xem cơ hội</span></a>
+              <button type="button" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface"><span data-design-text-token="label-md">Chỉnh sửa</span></button>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-title text-title-md shrink-0">M</div>
+                <div>
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">MoMo (M_Service)</h3>
+                  <p class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Ví điện tử · TP. Hồ Chí Minh</p>
+                </div>
+              </header>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Ghi chú: Đã nhận đề nghị thực tập UX Researcher. Cần phản hồi trước 22/03.</p>
+              <div class="flex items-center gap-4 font-label text-label-md text-light-outline tabular-nums">
+                <span>1 cơ hội đã lưu</span>
+                <span>·</span>
+                <span>1 hồ sơ ứng tuyển</span>
+              </div>
+            </div>
+            <footer class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+              <a href="../applications/HoSoUngTuyen.html" class="font-label text-label-md text-light-primary hover:underline"><span data-design-text-token="label-md">Xem hồ sơ liên quan</span></a>
+              <button type="button" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface"><span data-design-text-token="label-md">Chỉnh sửa</span></button>
+            </footer>
+          </article>
+        </section>
+
+        <!-- List View (hidden by default) -->
+        <section id="comp-view-list" hidden class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant">
+                <th class="py-3 px-5 font-label text-label-md text-light-outline">Công ty</th>
+                <th class="py-3 px-4 font-label text-label-md text-light-outline">Lĩnh vực</th>
+                <th class="py-3 px-4 font-label text-label-md text-light-outline">Địa điểm</th>
+                <th class="py-3 px-4 font-label text-label-md text-light-outline">Cơ hội / Hồ sơ</th>
+                <th class="py-3 px-5 font-label text-label-md text-light-outline text-right">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant">
+              <tr class="hover:bg-light-surface-container-low">
+                <td class="py-3.5 px-5 font-title text-title-sm text-light-on-surface">Shopee Vietnam</td>
+                <td class="py-3.5 px-4 font-body text-body-sm text-light-on-surface-variant">Thương mại điện tử</td>
+                <td class="py-3.5 px-4 font-body text-body-sm text-light-outline">TP. Hồ Chí Minh</td>
+                <td class="py-3.5 px-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2 cơ hội · 1 hồ sơ</td>
+                <td class="py-3.5 px-5 text-right"><a href="../applications/HoSoUngTuyen.html" class="font-label text-label-md text-light-primary hover:underline">Xem hồ sơ</a></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low">
+                <td class="py-3.5 px-5 font-title text-title-sm text-light-on-surface">VNG Corporation</td>
+                <td class="py-3.5 px-4 font-body text-body-sm text-light-on-surface-variant">Công nghệ &amp; Fintech</td>
+                <td class="py-3.5 px-4 font-body text-body-sm text-light-outline">TP. Hồ Chí Minh</td>
+                <td class="py-3.5 px-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">3 cơ hội · 2 hồ sơ</td>
+                <td class="py-3.5 px-5 text-right"><a href="../opportunities/CoHoiViecLam.html" class="font-label text-label-md text-light-primary hover:underline">Xem cơ hội</a></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low">
+                <td class="py-3.5 px-5 font-title text-title-sm text-light-on-surface">MoMo (M_Service)</td>
+                <td class="py-3.5 px-4 font-body text-body-sm text-light-on-surface-variant">Ví điện tử</td>
+                <td class="py-3.5 px-4 font-body text-body-sm text-light-outline">TP. Hồ Chí Minh</td>
+                <td class="py-3.5 px-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">1 cơ hội · 1 hồ sơ</td>
+                <td class="py-3.5 px-5 text-right"><a href="../applications/HoSoUngTuyen.html" class="font-label text-label-md text-light-primary hover:underline">Xem hồ sơ</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Category View (hidden by default) -->
+        <section id="comp-view-cat" hidden class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-3">
+            <h3 class="font-title text-title-sm text-light-on-surface pb-2 border-b border-light-outline-variant">Fintech &amp; Ví điện tử (2)</h3>
+            <div class="p-3 rounded border border-light-outline-variant flex items-center justify-between">
+              <span class="font-title text-title-sm">VNG Corporation</span>
+              <span class="font-label text-label-md text-light-outline">3 cơ hội · 2 hồ sơ</span>
+            </div>
+            <div class="p-3 rounded border border-light-outline-variant flex items-center justify-between">
+              <span class="font-title text-title-sm">MoMo (M_Service)</span>
+              <span class="font-label text-label-md text-light-outline">1 cơ hội · 1 hồ sơ</span>
+            </div>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-3">
+            <h3 class="font-title text-title-sm text-light-on-surface pb-2 border-b border-light-outline-variant">Thương mại điện tử (1)</h3>
+            <div class="p-3 rounded border border-light-outline-variant flex items-center justify-between">
+              <span class="font-title text-title-sm">Shopee Vietnam</span>
+              <span class="font-label text-label-md text-light-outline">2 cơ hội · 1 hồ sơ</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const compViews = [
+      { btn: document.getElementById('comp-btn-grid'), panel: document.getElementById('comp-view-grid') },
+      { btn: document.getElementById('comp-btn-list'), panel: document.getElementById('comp-view-list') },
+      { btn: document.getElementById('comp-btn-cat'), panel: document.getElementById('comp-view-cat') }
+    ];
+    compViews.forEach(({ btn, panel }) => {
+      btn?.addEventListener('click', () => {
+        compViews.forEach(({ btn: b, panel: p }) => {
+          const active = b === btn;
+          p.hidden = !active;
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+          b.classList.toggle('bg-light-surface-container-lowest', active);
+          b.classList.toggle('text-light-on-surface', active);
+          b.classList.toggle('text-light-on-surface-variant', !active);
+        });
+      });
+    });
+  </script>
+
+
+</body></html>

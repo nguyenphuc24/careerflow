@@ -11,10 +11,10 @@ export function SessionGate() {
 
   return (
     <main className="grid min-h-screen place-items-center p-6">
-      <title>CareerFlow</title>
+      <title>NextOffer</title>
       {session.status === 'loading' ? (
         <div role="status">
-          <EmptyState icon="hourglass_empty" message="Đang mở CareerFlow..." />
+          <EmptyState icon="hourglass_empty" message="Đang mở NextOffer..." />
         </div>
       ) : (
         <ErrorState message={session.message} onRetry={() => void restoreSession()} />

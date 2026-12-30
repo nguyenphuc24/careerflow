@@ -1,16 +1,16 @@
-# Feature Specification — CareerFlow
+# Feature Specification — NextOffer
 
-> Tài liệu mô tả các chức năng của CareerFlow từ góc nhìn người dùng cuối.  
+> Tài liệu mô tả các chức năng của NextOffer từ góc nhìn người dùng cuối.  
 > Chỉ tập trung vào việc người dùng có thể làm gì và trải nghiệm mong muốn; không mô tả công nghệ, kiến trúc hay cách triển khai.
 
 ## 1. Tổng quan sản phẩm
 
-CareerFlow giúp người dùng tổ chức và theo dõi quá trình tìm kiếm cơ hội thực tập, việc làm và phát triển sự nghiệp. Người dùng có thể lưu các cơ hội quan tâm, quản lý hồ sơ ứng tuyển, theo dõi tiến trình tuyển dụng, chuẩn bị cho phỏng vấn và xem lại hành trình tìm việc của mình.
+NextOffer giúp người dùng tổ chức và theo dõi quá trình tìm kiếm cơ hội thực tập, việc làm và phát triển sự nghiệp. Người dùng có thể lưu các cơ hội quan tâm, quản lý hồ sơ ứng tuyển, theo dõi tiến trình tuyển dụng, chuẩn bị cho phỏng vấn và xem lại hành trình tìm việc của mình.
 
 ## 2. Tài khoản cá nhân
 
 ### 2.1. Đăng ký tài khoản
-- Người dùng có thể tạo tài khoản mới để bắt đầu sử dụng CareerFlow.
+- Người dùng có thể tạo tài khoản mới để bắt đầu sử dụng NextOffer.
 - Người dùng cung cấp các thông tin cần thiết để đăng ký.
 - Hệ thống thông báo khi thông tin đăng ký chưa hợp lệ hoặc tài khoản đã tồn tại.
 
@@ -104,7 +104,7 @@ Ví dụ công việc:
 
 ## 9. Thông báo
 
-- Người dùng có thể xem các thông báo liên quan đến hoạt động trong CareerFlow.
+- Người dùng có thể xem các thông báo liên quan đến hoạt động trong NextOffer.
 - Người dùng có thể nhận nhắc nhở về lịch phỏng vấn hoặc công việc sắp đến hạn.
 - Người dùng có thể đánh dấu một thông báo là đã đọc.
 - Người dùng có thể xem lại những thông báo trước đó.
@@ -156,7 +156,7 @@ Tập trung vào hành trình tìm việc cốt lõi:
 
 ### Tiện ích trình duyệt (sau MVP)
 #### Lưu tin tuyển dụng
-- Khi đang xem một tin trên trang tuyển dụng, người dùng có thể bấm vào tiện ích để thêm tin đó vào CareerFlow.
+- Khi đang xem một tin trên trang tuyển dụng, người dùng có thể bấm vào tiện ích để thêm tin đó vào NextOffer.
 - Tiện ích điền sẵn những thông tin đọc được; người dùng kiểm tra và sửa trước khi lưu.
 - Người dùng được báo khi tin đã được lưu trước đó.
 
@@ -186,5 +186,5 @@ Những chức năng sau không thuộc phạm vi MVP và chỉ nên cân nhắc
 
 ---
 
-**Nguyên tắc sản phẩm:** CareerFlow là công cụ giúp mỗi người tự tổ chức và theo dõi hành trình tìm việc của mình. Các chức năng nên ưu tiên sự rõ ràng, dễ sử dụng và khả năng kiểm soát thông tin cá nhân.
+**Nguyên tắc sản phẩm:** NextOffer là công cụ giúp mỗi người tự tổ chức và theo dõi hành trình tìm việc của mình. Các chức năng nên ưu tiên sự rõ ràng, dễ sử dụng và khả năng kiểm soát thông tin cá nhân.
 """

@@ -1,6 +1,6 @@
 ---
 name: planner
-description: Chia một feature frontend của CareerFlow thành các task nhỏ trong tasks/TODO.md. Dùng khi cần lập task mới hoặc chia lại task quá lớn. Không viết code.
+description: Chia một feature frontend của NextOffer thành các task nhỏ trong tasks/TODO.md. Dùng khi cần lập task mới hoặc chia lại task quá lớn. Không viết code.
 tools: Read, Grep, Glob, Write, Edit
 ---
 

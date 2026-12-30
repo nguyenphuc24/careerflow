@@ -148,7 +148,7 @@ export function AuthForm({ mode, returnTo, notice, email, onEmailChange }: AuthF
           />
         )}
         <Button type="submit" size="lg" disabled={pending} className="mt-1">
-          {pending ? 'Đang gửi...' : mode === 'login' ? 'Đăng nhập vào CareerFlow' : 'Tạo tài khoản CareerFlow'}
+          {pending ? 'Đang gửi...' : mode === 'login' ? 'Đăng nhập vào NextOffer' : 'Tạo tài khoản NextOffer'}
           <Icon name="arrow_forward" />
         </Button>
       </form>

@@ -1,4 +1,4 @@
-# CareerFlow
+# NextOffer
 
 Ứng dụng theo dõi hành trình tìm việc. Trả lời và viết UI bằng tiếng Việt.
 

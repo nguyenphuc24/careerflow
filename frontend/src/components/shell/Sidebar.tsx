@@ -42,7 +42,7 @@ export function Sidebar({ collapsed = false, buttonIcon, buttonLabel, onButtonCl
         {!collapsed && (
           <Link to="/" className="flex items-center gap-2.5 font-heading text-xl font-semibold">
             <img src={logo} alt="" width={26} height={20} />
-            careerflow
+            nextoffer
           </Link>
         )}
         <button

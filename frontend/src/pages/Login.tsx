@@ -28,7 +28,7 @@ function googleErrorMessage(code: string) {
     case 'google_failed':
       return 'Không đăng nhập được bằng Google. Hãy thử lại hoặc dùng email.'
     case 'account_link_required':
-      return 'Email Google này đã có tài khoản CareerFlow. Hãy đăng nhập bằng email và mật khẩu.'
+      return 'Email Google này đã có tài khoản NextOffer. Hãy đăng nhập bằng email và mật khẩu.'
     default:
       return 'Không đăng nhập được. Hãy thử lại.'
   }
@@ -64,7 +64,7 @@ export function Login() {
 
   return (
     <main className="grid min-h-screen grid-cols-1 content-start lg:grid-cols-12 lg:content-stretch">
-      <title>{`${tabs[tab].label} — CareerFlow`}</title>
+      <title>{`${tabs[tab].label} — NextOffer`}</title>
       <BrandPanel />
       <section className="flex items-center justify-center p-6 lg:col-span-5 lg:p-10">
         <div className="flex w-full max-w-md flex-col gap-6 rounded-lg border border-border bg-card p-5 sm:p-8">
@@ -97,7 +97,7 @@ export function Login() {
           </Tabs.Root>
 
           <p className="text-center text-[13px]/[18px] text-muted">
-            Bằng việc tiếp tục, bạn đồng ý bảo mật dữ liệu tìm việc cá nhân trên CareerFlow.
+            Bằng việc tiếp tục, bạn đồng ý bảo mật dữ liệu tìm việc cá nhân trên NextOffer.
           </p>
         </div>
       </section>
@@ -110,7 +110,7 @@ function BrandPanel() {
     <section className="flex flex-col justify-between gap-6 border-b border-border bg-card p-6 lg:col-span-7 lg:gap-10 lg:border-r lg:border-b-0 lg:p-14">
       <p className="flex items-center gap-3 font-heading text-2xl font-bold tracking-[-0.25px]">
         <img src={logo} alt="" width={34} height={26} />
-        careerflow
+        nextoffer
       </p>
 
       <div className="flex w-full max-w-2xl flex-col gap-8">

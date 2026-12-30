@@ -9,7 +9,7 @@ export function Header() {
 
   return (
     <header className="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-border bg-card px-6">
-      <title>{`${title} — CareerFlow`}</title>
+      <title>{`${title} — NextOffer`}</title>
       <div className="flex min-w-0 items-center gap-2">
         <MobileNav />
         <h1 className="truncate font-heading text-xl font-semibold">{title}</h1>

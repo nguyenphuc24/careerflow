@@ -1,4 +1,4 @@
-# CareerFlow — Complete Backend + DevOps Project Plan
+# NextOffer — Complete Backend + DevOps Project Plan
 
 > **Mission:** Build a portfolio-grade job and internship tracking platform with strong backend engineering fundamentals, then evolve it into a production-style service with automated delivery, observability, reliability practices, and reproducible infrastructure.
 >
@@ -10,7 +10,7 @@
 
 ### Product
 
-CareerFlow helps students and early-career applicants organize their job-search process:
+NextOffer helps students and early-career applicants organize their job-search process:
 
 - Manage a personal profile.
 - Save companies and job opportunities.
@@ -268,7 +268,7 @@ Keep the structure proportional to the codebase. Avoid creating abstractions tha
 - [ ] Identify Google users by the `sub` claim, not by email.
 - [ ] Do not auto-link to an existing account by matching email; require the user to log in first, then link.
 - [ ] Allow `users.password_hash` to be empty for Google-only accounts.
-- [ ] After sign-in, issue CareerFlow's own session/tokens.
+- [ ] After sign-in, issue NextOffer's own session/tokens.
 - [ ] Block unlinking the last remaining sign-in method.
 - [ ] Keep the client secret out of Git.
 - [ ] Test invalid tokens and account-linking cases.
@@ -500,7 +500,7 @@ Tasks:
 
 # Phase 5 — Frontend integration and complete product experience
 
-**Goal:** Make CareerFlow usable end to end without allowing frontend work to distract from backend quality.
+**Goal:** Make NextOffer usable end to end without allowing frontend work to distract from backend quality.
 
 ## 5.1 Frontend foundations
 
@@ -947,7 +947,7 @@ Be ready to explain:
 # 11. Suggested repository layout at maturity
 
 ```text
-careerflow/
+nextoffer/
 ├── backend/
 │   ├── cmd/
 │   ├── internal/
@@ -1121,4 +1121,4 @@ At the end of the first two weeks, the goal is a small, correct vertical slice�
 
 **Build a strong backend. Make the product usable. Operate it on Linux. Automate delivery. Observe and recover from failures. Recreate and scale infrastructure only when the evidence justifies it.**
 
-CareerFlow should tell one coherent engineering story: you can build the service, understand its data and failure modes, deploy it safely, and operate it with evidence.
+NextOffer should tell one coherent engineering story: you can build the service, understand its data and failure modes, deploy it safely, and operate it with evidence.

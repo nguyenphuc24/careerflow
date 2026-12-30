@@ -1,4 +1,4 @@
-# DESIGN.md — CareerFlow Web (React)
+# DESIGN.md — NextOffer Web (React)
 
 ## 0. Nguồn sự thật
 Đặt prototype vào `docs/prototype/` (mỗi màn hình có `screen.png` và `code.html`).

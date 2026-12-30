@@ -31,7 +31,7 @@ Khi tài liệu mâu thuẫn: theo thứ tự ở `docs/DESIGN.md` mục 0. Vẫ
 ## Cách viết code
 - Thay đổi nhỏ nhất đáp ứng đủ task; dùng lại thứ có sẵn trước khi viết mới.
 - Không thêm dependency ngoài `docs/DESIGN.md` mục 1 nếu task không ghi.
-- Không commit khi chưa được yêu cầu.
+- Commit theo task: reviewer và tester đều PASS, đã cập nhật STATE.md và file task thì phiên chính tạo đúng một commit cho task đó, dạng `feat(frontend): <nội dung> (task NN)`. Chỉ stage file thuộc task. Task chưa PASS thì không commit; subagent không commit; không push khi chưa được yêu cầu.
 
 ## Định nghĩa hoàn thành
 1. Đạt mọi tiêu chí trong file task và `docs/DESIGN.md` mục 11.

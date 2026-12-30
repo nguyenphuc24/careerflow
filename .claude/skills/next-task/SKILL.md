@@ -30,4 +30,5 @@ Gọi từng agent bằng tool Agent và **chờ kết quả** rồi mới sang 
 - Chỉ đặt `Trạng thái: done` khi reviewer và tester đều PASS.
 - Cập nhật "Hiện tại" và thêm một dòng nhật ký trong `docs/STATE.md`.
 - Báo chủ dự án: kết quả, file đã đổi, số vòng sửa, lỗi còn lại, yêu cầu API mới, điều cần quyết định.
-- **Dừng và chờ.** Không sang task tiếp theo, không commit.
+- Task `done`: commit theo quy tắc "Commit theo task" trong `CLAUDE.md`. Chưa `done` thì không commit.
+- **Dừng và chờ.** Không sang task tiếp theo, không push.

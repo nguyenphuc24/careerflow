@@ -5,6 +5,7 @@ import { Companies } from './pages/Companies'
 import { ComingSoon } from './pages/ComingSoon'
 import { Login } from './pages/Login'
 import { NotFound } from './pages/NotFound'
+import { Settings } from './pages/Settings'
 
 // handle.title là tiêu đề trang trên header và tab trình duyệt.
 export const router = createBrowserRouter([
@@ -25,7 +26,7 @@ export const router = createBrowserRouter([
           { path: '/applications', element: <ComingSoon />, handle: { title: 'Hồ sơ ứng tuyển' } },
           { path: '/schedule', element: <ComingSoon />, handle: { title: 'Quản lý lịch trình' } },
           { path: '/stats', element: <ComingSoon />, handle: { title: 'Thống kê hành trình' } },
-          { path: '/settings', element: <ComingSoon />, handle: { title: 'Hồ sơ & Cài đặt' } },
+          { path: '/settings', element: <Settings />, handle: { title: 'Hồ sơ & Cài đặt' } },
           { path: '*', element: <NotFound />, handle: { title: 'Không tìm thấy trang' } },
         ],
       },

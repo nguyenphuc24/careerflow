@@ -13,6 +13,7 @@ const fail = (status, code) => json(status, { error: { code, message: code, requ
 let calls
 let loginReply
 let refreshReply
+let logoutReply
 let auth
 let client
 
@@ -22,6 +23,7 @@ globalThis.fetch = async (url, { headers }) => {
   const token = headers.get('Authorization')
   if (url.endsWith('/auth/refresh')) return refreshReply()
   if (url.endsWith('/auth/login')) return loginReply()
+  if (url.endsWith('/auth/logout')) return logoutReply()
   if (url.endsWith('/slow')) await new Promise((resolve) => globalThis.setTimeout(resolve, 50))
   return token === 'Bearer new' ? json(200, { ok: true }) : fail(401, 'unauthorized')
 }
@@ -73,6 +75,17 @@ test('token đã đổi sang tài khoản khác trong lúc chờ thì không g�
   await pending
   assert.equal(calls.filter((url) => url.endsWith('/slow')).length, 1)
   assert.equal(refreshCount(), 0)
+})
+
+test('đăng xuất hai lần cùng lúc chỉ gửi một request; lỗi thì giữ phiên và gửi lại được', async () => {
+  logoutReply = () => fail(500, 'internal_error')
+  await Promise.all([auth.logout(), auth.logout()].map((call) => assert.rejects(call, { code: 'internal_error' })))
+  assert.equal(calls.filter((url) => url.endsWith('/auth/logout')).length, 1)
+  assert.equal(auth.getUserId(), 'u1')
+  logoutReply = () => new globalThis.Response(null, { status: 204 })
+  await auth.logout()
+  assert.equal(auth.getAccessToken(), '')
+  assert.equal(auth.getUserId(), undefined)
 })
 
 test('return_to chỉ nhận đường dẫn trong site', async () => {

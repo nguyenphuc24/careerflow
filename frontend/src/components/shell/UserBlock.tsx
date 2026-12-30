@@ -1,26 +1,12 @@
-import { useState } from 'react'
 import { Link } from 'react-router'
-import { logout, useSession } from '../../api/auth'
-import { errorMessage } from '../../api/http'
+import { useLogout, useSession } from '../../api/auth'
 import { Icon } from '../ui/Icon'
 
 export function UserBlock({ collapsed }: { collapsed: boolean }) {
   const session = useSession()
-  const [pending, setPending] = useState(false)
-  const [error, setError] = useState<string>()
+  const { pending, error, handleLogout } = useLogout()
   if (session.status !== 'authenticated') return null
   const { full_name, email } = session.user
-
-  async function handleLogout() {
-    setPending(true)
-    setError(undefined)
-    try {
-      await logout()
-    } catch (reason) {
-      setError(`Chưa đăng xuất được. ${errorMessage(reason)}`)
-      setPending(false)
-    }
-  }
 
   return (
     <div className={`relative shrink-0 border-t border-border ${collapsed ? 'px-1 py-4' : 'p-4'}`}>

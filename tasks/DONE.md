@@ -4,6 +4,7 @@ Mới nhất ở trên cùng. Chi tiết cũ của task 01 đến 03: `git show 
 
 | Task | Ngày | Mô tả | Vòng sửa | Còn lại |
 |---|---|---|---|---|
+| 04 | 2026-12-30 | Trang Hồ sơ & Cài đặt phần xem, đăng xuất dùng chung với sidebar, độ rộng cột bảng công ty | 0 | Ba lỗi nhỏ chuyển sang task 11; cookie thật chưa thử vì chưa có backend |
 | 03 | 2026-12-30 | Quản lý công ty: ba chế độ xem, tìm, sắp xếp, phân trang, thêm, sửa, lưu trữ, xử lý 404/409/422 | 1 | AR-03, AR-04 đang mở |
 | 02 | 2026-12-30 | Đăng nhập, đăng ký, phiên, API client, `return_to`, đăng xuất | 1 | AR-01, AR-02 đang mở; Google và cookie thật chưa thử vì chưa có backend |
 | 01 | 2026-12-30 | Khung frontend, token, router, app shell | 0 | |
@@ -11,3 +12,4 @@ Mới nhất ở trên cùng. Chi tiết cũ của task 01 đến 03: `git show 
 ## Khác biệt so với prototype chờ chủ dự án xác nhận
 - **02**: chữ ô nhập 13px theo DESIGN.md mục 5; ô xác nhận mật khẩu có nút hiện mật khẩu; dưới 1024px ẩn card minh hoạ và dòng tính năng; mũi tên ở khối user thay bằng nút đăng xuất; placeholder mật khẩu ở tab đăng ký là "Ít nhất 8 ký tự".
 - **03**: nút icon mở website ở Thẻ và Danh sách khi website hợp lệ; Danh sách và Phân loại có đủ hai link và "Chỉnh sửa"; bảng có avatar nhưng không lặp địa điểm dưới tên vì đã có cột riêng.
+- **04**: padding card hồ sơ 20px theo DESIGN.md mục 5, prototype vẽ khoảng 24px.

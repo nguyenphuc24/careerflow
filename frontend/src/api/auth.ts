@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import { ApiError, errorMessage, send } from './http'
 
 export type User = { id: string; full_name: string; email: string; created_at: string }
@@ -69,10 +69,38 @@ export async function register(body: { full_name: string; email: string; passwor
   startSession(await authPost<Session>('register', body))
 }
 
-/** Lỗi thì ném ra và giữ nguyên phiên, để người dùng không tưởng đã đăng xuất khi cookie vẫn còn. */
-export async function logout() {
-  await authPost<void>('logout')
-  endSession(true)
+let loggingOut: Promise<void> | undefined
+
+/**
+ * Lỗi thì ném ra và giữ nguyên phiên, để người dùng không tưởng đã đăng xuất khi cookie vẫn còn.
+ * Gọi nhiều lần cùng lúc, kể cả từ hai nút khác nhau, chỉ gửi một request.
+ */
+export function logout() {
+  loggingOut ??= authPost<void>('logout')
+    .then(() => endSession(true))
+    .finally(() => {
+      loggingOut = undefined
+    })
+  return loggingOut
+}
+
+/** Xử lý chung cho mọi nút đăng xuất: khoá nút khi đang gửi, lỗi thì báo. */
+export function useLogout() {
+  const [pending, setPending] = useState(false)
+  const [error, setError] = useState<string>()
+
+  async function handleLogout() {
+    setPending(true)
+    setError(undefined)
+    try {
+      await logout()
+    } catch (reason) {
+      setError(`Chưa đăng xuất được. ${errorMessage(reason)}`)
+      setPending(false)
+    }
+  }
+
+  return { pending, error, handleLogout }
 }
 
 let refreshing: Promise<void> | undefined

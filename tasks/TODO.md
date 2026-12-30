@@ -22,40 +22,11 @@ Phụ thuộc: <số task hoặc "không có">
 
 ## Lượt này
 
-### 04: Trang Hồ sơ & Cài đặt, phần xem
-Trạng thái: todo
-Phụ thuộc: 02
-
-**Tài liệu cần đọc**
-- `docs/FEATURE.md` mục 2.2, 2.3
-- `docs/DESIGN.md` mục 3, 4, 5, 8 đến 11
-- `docs/prototype/settings/` (card đầu tiên)
-
-**Endpoint**
-Không gọi API mới: họ tên và email lấy từ phiên đang có (`useSession`), đăng xuất dùng lại `logout` của task 02.
-
-**Phạm vi**
-- `/settings` hiện card hồ sơ: avatar chữ, họ tên, email (chỉ đọc) và nút "Đăng xuất".
-- Đăng xuất ở đây và ở khối user của sidebar dùng chung một cách xử lý: khoá nút khi đang gửi, lỗi thì giữ phiên và báo.
-- Làm kèm, tồn đọng của task 03: ở chế độ Danh sách của `/companies`, một tên công ty khoảng 200 ký tự không được ép hẹp cột Lĩnh vực và Địa điểm tới mức chữ bị ngắt giữa từ.
-
-**Khác biệt được phép so với prototype**
-- Họ tên và email là chữ, không phải ô nhập; chưa có số điện thoại, portfolio và dòng giới thiệu. Task 05 thêm phần sửa.
-- Ẩn khối Google (task 06), hai tuỳ chọn nhắc nhở (Release 2) và khối xoá dữ liệu (chưa chốt quy định).
-
-**Ngoài phạm vi**
-Sửa hồ sơ, Google, thông báo, xoá dữ liệu.
-
-**Tiêu chí xong**
-- [ ] `/settings` hiện đúng họ tên và email của phiên; tên 100 ký tự và email 254 ký tự không làm trang cuộn ngang ở 390px.
-- [ ] Đăng xuất từ trang này về `/login`, Back không hiện lại dữ liệu; lỗi 500 hoặc mất mạng thì giữ phiên và có thông báo; bấm nhanh hai lần chỉ một request.
-- [ ] Đăng xuất từ sidebar (mở, thu gọn, drawer) vẫn chạy như trước.
-- [ ] Bảng công ty có một tên 200 ký tự: "Thương mại điện tử" ở cột Lĩnh vực không bị ngắt giữa từ tại 1280px; bảng vẫn cuộn trong khung ở 390px.
-- [ ] 1280×1024 khớp card đầu của `settings/screen.png` trừ khác biệt được phép; 390px không cuộn ngang.
+(trống)
 
 ## Lượt sau
 
-Các task dưới đây chờ contract. Endpoint ghi ở đây là đề xuất trong `docs/api-requests.md`; khi làm thì theo `api/openapi.yaml`.
+Task 05 đến 10 chờ contract; task 11 làm được ngay. Endpoint ghi ở đây là đề xuất trong `docs/api-requests.md`; khi làm thì theo `api/openapi.yaml`.
 
 ### 05: Sửa hồ sơ cá nhân
 Trạng thái: blocked (AR-05)
@@ -249,3 +220,26 @@ Biểu đồ, thống kê theo thời gian, thông báo, tìm nhanh trên header
 - [ ] Số liệu lỗi mà bảng chạy, hoặc ngược lại: phần chạy được vẫn hiện, phần lỗi có nút thử lại.
 - [ ] Hai nút tạo mở đúng dialog; link "Xem toàn bộ" về `/applications`.
 - [ ] 1280×1024 khớp `dashboard/screen.png` trừ khác biệt được phép; 390px StatCard xếp gọn, trang không cuộn ngang.
+
+### 11: Sửa lỗi nhỏ sau task 04
+Trạng thái: todo
+Phụ thuộc: 04
+
+**Tài liệu cần đọc**
+- `docs/DESIGN.md` mục 5, 8 đến 11
+
+**Endpoint**
+Không có endpoint mới.
+
+**Phạm vi**
+- `SessionGate.tsx`: sau khi đăng xuất, Back ngay lúc form đăng nhập chưa kịp hiện thì trang trắng. `<Navigate>` cũ còn mount nên không điều hướng lại. Gợi ý chưa thử: đặt `key` theo location.
+- `CompanyViews.tsx`: độ rộng tối thiểu mới của các cột làm bảng tràn khung ở 1280px khi cột "Cơ hội / Hồ sơ" dài. Gợi ý chưa thử: giảm cột Công ty từ 240px xuống khoảng 200px.
+- `useLogout`: đăng xuất lỗi sau khi người dùng đã rời trang hoặc đóng drawer thì vẫn phải báo. Dùng `toast` có sẵn.
+
+**Ngoài phạm vi**
+Đổi giao diện hay hành vi khác của đăng nhập và trang công ty.
+
+**Tiêu chí xong**
+- [ ] Từ `/companies` sang `/settings`, đăng xuất rồi gọi `history.back()` trước khi form hiện: luôn về form đăng nhập, không trắng, không lộ dữ liệu.
+- [ ] `/companies?view=list` ở 1280×1024, 20 công ty, một công ty có 120 cơ hội và 45 hồ sơ: bảng không cuộn ngang, "Chỉnh sửa" hiện đủ; "Thương mại điện tử" vẫn không ngắt giữa từ khi có tên 200 ký tự.
+- [ ] Đăng xuất lỗi 500 hoặc mất mạng sau khi rời `/settings` hoặc đóng drawer: vẫn có thông báo, giữ phiên.

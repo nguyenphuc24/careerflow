@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import type { Company } from '../../api/companies'
 import { groupByIndustry, websiteHref } from '../../lib/companies'
+import { Avatar } from '../ui/Avatar'
 import { Icon } from '../ui/Icon'
 
 type ViewProps = { companies: Company[]; onEdit: (company: Company, opener: HTMLElement) => void }
@@ -17,7 +18,7 @@ export function CompanyGrid({ companies, onEdit }: ViewProps) {
         >
           <div className="flex flex-col gap-3">
             <div className="flex items-center gap-3">
-              <CompanyAvatar company={company} className="size-10 text-base" />
+              <Avatar id={company.id} name={company.name} className="size-10 text-base" />
               <div className="min-w-0 flex-1 wrap-anywhere">
                 <h3 className="font-heading text-base font-semibold">{company.name}</h3>
                 <Subtitle parts={[company.industry, company.location]} />
@@ -46,9 +47,9 @@ export function CompanyTable({ companies, onEdit }: ViewProps) {
       <table className="w-full min-w-[860px] text-left">
         <thead className="border-b border-border text-xs text-muted">
           <tr>
-            <HeadCell>Công ty</HeadCell>
-            <HeadCell>Lĩnh vực</HeadCell>
-            <HeadCell>Địa điểm</HeadCell>
+            <HeadCell className="min-w-60">Công ty</HeadCell>
+            <HeadCell className="min-w-40">Lĩnh vực</HeadCell>
+            <HeadCell className="min-w-40">Địa điểm</HeadCell>
             <HeadCell>Cơ hội / Hồ sơ</HeadCell>
             <HeadCell className="text-right">Thao tác</HeadCell>
           </tr>
@@ -58,7 +59,7 @@ export function CompanyTable({ companies, onEdit }: ViewProps) {
             <tr key={company.id} className="transition-colors hover:bg-subtle">
               <td className="px-3 py-3.5">
                 <div className="flex items-center gap-3">
-                  <CompanyAvatar company={company} className="size-8 text-sm" />
+                  <Avatar id={company.id} name={company.name} className="size-8 text-sm" />
                   <span className="font-heading font-semibold wrap-anywhere">{company.name}</span>
                   <WebsiteLink company={company} />
                 </div>
@@ -157,25 +158,5 @@ function WebsiteLink({ company }: { company: Company }) {
     >
       <Icon name="open_in_new" />
     </a>
-  )
-}
-
-const avatarColors = [
-  'bg-primary-soft text-on-primary-soft',
-  'bg-success-soft text-on-success-soft',
-  'bg-warning-soft text-on-warning-soft',
-  'bg-info-soft text-on-info-soft',
-  'bg-danger-soft text-on-danger-soft',
-]
-
-function CompanyAvatar({ company, className }: { company: Company; className: string }) {
-  const hash = [...company.id].reduce((sum, char) => (sum * 31 + char.charCodeAt(0)) % 997, 0)
-  return (
-    <span
-      aria-hidden="true"
-      className={`flex shrink-0 items-center justify-center rounded-full font-heading font-semibold ${avatarColors[hash % avatarColors.length]} ${className}`}
-    >
-      {[...company.name.trim()][0]?.toLocaleUpperCase('vi')}
-    </span>
   )
 }

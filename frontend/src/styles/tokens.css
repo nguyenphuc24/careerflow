@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@import "@fontsource/mulish/600.css";
+@import "@fontsource/mulish/700.css";
+@import "@fontsource/commissioner/400.css";
+@import "@fontsource/commissioner/500.css";
+@import "@fontsource/commissioner/600.css";
+@import "@fontsource/spline-sans-mono/500.css";
+/* Đặt trong layer để class cỡ chữ của Tailwind ghi đè được 24px mặc định. */
+@import "material-symbols/outlined.css" layer(base);
+
+@theme {
+  --color-*: initial; /* bỏ bảng màu mặc định của Tailwind */
+  --color-transparent: transparent;
+  --color-white: #FFFFFF;
+  --color-primary: #004AC6;
+  --color-primary-soft: #EEF2FF;
+  --color-on-primary-soft: #1E3A8A;
+  --color-canvas: #F8F9FB;
+  --color-card: #FFFFFF;
+  --color-subtle: #F3F4F6; /* hover, nav active, nền tab */
+  --color-border: #E5E7EB;
+  --color-ink: #111827;
+  --color-ink-2: #4B5563;
+  --color-muted: #6B7280;
+  --color-pending: #F59E0B;
+  --color-success: #10B981;
+  --color-danger: #EF4444;
+  --color-info: #3B82F6;
+  --color-error: #BA1A1A; /* chữ lỗi, quá hạn */
+  --color-success-soft: #ECFDF5;
+  --color-on-success-soft: #065F46;
+  --color-warning-soft: #FFFBEB;
+  --color-on-warning-soft: #92400E;
+  --color-info-soft: #EFF6FF;
+  --color-on-info-soft: #1E40AF;
+  --color-danger-soft: #FEF2F2;
+  --color-on-danger-soft: #991B1B;
+
+  --font-heading: "Mulish", sans-serif;
+  --font-body: "Commissioner", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
+
+  --radius-sm: 6px; /* tab con, checkbox */
+  --radius-md: 8px; /* button, input */
+  --radius-lg: 12px; /* card, table, modal */
+
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: ease-out;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas font-body text-sm text-ink;
+  }
+
+  button:not(:disabled, [aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}

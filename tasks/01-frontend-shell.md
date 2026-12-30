@@ -1,6 +1,6 @@
 # 01: Khung frontend, token và app shell
 
-Trạng thái: todo
+Trạng thái: done
 Phụ thuộc: không có
 
 ## Tài liệu cần đọc
@@ -31,10 +31,10 @@ Không gọi API. Chỉ cấu hình proxy.
 Đăng nhập, API client, dark mode, test framework.
 
 ## Tiêu chí xong
-- [ ] `npm install`, `npm run build`, `npm run typecheck`, `npm run lint` chạy sạch.
-- [ ] Mọi route ở DESIGN.md mục 7 mở được; URL lạ có trang không tìm thấy và đường quay về.
-- [ ] Nav item đúng nhóm, đúng thứ tự, item hiện tại có `aria-current="page"`.
-- [ ] 1280×1024: sidebar và header khớp `companies/screen.png`.
-- [ ] 390px: sidebar thành drawer; mở bằng nút, đóng bằng Esc và khi chọn mục; focus trả về nút mở; trang không cuộn ngang.
-- [ ] Không còn mã hex ngoài `tokens.css` và file SVG logo; class màu mặc định của Tailwind không có tác dụng.
-- [ ] Với Prism đang chạy, `GET /api/v1/me` không có token qua dev server trả 401 đúng dạng `Error`.
+- [x] `npm install`, `npm run build`, `npm run typecheck`, `npm run lint` chạy sạch.
+- [x] Mọi route ở DESIGN.md mục 7 mở được; URL lạ có trang không tìm thấy và đường quay về.
+- [x] Nav item đúng nhóm, đúng thứ tự, item hiện tại có `aria-current="page"`.
+- [x] 1280×1024: sidebar và header khớp `companies/screen.png`.
+- [x] 390px: sidebar thành drawer; mở bằng nút, đóng bằng Esc và khi chọn mục; focus trả về nút mở; trang không cuộn ngang.
+- [x] Không còn mã hex ngoài `tokens.css` và file SVG logo; class màu mặc định của Tailwind không có tác dụng.
+- [x] Với Prism đang chạy, `GET /api/v1/me` không có token qua dev server trả 401 đúng dạng `Error`.

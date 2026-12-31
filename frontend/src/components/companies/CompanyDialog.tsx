@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { companyPath, type Company, type CompanyInput } from '../../api/companies'
 import { ApiError, errorMessage } from '../../api/http'
 import { useGet } from '../../api/useGet'
+import { useRun } from '../../lib/useRun'
 import { Dialog } from '../ui/Dialog'
 import { ErrorState } from '../ui/ErrorState'
 import { Skeleton } from '../ui/Skeleton'
@@ -19,21 +20,7 @@ type CompanyDialogProps = {
 }
 
 export function CompanyDialog({ companyId, onClose, onReturnFocus, onDone, onStale }: CompanyDialogProps) {
-  const [pending, setPending] = useState(false)
-  const running = useRef(false) // chặn ngay lần gửi thứ hai, trước khi nút kịp khoá
-
-  async function run(action: () => Promise<void>) {
-    if (running.current) return
-    running.current = true
-    setPending(true)
-    try {
-      await action()
-    } finally {
-      running.current = false
-      setPending(false)
-    }
-  }
-
+  const { pending, run } = useRun()
   const formProps = { pending, run, onDone }
   return (
     <Dialog

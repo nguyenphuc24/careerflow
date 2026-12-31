@@ -25,6 +25,6 @@ export function controlProps(id: string, error: string | undefined, className: s
     id,
     'aria-invalid': error ? true : undefined,
     'aria-describedby': error ? `${id}-error` : undefined,
-    className: `block w-full rounded-md border bg-card py-2 text-[13px]/[20px] outline-none placeholder:text-muted focus:border-primary focus:ring-1 focus:ring-primary ${error ? 'border-error' : 'border-border'} ${className}`,
+    className: `block w-full rounded-md border bg-card py-2 text-[13px]/[20px] outline-none placeholder:text-muted read-only:bg-subtle read-only:text-ink-2 focus:border-primary focus:ring-1 focus:ring-primary ${error ? 'border-error' : 'border-border'} ${className}`,
   }
 }

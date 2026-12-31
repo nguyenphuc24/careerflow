@@ -129,3 +129,12 @@ Contract đủ các quyết định dưới đây đã nằm trong `api/openapi.
 - Đề xuất: trả bản ghi với `archived_at` null; gọi lại vẫn trả 200; lỗi 401, 404.
 - Phần bị chặn: cả task 14; phần khôi phục của task 07 và 09.
 - Quyết định (2026-12-31): theo đề xuất. Chỉ khôi phục đúng mục đã chọn, giữ nguyên trạng thái, ghi chú và lịch sử.
+
+### AR-12: Liên kết và huỷ Google có tăng `version` của `User` không
+- Trạng thái: đã nhận
+- Task: 06
+- Cần gì: contract nói rõ `version` của `User` có đổi khi liên kết hoặc huỷ liên kết Google không.
+- Vì sao: form hồ sơ giữ `version` lúc tải. Nếu huỷ liên kết làm tăng `version`, lần lưu hồ sơ ngay sau đó gặp 409 dù không ai sửa hồ sơ (FEATURE.md mục 2.2, 2.3).
+- Đề xuất: không tăng; `version` chỉ tăng khi `PATCH /api/v1/me` thành công.
+- Phần bị chặn: không. Nếu có tăng, frontend vẫn xử lý được như một 409 thường, chỉ phiền người dùng.
+- Quyết định (2026-12-31): không tăng. `version` của `User` chỉ tăng khi `PATCH /api/v1/me` thành công. Contract chưa ghi câu này.

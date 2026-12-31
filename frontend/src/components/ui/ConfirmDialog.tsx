@@ -10,12 +10,22 @@ type ConfirmDialogProps = {
   title: string
   description: string
   confirmLabel: string
+  /** Đổi khi nhãn "Huỷ" dễ nhầm với nút xác nhận. */
+  cancelLabel?: string
   pending: boolean
   /** Lỗi ném ra được hiện trong hộp. Thành công thì nơi gọi tự gỡ hộp. */
   onConfirm: () => Promise<void>
 }
 
-export function ConfirmDialog({ trigger, title, description, confirmLabel, pending, onConfirm }: ConfirmDialogProps) {
+export function ConfirmDialog({
+  trigger,
+  title,
+  description,
+  confirmLabel,
+  cancelLabel = 'Huỷ',
+  pending,
+  onConfirm,
+}: ConfirmDialogProps) {
   const [open, setOpen] = useState(false)
   const [error, setError] = useState<string>()
 
@@ -41,7 +51,7 @@ export function ConfirmDialog({ trigger, title, description, confirmLabel, pendi
         <AlertDialog.Overlay className={overlayClass} />
         <AlertDialog.Content className={`${dialogClass} max-w-md`}>
           <AlertDialog.Title className="font-heading text-base font-semibold wrap-anywhere">{title}</AlertDialog.Title>
-          <AlertDialog.Description className="text-ink-2">{description}</AlertDialog.Description>
+          <AlertDialog.Description className="wrap-anywhere text-ink-2">{description}</AlertDialog.Description>
           {error && (
             <p role="alert" className="rounded-md bg-danger-soft px-3 py-2 text-[13px]/[18px] text-on-danger-soft">
               {error}
@@ -50,7 +60,7 @@ export function ConfirmDialog({ trigger, title, description, confirmLabel, pendi
           <div className="flex flex-wrap justify-end gap-3">
             <AlertDialog.Cancel asChild>
               <Button variant="secondary" locked={pending}>
-                Huỷ
+                {cancelLabel}
               </Button>
             </AlertDialog.Cancel>
             {/* Không dùng AlertDialog.Action vì nó đóng hộp trước khi có kết quả. */}

@@ -1,4 +1,5 @@
 import type { Company, CompanyInput } from '../api/companies'
+import { lengthErrors, normalizeHttpUrl, readText } from './form'
 
 export const companyViews = ['grid', 'list', 'category'] as const
 export type CompanyView = (typeof companyViews)[number]
@@ -64,27 +65,17 @@ export type CompanyField = keyof typeof companyFields
 
 /** Đổi dữ liệu form thành body của contract, kèm lỗi theo field. */
 export function parseCompanyForm(form: FormData) {
-  const read = (field: CompanyField) => String(form.get(field) ?? '').trim() || null
+  const website = readText(form, 'website')
   const body: CompanyInput = {
-    name: read('name') ?? '',
-    industry: read('industry'),
-    location: read('location'),
-    website: read('website'),
-    notes: read('notes'),
+    name: readText(form, 'name') ?? '',
+    industry: readText(form, 'industry'),
+    location: readText(form, 'location'),
+    website: website && (normalizeHttpUrl(website) ?? website),
+    notes: readText(form, 'notes'),
   }
-
-  const errors: Partial<Record<string, string>> = {}
-  if (body.website) {
-    if (!/^https?:\/\//i.test(body.website) || !URL.canParse(body.website)) {
-      errors.website = 'Website cần là địa chỉ đầy đủ, ví dụ https://congty.vn.'
-    } else if (!/^https?:\/\/[!-~]+$/.test(body.website)) {
-      // Contract cần URI chỉ gồm ASCII và giao thức viết thường.
-      body.website = new URL(body.website).href
-    }
-  }
-  for (const [field, { label, max }] of Object.entries(companyFields)) {
-    // Contract đếm theo ký tự Unicode, `.length` đếm theo UTF-16.
-    if ([...(body[field as CompanyField] ?? '')].length > max) errors[field] = `${label} tối đa ${max} ký tự.`
+  const errors = lengthErrors(companyFields, body)
+  if (website && !normalizeHttpUrl(website)) {
+    errors.website ??= 'Website cần là địa chỉ đầy đủ, ví dụ https://congty.vn.'
   }
   if (!body.name) errors.name = 'Nhập tên công ty.'
   return { body, errors }

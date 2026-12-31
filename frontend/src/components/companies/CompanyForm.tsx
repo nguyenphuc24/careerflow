@@ -4,6 +4,7 @@ import { ApiError, errorMessage } from '../../api/http'
 import { companyFields, parseCompanyForm, type CompanyField } from '../../lib/companies'
 import { Button } from '../ui/Button'
 import { ConfirmDialog } from '../ui/ConfirmDialog'
+import { ConflictNotice } from '../ui/ConflictNotice'
 import { TextArea } from '../ui/TextArea'
 import { TextField } from '../ui/TextField'
 
@@ -80,7 +81,9 @@ export function CompanyForm({ company, unsaved, pending, run, onDone, onConflict
 
   return (
     <form ref={formRef} noValidate onSubmit={handleSubmit} className="flex flex-col gap-4">
-      {company && unsaved && <ConflictNotice company={company} unsaved={unsaved} />}
+      {company && unsaved && (
+        <ConflictNotice subject="Công ty này" fields={companyFields} unsaved={unsaved} current={company} />
+      )}
       <TextField {...field('name')} icon="apartment" required autoFocus />
       <TextField {...field('industry')} icon="category" />
       <TextField {...field('location')} icon="location_on" />
@@ -113,32 +116,5 @@ export function CompanyForm({ company, unsaved, pending, run, onDone, onConflict
         </Button>
       </div>
     </form>
-  )
-}
-
-function ConflictNotice({ company, unsaved }: { company: Company; unsaved: Partial<CompanyInput> }) {
-  const lost = (Object.entries(unsaved) as [CompanyField, string | null][]).filter(
-    ([field, value]) => value !== company[field],
-  )
-  return (
-    <div
-      role="alert"
-      className="flex flex-col gap-2 rounded-md bg-warning-soft px-3 py-2 text-[13px]/[18px] text-on-warning-soft"
-    >
-      <p>
-        Công ty này đã được thay đổi ở nơi khác. Form đang hiện bản mới nhất
-        {lost.length > 0 && ', thay đổi của bạn chưa được lưu'}.
-      </p>
-      {lost.length > 0 && (
-        <dl className="max-h-40 overflow-y-auto wrap-anywhere whitespace-pre-wrap">
-          {lost.map(([field, value]) => (
-            <div key={field}>
-              <dt className="inline font-medium">{companyFields[field].label} bạn đã nhập: </dt>
-              <dd className="inline">{value ?? '(để trống)'}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-    </div>
   )
 }

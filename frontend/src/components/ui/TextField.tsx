@@ -2,9 +2,9 @@ import { useId, useState, type ComponentProps } from 'react'
 import { controlProps, Field } from './Field'
 import { Icon } from './Icon'
 
-type TextFieldProps = ComponentProps<'input'> & { label: string; icon: string; error?: string }
+type TextFieldProps = ComponentProps<'input'> & { label: string; icon?: string; error?: string }
 
-/** Ô nhập có nhãn, icon và dòng lỗi. `type="password"` có thêm nút hiện mật khẩu. */
+/** Ô nhập có nhãn, icon (nếu có) và dòng lỗi. `type="password"` có thêm nút hiện mật khẩu. */
 export function TextField({ label, icon, error, type = 'text', ...props }: TextFieldProps) {
   const id = useId()
   const [revealed, setRevealed] = useState(false)
@@ -13,13 +13,15 @@ export function TextField({ label, icon, error, type = 'text', ...props }: TextF
   return (
     <Field id={id} label={label} error={error}>
       <div className="relative">
-        <Icon
-          name={icon}
-          className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-[18px] text-muted"
-        />
+        {icon && (
+          <Icon
+            name={icon}
+            className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-[18px] text-muted"
+          />
+        )}
         <input
           type={revealed ? 'text' : type}
-          {...controlProps(id, error, `pl-9 ${isPassword ? 'pr-10' : 'pr-3'}`)}
+          {...controlProps(id, error, `${icon ? 'pl-9' : 'pl-3'} ${isPassword ? 'pr-10' : 'pr-3'}`)}
           {...props}
         />
         {isPassword && (

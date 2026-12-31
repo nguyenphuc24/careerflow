@@ -2,7 +2,18 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { toast } from '../lib/toast'
 import { ApiError, errorMessage, send } from './http'
 
-export type User = { id: string; full_name: string; email: string; created_at: string }
+export type User = {
+  id: string
+  full_name: string
+  email: string
+  phone: string | null
+  portfolio_url: string | null
+  has_password: boolean
+  /** null khi chưa liên kết Google. */
+  google_email: string | null
+  version: number
+  created_at: string
+}
 type Session = { access_token: string; token_type: 'Bearer'; expires_in: number; user: User }
 
 type SessionState =
@@ -47,8 +58,17 @@ export function getAccessToken() {
   return accessToken
 }
 
+export function getSessionUser() {
+  return state.status === 'authenticated' ? state.user : undefined
+}
+
 export function getUserId() {
-  return state.status === 'authenticated' ? state.user.id : undefined
+  return getSessionUser()?.id
+}
+
+/** Cập nhật người dùng của phiên hiện tại; bỏ qua nếu phiên đã kết thúc hoặc đổi tài khoản. */
+export function setSessionUser(user: User) {
+  if (getUserId() === user.id) setState({ status: 'authenticated', user })
 }
 
 /**

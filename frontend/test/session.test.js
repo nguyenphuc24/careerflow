@@ -14,6 +14,8 @@ let calls
 let loginReply
 let refreshReply
 let logoutReply
+let unlinkReply
+let linkReply
 let auth
 let client
 
@@ -24,6 +26,8 @@ globalThis.fetch = async (url, { headers }) => {
   if (url.endsWith('/auth/refresh')) return refreshReply()
   if (url.endsWith('/auth/login')) return loginReply()
   if (url.endsWith('/auth/logout')) return logoutReply()
+  if (url.endsWith('/me/google')) return unlinkReply()
+  if (url.endsWith('/me/google/link')) return linkReply()
   if (url.endsWith('/slow')) await new Promise((resolve) => globalThis.setTimeout(resolve, 50))
   return token === 'Bearer new' ? json(200, { ok: true }) : fail(401, 'unauthorized')
 }
@@ -75,6 +79,57 @@ test('token đã đổi sang tài khoản khác trong lúc chờ thì không g�
   await pending
   assert.equal(calls.filter((url) => url.endsWith('/slow')).length, 1)
   assert.equal(refreshCount(), 0)
+})
+
+test('cập nhật người dùng không đổi tài khoản và không dựng lại phiên đã đăng xuất', async () => {
+  auth.setSessionUser(otherUser)
+  assert.equal(auth.getUserId(), 'u1')
+  logoutReply = () => new globalThis.Response(null, { status: 204 })
+  await auth.logout()
+  auth.setSessionUser(user)
+  assert.equal(auth.getUserId(), undefined)
+})
+
+test('huỷ liên kết Google chỉ đổi google_email trên người dùng hiện tại của phiên', async () => {
+  const { unlinkGoogle } = await vite.ssrLoadModule('/src/api/me.ts')
+  const noContent = () => new globalThis.Response(null, { status: 204 })
+  const linked = { ...user, google_email: 'a@gmail.com' }
+
+  auth.setSessionUser(linked)
+  unlinkReply = () => {
+    auth.setSessionUser({ ...linked, full_name: 'Tên mới' })
+    return noContent()
+  }
+  await unlinkGoogle()
+  assert.deepEqual(auth.getSessionUser(), { ...user, full_name: 'Tên mới', google_email: null })
+
+  const other = { ...otherUser, google_email: 'b@gmail.com' }
+  loginReply = () => json(200, { access_token: 'new', user: other })
+  unlinkReply = async () => {
+    await auth.login({ email: 'b@example.com', password: 'x' })
+    return noContent()
+  }
+  await unlinkGoogle()
+  assert.deepEqual(auth.getSessionUser(), other)
+
+  logoutReply = noContent
+  unlinkReply = async () => {
+    await auth.logout()
+    return noContent()
+  }
+  await unlinkGoogle()
+  assert.equal(auth.getSessionUser(), undefined)
+})
+
+test('chỉ nhận authorize_url là https', async () => {
+  const { startGoogleLink } = await vite.ssrLoadModule('/src/api/me.ts')
+  const https = 'https://accounts.google.com/o/oauth2/v2/auth?state=x'
+  linkReply = () => json(200, { authorize_url: https })
+  assert.equal(await startGoogleLink(), https)
+  for (const value of ['http://accounts.google.com/', 'javascript:alert(1)', '/settings', '', null]) {
+    linkReply = () => json(200, { authorize_url: value })
+    await assert.rejects(startGoogleLink(), String(value))
+  }
 })
 
 test('đăng xuất hai lần cùng lúc chỉ gửi một request; lỗi thì giữ phiên và gửi lại được', async () => {

@@ -28,61 +28,6 @@ Phụ thuộc: <số task hoặc "không có">
 
 Contract đã có đủ endpoint cho các task dưới đây (AR-01 đến AR-11).
 
-### 05: Sửa hồ sơ cá nhân
-Trạng thái: todo
-Phụ thuộc: 04
-
-**Tài liệu cần đọc**
-- `docs/FEATURE.md` mục 2.3
-- `docs/DESIGN.md` mục 5, 8 đến 11
-- `docs/prototype/settings/` (card đầu tiên)
-
-**Endpoint**
-- `GET /api/v1/me`, `PATCH /api/v1/me` (AR-05)
-
-**Phạm vi**
-- Form trong card hồ sơ: họ tên, số điện thoại, đường dẫn portfolio hoặc LinkedIn. Email chỉ đọc.
-- Lưu xong thì tên ở sidebar đổi theo ngay.
-- Dùng lại các ô nhập và cách xử lý 409, 422 của task 03.
-
-**Ngoài phạm vi**
-Đổi email, đổi mật khẩu, tải ảnh đại diện, xoá tài khoản.
-
-**Tiêu chí xong**
-- [ ] Đủ trạng thái đang tải, có dữ liệu, lỗi kèm nút thử lại.
-- [ ] Body đúng contract, ô để trống gửi `null`, giới hạn độ dài khớp contract; lỗi 422 nằm cạnh field.
-- [ ] 409: báo, tải bản mới, không ghi đè.
-- [ ] Nút lưu khoá khi đang gửi; bấm nhanh hai lần chỉ một request; lỗi 500 hoặc mất mạng giữ nội dung đã nhập.
-- [ ] Lưu thành công có thông báo, tên ở sidebar cập nhật không cần tải lại trang.
-- [ ] 1280×1024 khớp card đầu của `settings/screen.png` trừ khác biệt được phép; 390px form một cột, không cuộn ngang.
-
-### 06: Liên kết và huỷ liên kết Google
-Trạng thái: todo
-Phụ thuộc: 04
-
-**Tài liệu cần đọc**
-- `docs/FEATURE.md` mục 2.2
-- `docs/DESIGN.md` mục 5, 8 đến 11
-- `docs/prototype/settings/` (khối "Tài khoản Google")
-
-**Endpoint**
-- Xem, bắt đầu và huỷ liên kết (AR-06)
-
-**Phạm vi**
-- Khối "Tài khoản Google" ở `/settings`: đã liên kết với email nào, hoặc chưa liên kết; nút tương ứng.
-- Huỷ liên kết phải xác nhận. Không huỷ được khi Google là cách đăng nhập duy nhất, và nói rõ lý do.
-- Liên kết xong hoặc thất bại thì quay về `/settings` kèm thông báo.
-
-**Ngoài phạm vi**
-Đặt mật khẩu cho tài khoản chỉ có Google, hai tuỳ chọn nhắc nhở.
-
-**Tiêu chí xong**
-- [ ] Hiện đúng ba tình huống: chưa liên kết, đã liên kết và còn mật khẩu, chỉ có Google.
-- [ ] Huỷ liên kết có hộp xác nhận, bấm nhanh hai lần chỉ một request; lỗi từ backend có thông báo tiếng Việt.
-- [ ] Mỗi mã lỗi liên kết trong contract có câu riêng; mã lạ có câu chung.
-- [ ] Access token không xuất hiện trong URL khi bắt đầu liên kết.
-- [ ] 390px không cuộn ngang; dùng được bằng bàn phím.
-
 ### 14: Khôi phục công ty đã lưu trữ
 Trạng thái: todo
 Phụ thuộc: 03

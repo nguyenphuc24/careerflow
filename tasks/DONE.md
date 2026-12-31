@@ -4,6 +4,12 @@ Mới nhất ở trên cùng. Chi tiết cũ của task 01 đến 03: `git show 
 
 | Task | Ngày | Mô tả | Vòng sửa | Còn lại |
 |---|---|---|---|---|
+| 10 | 2026-12-31 | Trang tổng quan: bốn số liệu, hồ sơ gần đây, hướng dẫn bước đầu, lỗi từng phần | 0 | Chưa thử với backend thật |
+| 12 | 2026-12-31 | Kéo thả thẻ kanban để đổi trạng thái, menu "Chuyển sang" cho bàn phím và cảm ứng | 0 | Chưa thử kéo thả trên Firefox và Safari; chưa thử với backend thật |
+| 09 | 2026-12-31 | Khung chi tiết hồ sơ: sửa, đổi trạng thái, lịch sử, ghi chú, lưu trữ và khôi phục | 0 | Thông báo đang hiện thì Esc đầu tiên đóng thông báo, Esc thứ hai mới đóng khung; chưa thử với backend thật |
+| 08 | 2026-12-31 | Bảng kanban bảy cột và danh sách hồ sơ, lọc, tạo hồ sơ từ cơ hội đã lưu hoặc nhập mới | 0 | Back sau khi lọc ngày bỏ luôn bộ lọc chọn ngay trước đó; chưa thử với backend thật |
+| 07 | 2026-12-31 | Cơ hội việc làm: ba chế độ xem, bộ lọc, thêm, sửa, lưu trữ, khôi phục | 0 | Chưa thử với backend thật |
+| 14 | 2026-12-31 | Xem và khôi phục công ty đã lưu trữ, "Hoàn tác" trên thông báo, dọn thông báo cũ khi đăng xuất | 0 | Chưa thử với backend thật |
 | 06 | 2026-12-31 | Khối liên kết và huỷ liên kết Google ở `/settings`, thông báo khi quay về từ Google, focus sau "Thử lại" | 1 | Google và backend thật chưa thử; hiếm: hồ sơ lưu xong sau khi huỷ có thể tạm hiện lại "đã liên kết" |
 | 05 | 2026-12-31 | Sửa hồ sơ cá nhân ở `/settings`, xử lý 409/422; tách form, chống gửi hai lần và khung 409 dùng chung với trang công ty | 0 | Focus sau "Thử lại" chuyển sang task 06; chưa thử với backend thật |
 | 13 | 2026-12-31 | "Công ty" xuống cuối nhóm Theo dõi ở sidebar và drawer | 0 | DESIGN.md mục 4 còn ghi thứ tự cũ, chờ chủ dự án sửa |

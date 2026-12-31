@@ -1,7 +1,7 @@
 import { Tabs } from 'radix-ui'
 import { Icon } from './Icon'
 
-type SegmentedTabsProps = { label: string; items: { value: string; label: string; icon: string }[] }
+type SegmentedTabsProps = { label: string; items: { value: string; label: string; icon?: string }[] }
 
 /** Thanh chọn của Radix Tabs, đặt trong `Tabs.Root`. */
 export function SegmentedTabs({ label, items }: SegmentedTabsProps) {
@@ -16,7 +16,7 @@ export function SegmentedTabs({ label, items }: SegmentedTabsProps) {
           value={item.value}
           className="inline-flex shrink-0 items-center gap-1 rounded-sm px-2.5 py-1 text-xs font-medium text-ink-2 transition-colors hover:text-ink data-[state=active]:bg-card data-[state=active]:text-ink"
         >
-          <Icon name={item.icon} className="text-[16px]" />
+          {item.icon && <Icon name={item.icon} className="text-[16px]" />}
           {item.label}
         </Tabs.Trigger>
       ))}

@@ -1,8 +1,10 @@
 import { Tabs } from 'radix-ui'
-import { useEffect, useEffectEvent, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Navigate, useSearchParams } from 'react-router'
-import type { CompanyList } from '../api/companies'
+import { sessionToast } from '../api/auth'
+import { restoreCompany, type Company, type CompanyList } from '../api/companies'
 import { errorMessage } from '../api/http'
+import { restoreItem } from '../api/restore'
 import { useGet } from '../api/useGet'
 import { CompanyDialog } from '../components/companies/CompanyDialog'
 import { CompanyGrid, CompanyGroups, CompanyTable } from '../components/companies/CompanyViews'
@@ -11,11 +13,13 @@ import { EmptyState } from '../components/ui/EmptyState'
 import { ErrorState } from '../components/ui/ErrorState'
 import { Icon } from '../components/ui/Icon'
 import { Pagination } from '../components/ui/Pagination'
+import { SearchBox } from '../components/ui/SearchBox'
 import { SegmentedTabs } from '../components/ui/SegmentedTabs'
 import { Select } from '../components/ui/Select'
 import { Skeleton } from '../components/ui/Skeleton'
+import { useChanged } from '../lib/changed'
 import { companyListPath, companySorts, readCompanyParams } from '../lib/companies'
-import { toast } from '../lib/toast'
+import { useRun } from '../lib/useRun'
 
 const views = {
   grid: { label: 'Thẻ', icon: 'grid_view', Component: CompanyGrid },
@@ -26,13 +30,17 @@ const viewTabs = Object.entries(views).map(([value, { label, icon }]) => ({ valu
 
 export function Companies() {
   const [params, setParams] = useSearchParams()
-  const { view, sort, page, q } = readCompanyParams(params)
-  const { data: list, error, loading, reload } = useGet<CompanyList>(companyListPath({ q, sort, page }))
+  const { view, archived, sort, page, q } = readCompanyParams(params)
+  const { data: list, error, loading, reload } = useGet<CompanyList>(companyListPath({ q, sort, page, archived }))
+  useChanged(reload)
+  // Response có thể về khi trang đã đóng và người dùng đã đăng xuất.
+  const [notify] = useState(sessionToast)
   const [dialog, setDialog] = useState<{ companyId?: string }>()
+  const { pending: restoring, run: runRestore } = useRun()
   const openerRef = useRef<HTMLElement>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
 
-  // Nút đã mở dialog có thể mất sau khi danh sách tải lại, ví dụ vừa lưu trữ: đưa focus về tiêu đề.
+  // Nút vừa bấm có thể mất sau khi danh sách tải lại, ví dụ vừa lưu trữ hoặc khôi phục: đưa focus về tiêu đề.
   useEffect(() => {
     if (dialog || !openerRef.current || openerRef.current.isConnected) return
     openerRef.current = null
@@ -42,6 +50,11 @@ export function Companies() {
   function openDialog(opener: HTMLElement, companyId?: string) {
     openerRef.current = opener
     setDialog({ companyId })
+  }
+
+  function handleRestore({ id, name }: Company, opener: HTMLElement) {
+    openerRef.current = opener
+    void runRestore(() => restoreItem(name, () => restoreCompany(id)))
   }
 
   function returnFocus() {
@@ -70,6 +83,10 @@ export function Companies() {
     setParams(withParams(sortChanged ? { view: next, page: null } : { view: next }))
   }
 
+  function changeList(next: string) {
+    setParams(withParams({ archived: next === 'archived' ? 'true' : null, page: null }))
+  }
+
   function changePage(next: number) {
     setParams(withParams({ page: String(next) }))
     window.scrollTo(0, 0)
@@ -89,10 +106,23 @@ export function Companies() {
       return (
         <EmptyState
           icon="search_off"
-          message={`Không tìm thấy công ty nào có tên chứa “${q}”.`}
+          message={`Không tìm thấy công ty ${archived ? 'đã lưu trữ ' : ''}nào có tên chứa “${q}”.`}
           action={
             <Button variant="secondary" onClick={() => focusHeadingThen(() => setParams(withParams({ q: null, page: null })))}>
               Xoá tìm kiếm
+            </Button>
+          }
+        />
+      )
+    }
+    if (isEmpty && archived) {
+      return (
+        <EmptyState
+          icon="inventory_2"
+          message="Chưa có công ty nào được lưu trữ."
+          action={
+            <Button variant="secondary" onClick={() => focusHeadingThen(() => changeList('active'))}>
+              Xem công ty đang theo dõi
             </Button>
           }
         />
@@ -111,7 +141,12 @@ export function Companies() {
     const { Component } = views[view]
     return (
       <div aria-busy={loading} className={`flex flex-col gap-5 transition-opacity ${loading ? 'opacity-60' : ''}`}>
-        <Component companies={list.data} onEdit={(company, opener) => openDialog(opener, company.id)} />
+        <Component
+          companies={list.data}
+          onEdit={(company, opener) => openDialog(opener, company.id)}
+          onRestore={handleRestore}
+          restoreLocked={restoring || loading}
+        />
         <Pagination page={page} totalPages={total_pages} onPageChange={changePage} />
       </div>
     )
@@ -137,20 +172,30 @@ export function Companies() {
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <SearchBox
+          label="Tìm công ty theo tên"
+          placeholder="Tìm theo tên công ty..."
           value={q}
           onSearch={(next) => setParams(withParams({ q: next, page: null }), { replace: true })}
         />
-        <Select
-          label="Sắp xếp"
-          value={sort}
-          options={companySorts}
-          disabled={view === 'category'}
-          onChange={(next) => setParams(withParams({ sort: next, page: null }))}
-        />
+        <div className="flex flex-wrap items-center gap-3">
+          <Select
+            label="Danh sách công ty"
+            value={archived ? 'archived' : 'active'}
+            options={{ active: 'Đang theo dõi', archived: 'Đã lưu trữ' }}
+            onChange={changeList}
+          />
+          <Select
+            label="Sắp xếp"
+            value={sort}
+            options={companySorts}
+            disabled={view === 'category'}
+            onChange={(next) => setParams(withParams({ sort: next, page: null }))}
+          />
+        </div>
       </div>
 
       <p role="status" className="sr-only">
-        {loading ? 'Đang tải danh sách công ty...' : list && `${list.pagination.total_items} công ty`}
+        {loading ? 'Đang tải danh sách công ty...' : list && `${list.pagination.total_items} công ty${archived ? ' đã lưu trữ' : ''}`}
       </p>
       <Tabs.Content value={view}>{renderList()}</Tabs.Content>
 
@@ -160,62 +205,14 @@ export function Companies() {
           onClose={() => setDialog(undefined)}
           onReturnFocus={returnFocus}
           onStale={reload}
-          onDone={(message) => {
+          onDone={(message, action) => {
             setDialog(undefined)
-            toast(message)
+            notify(message, action)
             reload()
           }}
         />
       )}
     </Tabs.Root>
-  )
-}
-
-type SearchBoxProps = { value: string; onSearch: (q: string) => void }
-
-/** Ô tìm giữ chữ đang gõ và chỉ báo ra ngoài khi ngừng gõ 300ms. */
-function SearchBox({ value, onSearch }: SearchBoxProps) {
-  const [text, setText] = useState(value)
-  const [previous, setPrevious] = useState(value)
-  const [sent, setSent] = useState(value)
-
-  // URL đổi không phải do ô này gửi (Back, xoá tìm kiếm) thì chép vào ô; do ô này gửi thì giữ chữ đang gõ tiếp.
-  if (value !== previous) {
-    setPrevious(value)
-    if (value !== sent) {
-      setText(value)
-      setSent(value)
-    }
-  }
-
-  const search = useEffectEvent((next: string) => {
-    setSent(next)
-    onSearch(next)
-  })
-
-  useEffect(() => {
-    const next = text.trim()
-    if (next === value) return
-    const timer = setTimeout(() => search(next), 300)
-    return () => clearTimeout(timer)
-  }, [text, value])
-
-  return (
-    <div className="relative w-full sm:w-64">
-      <Icon
-        name="search"
-        className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-[18px] text-muted"
-      />
-      <input
-        type="search"
-        aria-label="Tìm công ty theo tên"
-        placeholder="Tìm theo tên công ty..."
-        maxLength={200}
-        value={text}
-        onChange={(event) => setText(event.target.value)}
-        className="block w-full rounded-md border border-border bg-card py-2 pr-3 pl-9 text-[13px]/[20px] outline-none placeholder:text-muted focus:border-primary focus:ring-1 focus:ring-primary"
-      />
-    </div>
   )
 }
 

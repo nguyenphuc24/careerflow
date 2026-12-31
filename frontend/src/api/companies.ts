@@ -38,3 +38,7 @@ export function updateCompany(id: string, body: CompanyInput & { version: number
 export function archiveCompany(id: string) {
   return api<Company>(`${companyPath(id)}/archive`, { method: 'POST', signal: signal() })
 }
+
+export function restoreCompany(id: string) {
+  return api<Company>(`${companyPath(id)}/restore`, { method: 'POST', signal: signal() })
+}

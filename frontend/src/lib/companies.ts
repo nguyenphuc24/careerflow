@@ -24,6 +24,7 @@ export function readCompanyParams(params: URLSearchParams) {
   const page = /^[1-9]\d*$/.test(params.get('page') ?? '') ? Number(params.get('page')) : 1
   return {
     view,
+    archived: params.get('archived') === 'true',
     // Chế độ Phân loại luôn xếp theo lĩnh vực; `sort` trên URL được giữ cho hai chế độ kia.
     sort: view === 'category' ? 'industry' : sort,
     page: Number.isSafeInteger(page) ? page : 1,
@@ -31,9 +32,12 @@ export function readCompanyParams(params: URLSearchParams) {
   }
 }
 
-export function companyListPath({ q, sort, page }: { q: string; sort: string; page: number }) {
+type ListQuery = { q: string; sort: string; page: number; archived: boolean }
+
+export function companyListPath({ q, sort, page, archived }: ListQuery) {
   const query = new URLSearchParams({ sort, page: String(page) })
   if (q) query.set('q', q)
+  if (archived) query.set('archived', 'true')
   return `/companies?${query}`
 }
 
@@ -45,12 +49,6 @@ export function groupByIndustry(companies: Company[]) {
     groups.set(industry, [...(groups.get(industry) ?? []), company])
   }
   return [...groups]
-}
-
-/** Website do người dùng nhập: chỉ trả về khi là http hoặc https, để không tạo link `javascript:`. */
-export function websiteHref(website: string | null) {
-  const url = website && URL.canParse(website) ? new URL(website) : undefined
-  return url && ['http:', 'https:'].includes(url.protocol) ? url.href : undefined
 }
 
 /** Tên field, nhãn và độ dài tối đa theo CompanyCreate trong contract. */

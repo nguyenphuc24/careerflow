@@ -13,7 +13,7 @@ type ConfirmDialogProps = {
   /** Đổi khi nhãn "Huỷ" dễ nhầm với nút xác nhận. */
   cancelLabel?: string
   pending: boolean
-  /** Lỗi ném ra được hiện trong hộp. Thành công thì nơi gọi tự gỡ hộp. */
+  /** Lỗi ném ra được hiện trong hộp. Thành công thì hộp đóng. */
   onConfirm: () => Promise<void>
 }
 
@@ -39,6 +39,7 @@ export function ConfirmDialog({
     setError(undefined)
     try {
       await onConfirm()
+      setOpen(false)
     } catch (reason) {
       setError(errorMessage(reason))
     }

@@ -56,8 +56,9 @@ export function Sidebar({ collapsed = false, buttonIcon, buttonLabel, onButtonCl
       </div>
 
       <nav
+        // pb trong drawer: đủ chỗ cuộn mục cuối lên trên thông báo đang hiện.
         aria-label="Điều hướng chính"
-        className={`flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto ${collapsed ? 'p-2' : 'p-4'}`}
+        className={`flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto ${collapsed ? 'p-2' : 'p-4 max-lg:pb-52'}`}
       >
         {navGroups.map((group) => (
           <div key={group.label}>

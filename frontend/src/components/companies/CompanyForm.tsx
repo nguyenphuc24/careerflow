@@ -1,7 +1,16 @@
 import { useEffect, useRef, useState, type SubmitEvent } from 'react'
-import { archiveCompany, createCompany, updateCompany, type Company, type CompanyInput } from '../../api/companies'
+import {
+  archiveCompany,
+  createCompany,
+  restoreCompany,
+  updateCompany,
+  type Company,
+  type CompanyInput,
+} from '../../api/companies'
 import { ApiError, errorMessage } from '../../api/http'
+import { restoreItem } from '../../api/restore'
 import { companyFields, parseCompanyForm, type CompanyField } from '../../lib/companies'
+import type { toast } from '../../lib/toast'
 import { Button } from '../ui/Button'
 import { ConfirmDialog } from '../ui/ConfirmDialog'
 import { ConflictNotice } from '../ui/ConflictNotice'
@@ -14,7 +23,7 @@ export type FormProps = {
   pending: boolean
   /** Chạy một thao tác gửi; bỏ qua nếu thao tác trước chưa xong. */
   run: (action: () => Promise<void>) => Promise<void>
-  onDone: (message: string) => void
+  onDone: typeof toast
 }
 
 type CompanyFormProps = FormProps & {
@@ -64,7 +73,10 @@ export function CompanyForm({ company, unsaved, pending, run, onDone, onConflict
     return run(async () => {
       try {
         await archiveCompany(id)
-        onDone(`Đã lưu trữ ${name}.`)
+        onDone(`Đã lưu trữ ${name}.`, {
+          label: 'Hoàn tác',
+          onClick: () => void restoreItem(name, () => restoreCompany(id)),
+        })
       } catch (error) {
         if (!isNotFound(error)) throw error
         onDone(goneMessage)

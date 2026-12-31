@@ -10,6 +10,12 @@ export function normalizeHttpUrl(value: string) {
   return /^https?:\/\/[!-~]+$/.test(value) ? value : new URL(value).href
 }
 
+/** Địa chỉ do người dùng nhập: chỉ trả về khi là http hoặc https, để không tạo link `javascript:`. */
+export function websiteHref(url: string | null) {
+  const parsed = url && URL.canParse(url) ? new URL(url) : undefined
+  return parsed && ['http:', 'https:'].includes(parsed.protocol) ? parsed.href : undefined
+}
+
 /** Lỗi của các field dài quá giới hạn trong contract. */
 export function lengthErrors<F extends string>(
   fields: Record<F, { label: string; max: number }>,

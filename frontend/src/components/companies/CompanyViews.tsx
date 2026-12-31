@@ -1,14 +1,21 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import type { Company } from '../../api/companies'
-import { groupByIndustry, websiteHref } from '../../lib/companies'
+import { groupByIndustry } from '../../lib/companies'
+import { websiteHref } from '../../lib/form'
 import { Avatar } from '../ui/Avatar'
 import { Icon } from '../ui/Icon'
 
-type ViewProps = { companies: Company[]; onEdit: (company: Company, opener: HTMLElement) => void }
-type ItemProps = { company: Company; onEdit: ViewProps['onEdit'] }
+type Actions = {
+  onEdit: (company: Company, opener: HTMLElement) => void
+  onRestore: (company: Company, opener: HTMLElement) => void
+  /** Khoá nút khôi phục khi đang gửi hoặc danh sách đang tải lại. */
+  restoreLocked: boolean
+}
+type ViewProps = Actions & { companies: Company[] }
+type CompanyActionsProps = Actions & { company: Company; className?: string }
 
-export function CompanyGrid({ companies, onEdit }: ViewProps) {
+export function CompanyGrid({ companies, ...actions }: ViewProps) {
   return (
     <ul className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
       {companies.map((company) => (
@@ -34,14 +41,14 @@ export function CompanyGrid({ companies, onEdit }: ViewProps) {
               <span>{company.application_count} hồ sơ ứng tuyển</span>
             </p>
           </div>
-          <CompanyActions company={company} onEdit={onEdit} className="flex-wrap justify-between border-t border-border pt-3" />
+          <CompanyActions company={company} {...actions} className="flex-wrap justify-between border-t border-border pt-3" />
         </li>
       ))}
     </ul>
   )
 }
 
-export function CompanyTable({ companies, onEdit }: ViewProps) {
+export function CompanyTable({ companies, ...actions }: ViewProps) {
   return (
     <div className="overflow-x-auto rounded-lg border border-border bg-card">
       <table className="w-full min-w-[860px] text-left">
@@ -70,7 +77,7 @@ export function CompanyTable({ companies, onEdit }: ViewProps) {
                 <Counts company={company} />
               </td>
               <td className="px-3 py-3.5 whitespace-nowrap">
-                <CompanyActions company={company} onEdit={onEdit} className="justify-end" />
+                <CompanyActions company={company} {...actions} className="justify-end" />
               </td>
             </tr>
           ))}
@@ -80,7 +87,7 @@ export function CompanyTable({ companies, onEdit }: ViewProps) {
   )
 }
 
-export function CompanyGroups({ companies, onEdit }: ViewProps) {
+export function CompanyGroups({ companies, ...actions }: ViewProps) {
   return (
     <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-2">
       {groupByIndustry(companies).map(([industry, items]) => (
@@ -95,7 +102,7 @@ export function CompanyGroups({ companies, onEdit }: ViewProps) {
                     <Counts company={company} />
                   </span>
                 </div>
-                <CompanyActions company={company} onEdit={onEdit} className="flex-wrap" />
+                <CompanyActions company={company} {...actions} className="flex-wrap" />
               </li>
             ))}
           </ul>
@@ -122,7 +129,7 @@ function Counts({ company }: { company: Company }) {
   return `${company.job_count} cơ hội · ${company.application_count} hồ sơ`
 }
 
-function CompanyActions({ company, onEdit, className = '' }: ItemProps & { className?: string }) {
+function CompanyActions({ company, onEdit, onRestore, restoreLocked, className = '' }: CompanyActionsProps) {
   const search = `?company_id=${encodeURIComponent(company.id)}`
   return (
     <div className={`flex items-center gap-x-4 gap-y-2 text-xs font-medium ${className}`}>
@@ -132,14 +139,27 @@ function CompanyActions({ company, onEdit, className = '' }: ItemProps & { class
       <Link to={{ pathname: '/applications', search }} className="text-primary hover:underline">
         Xem hồ sơ liên quan
       </Link>
-      <button
-        type="button"
-        aria-label={`Chỉnh sửa ${company.name}`}
-        onClick={(event) => onEdit(company, event.currentTarget)}
-        className="text-ink-2 transition-colors hover:text-ink"
-      >
-        Chỉnh sửa
-      </button>
+      {company.archived_at ? (
+        <button
+          type="button"
+          aria-label={`Khôi phục ${company.name}`}
+          // Không dùng `disabled` để nút giữ focus khi khôi phục lỗi.
+          aria-disabled={restoreLocked || undefined}
+          onClick={(event) => !restoreLocked && onRestore(company, event.currentTarget)}
+          className="text-ink-2 transition hover:text-ink aria-disabled:cursor-not-allowed aria-disabled:opacity-50"
+        >
+          Khôi phục
+        </button>
+      ) : (
+        <button
+          type="button"
+          aria-label={`Chỉnh sửa ${company.name}`}
+          onClick={(event) => onEdit(company, event.currentTarget)}
+          className="text-ink-2 transition-colors hover:text-ink"
+        >
+          Chỉnh sửa
+        </button>
+      )}
     </div>
   )
 }

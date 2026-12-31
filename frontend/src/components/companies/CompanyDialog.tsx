@@ -14,7 +14,7 @@ type CompanyDialogProps = {
   onClose: () => void
   onReturnFocus: () => void
   /** Đóng dialog, báo `message` và làm mới danh sách. */
-  onDone: (message: string) => void
+  onDone: FormProps['onDone']
   /** Danh sách phía sau đã cũ nhưng dialog còn mở. */
   onStale: () => void
 }

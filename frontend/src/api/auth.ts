@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { toast } from '../lib/toast'
+import { dismissToast, toast } from '../lib/toast'
 import { ApiError, errorMessage, send } from './http'
 
 export type User = {
@@ -40,7 +40,9 @@ function startSession(session: Session) {
 
 function endSession(signedOut: boolean) {
   accessToken = ''
-  setState({ status: 'anonymous', signedOut })
+  // Refresh thất bại ngay sau khi tự đăng xuất không biến nó thành hết phiên.
+  const alreadySignedOut = state.status === 'anonymous' && state.signedOut
+  setState({ status: 'anonymous', signedOut: signedOut || alreadySignedOut })
 }
 
 function subscribe(listener: () => void) {
@@ -64,6 +66,18 @@ export function getSessionUser() {
 
 export function getUserId() {
   return getSessionUser()?.id
+}
+
+/**
+ * Tạo trước khi gửi request, dùng để báo kết quả sau đó. Người dùng đã tự đăng xuất hoặc đổi tài khoản
+ * thì không hiện, để không lộ dữ liệu của người trước; hết phiên thì vẫn hiện.
+ */
+export function sessionToast(): typeof toast {
+  const userId = getUserId()
+  return (message, action) => {
+    if (state.status === 'anonymous' ? state.signedOut : getUserId() !== userId) return
+    toast(message, action)
+  }
 }
 
 /** Cập nhật người dùng của phiên hiện tại; bỏ qua nếu phiên đã kết thúc hoặc đổi tài khoản. */
@@ -97,8 +111,13 @@ let loggingOut: Promise<void> | undefined
  * Gọi nhiều lần cùng lúc, kể cả từ hai nút khác nhau, chỉ gửi một request.
  */
 export function logout() {
+  dismissToast()
   loggingOut ??= authPost<void>('logout')
-    .then(() => endSession(true))
+    .then(() => {
+      endSession(true)
+      // Toast hiện trong lúc chờ cũng không được theo sang trang đăng nhập.
+      dismissToast()
+    })
     .finally(() => {
       loggingOut = undefined
     })

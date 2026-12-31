@@ -25,6 +25,7 @@ export function MobileNav() {
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-ink/40" />
         <Dialog.Content
+          data-drawer
           aria-describedby={undefined}
           onClick={(event) => {
             if ((event.target as Element).closest('a')) setOpen(false)

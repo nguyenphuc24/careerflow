@@ -47,7 +47,7 @@ export function CompanyTable({ companies, onEdit }: ViewProps) {
       <table className="w-full min-w-[860px] text-left">
         <thead className="border-b border-border text-xs text-muted">
           <tr>
-            <HeadCell className="min-w-60">Công ty</HeadCell>
+            <HeadCell className="min-w-50">Công ty</HeadCell>
             <HeadCell className="min-w-40">Lĩnh vực</HeadCell>
             <HeadCell className="min-w-40">Địa điểm</HeadCell>
             <HeadCell>Cơ hội / Hồ sơ</HeadCell>

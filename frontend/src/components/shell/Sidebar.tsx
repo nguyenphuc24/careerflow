@@ -8,10 +8,10 @@ const navGroups = [
   {
     label: 'Theo dõi',
     items: [
-      { to: '/companies', icon: 'apartment', label: 'Công ty' },
       { to: '/jobs', icon: 'work', label: 'Cơ hội việc làm' },
       { to: '/applications', icon: 'description', label: 'Hồ sơ ứng tuyển' },
       { to: '/schedule', icon: 'event_available', label: 'Quản lý lịch trình' },
+      { to: '/companies', icon: 'apartment', label: 'Công ty' },
     ],
   },
   {

@@ -1,4 +1,5 @@
-import { useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { toast } from '../lib/toast'
 import { ApiError, errorMessage, send } from './http'
 
 export type User = { id: string; full_name: string; email: string; created_at: string }
@@ -84,10 +85,18 @@ export function logout() {
   return loggingOut
 }
 
-/** Xử lý chung cho mọi nút đăng xuất: khoá nút khi đang gửi, lỗi thì báo. */
+/** Xử lý chung cho mọi nút đăng xuất: khoá nút khi đang gửi, lỗi thì báo cạnh nút, hoặc bằng toast khi nút đã bị gỡ. */
 export function useLogout() {
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string>()
+  const mounted = useRef(false)
+
+  useEffect(() => {
+    mounted.current = true
+    return () => {
+      mounted.current = false
+    }
+  }, [])
 
   async function handleLogout() {
     setPending(true)
@@ -95,7 +104,9 @@ export function useLogout() {
     try {
       await logout()
     } catch (reason) {
-      setError(`Chưa đăng xuất được. ${errorMessage(reason)}`)
+      const message = `Chưa đăng xuất được. ${errorMessage(reason)}`
+      if (!mounted.current) return toast(message)
+      setError(message)
       setPending(false)
     }
   }

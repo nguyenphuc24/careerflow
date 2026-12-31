@@ -4,6 +4,8 @@ Mới nhất ở trên cùng. Chi tiết cũ của task 01 đến 03: `git show 
 
 | Task | Ngày | Mô tả | Vòng sửa | Còn lại |
 |---|---|---|---|---|
+| 13 | 2026-12-31 | "Công ty" xuống cuối nhóm Theo dõi ở sidebar và drawer | 0 | DESIGN.md mục 4 còn ghi thứ tự cũ, chờ chủ dự án sửa |
+| 11 | 2026-12-31 | Back sau đăng xuất không còn trang trắng, bảng công ty vừa khung ở 1280px, đăng xuất lỗi luôn có thông báo | 0 | Toast lỗi cũ còn hiện ở `/login`, chuyển sang task 14 |
 | 04 | 2026-12-30 | Trang Hồ sơ & Cài đặt phần xem, đăng xuất dùng chung với sidebar, độ rộng cột bảng công ty | 0 | Ba lỗi nhỏ chuyển sang task 11; cookie thật chưa thử vì chưa có backend |
 | 03 | 2026-12-30 | Quản lý công ty: ba chế độ xem, tìm, sắp xếp, phân trang, thêm, sửa, lưu trữ, xử lý 404/409/422 | 1 | AR-03, AR-04 đang mở |
 | 02 | 2026-12-30 | Đăng nhập, đăng ký, phiên, API client, `return_to`, đăng xuất | 1 | AR-01, AR-02 đang mở; Google và cookie thật chưa thử vì chưa có backend |

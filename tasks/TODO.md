@@ -26,10 +26,10 @@ Phụ thuộc: <số task hoặc "không có">
 
 ## Lượt sau
 
-Task 05 đến 10 và 12 chờ contract; task 11 làm được ngay. Endpoint ghi ở đây là đề xuất trong `docs/api-requests.md`; khi làm thì theo `api/openapi.yaml`.
+Contract đã có đủ endpoint cho các task dưới đây (AR-01 đến AR-11).
 
 ### 05: Sửa hồ sơ cá nhân
-Trạng thái: blocked (AR-05)
+Trạng thái: todo
 Phụ thuộc: 04
 
 **Tài liệu cần đọc**
@@ -57,7 +57,7 @@ Phụ thuộc: 04
 - [ ] 1280×1024 khớp card đầu của `settings/screen.png` trừ khác biệt được phép; 390px form một cột, không cuộn ngang.
 
 ### 06: Liên kết và huỷ liên kết Google
-Trạng thái: blocked (AR-06)
+Trạng thái: todo
 Phụ thuộc: 04
 
 **Tài liệu cần đọc**
@@ -83,9 +83,40 @@ Phụ thuộc: 04
 - [ ] Access token không xuất hiện trong URL khi bắt đầu liên kết.
 - [ ] 390px không cuộn ngang; dùng được bằng bàn phím.
 
-### 07: Quản lý cơ hội việc làm
-Trạng thái: blocked (AR-07)
+### 14: Khôi phục công ty đã lưu trữ
+Trạng thái: todo
 Phụ thuộc: 03
+
+**Tài liệu cần đọc**
+- `docs/FEATURE.md` mục 4, 12
+- `docs/DESIGN.md` mục 5, 8 đến 11
+
+**Endpoint**
+- `GET /api/v1/companies?archived=true`, `POST /api/v1/companies/{company_id}/restore` (AR-11)
+
+**Phạm vi**
+- `/companies`: chuyển được giữa "Đang theo dõi" và "Đã lưu trữ", nằm trên URL (`?archived=true`); dùng được cùng tìm kiếm, sắp xếp, chế độ xem và phân trang.
+- Khi xem mục đã lưu trữ, mỗi công ty có nút "Khôi phục" thay cho "Chỉnh sửa". Khôi phục không cần xác nhận.
+- Lưu trữ xong, thông báo có nút "Hoàn tác" gọi khôi phục. `toast` nhận thêm một nút hành động để task 07 và 09 dùng lại.
+- Đăng xuất lại sau một lần lỗi: toast lỗi cũ phải mất ngay, không còn hiện ở `/login` (tester task 11 phát hiện; gợi ý: `dismissToast()` khi bắt đầu đăng xuất).
+
+**Khác biệt được phép so với prototype**
+- Prototype không có chỗ xem mục đã lưu trữ và nút "Hoàn tác".
+
+**Ngoài phạm vi**
+Xoá hẳn, khôi phục nhiều mục một lúc, khôi phục cơ hội (task 07) và hồ sơ (task 09).
+
+**Tiêu chí xong**
+- [ ] Tải lại hoặc Back giữ đúng danh sách đang xem; đổi giữa hai danh sách thì về trang 1.
+- [ ] Khôi phục xong công ty rời danh sách đã lưu trữ và có lại ở danh sách đang theo dõi, đủ ghi chú; khôi phục mục cuối của trang cuối không để lại trang trống.
+- [ ] "Hoàn tác" chạy được cả khi đã đóng dialog hoặc sang trang khác; bấm nhanh hai lần chỉ một request.
+- [ ] Khôi phục lỗi 404, 500 hoặc mất mạng: có thông báo; 404 thì tải lại danh sách.
+- [ ] Chưa có mục nào được lưu trữ thì có câu riêng, khác câu của danh sách rỗng thường.
+- [ ] "Hoàn tác" tới được bằng bàn phím và được đọc cho trình đọc màn hình; 390px không cuộn ngang.
+
+### 07: Quản lý cơ hội việc làm
+Trạng thái: todo
+Phụ thuộc: 03, 14
 
 **Tài liệu cần đọc**
 - `docs/FEATURE.md` mục 5, 11, 12
@@ -93,37 +124,41 @@ Phụ thuộc: 03
 - `docs/prototype/jobs/` (ba chế độ xem trong `code.html`)
 
 **Endpoint**
-- `GET`, `POST /api/v1/jobs`; `GET`, `PATCH /api/v1/jobs/{job_id}`; `POST /api/v1/jobs/{job_id}/archive` (AR-07)
+- `GET`, `POST /api/v1/jobs`; `GET`, `PATCH /api/v1/jobs/{job_id}`; `POST /api/v1/jobs/{job_id}/archive`; `GET /api/v1/jobs/filters` (AR-07); `POST /api/v1/jobs/{job_id}/restore` (AR-11)
 - `GET /api/v1/companies` để chọn công ty
 
 **Phạm vi**
-- `/jobs`: ba chế độ Thẻ, Danh sách, Phân loại theo trạng thái; tab trạng thái, tìm theo vị trí, lọc địa điểm và công ty, phân trang. Tất cả nằm trên URL, gồm `?company_id=` mà trang công ty đang trỏ tới (hiện tên công ty đang lọc và nút bỏ lọc).
-- Dialog thêm và sửa: vị trí, công ty (tìm và chọn từ công ty đã lưu), địa điểm, link tin, mô tả và yêu cầu, hạn nộp, trạng thái.
+- `/jobs`: ba chế độ Thẻ, Danh sách, Phân loại theo trạng thái; tab trạng thái, tìm theo vị trí, lọc địa điểm, công ty, loại công việc và nguồn, phân trang. Tất cả nằm trên URL, gồm `?company_id=` mà trang công ty đang trỏ tới (hiện tên công ty đang lọc và nút bỏ lọc).
+- Dialog thêm và sửa: vị trí, công ty (chọn công ty đã lưu hoặc gõ tên mới), địa điểm, loại công việc, mức lương, nguồn, link tin, mô tả và yêu cầu, hạn nộp, trạng thái. Địa điểm và nguồn có gợi ý từ `jobs/filters`.
+- Trạng thái "Đã ứng tuyển" do backend đặt: chỉ hiện, không cho chọn. Quá hạn nộp thì ghi rõ muốn mở lại phải đổi hạn nộp.
 - Đánh dấu không còn quan tâm hoặc hết hạn; lưu trữ có xác nhận.
+- Xem mục đã lưu trữ, "Khôi phục" và "Hoàn tác" như task 14.
 - "Xem tin gốc" chỉ là link khi URL là http hoặc https.
 - Một hàm format ngày dùng chung theo DESIGN.md mục 9; component StatusPill.
 - Dùng lại cách làm URL, tìm kiếm, dialog, 404, 409, 422 của task 03.
 
 **Khác biệt được phép so với prototype**
-- Có thêm ô tìm, lọc công ty và phân trang.
+- Có thêm ô tìm, lọc công ty, loại công việc, nguồn và phân trang.
 - Phân loại chỉ nhóm trong trang hiện tại, không ghi tổng số của nhóm.
 - "Tạo hồ sơ" trỏ tới `/applications?new=1&job_id=…`; task 08 làm trang đích.
 
 **Ngoài phạm vi**
-Tạo hồ sơ ứng tuyển, tự đọc tin từ website, tạo công ty mới ngay trong dialog.
+Tạo hồ sơ ứng tuyển, tự đọc tin từ website.
 
 **Tiêu chí xong**
 - [ ] Ba chế độ hiện đúng dữ liệu; tải lại hoặc Back giữ nguyên bộ lọc, chế độ và trang. Đổi bộ lọc thì về trang 1.
 - [ ] Từ `/companies` bấm "Xem cơ hội" thì chỉ thấy cơ hội của công ty đó, có đường bỏ lọc.
 - [ ] Đủ trạng thái đang tải, có dữ liệu, lỗi kèm thử lại, chưa có cơ hội, lọc không thấy.
 - [ ] Thêm, sửa, đổi trạng thái gửi đúng body; 404, 409, 422 xử lý như trang công ty; lưu trữ phải xác nhận.
+- [ ] Khôi phục và "Hoàn tác" chạy như task 14.
 - [ ] Ngày hiện dạng `28 Th03 2025` và không lệch ngày theo múi giờ; field null không ra "null".
 - [ ] Gõ tìm nhanh không để kết quả cũ đè kết quả mới, ở cả ô tìm và ô chọn công ty.
+- [ ] Gõ tên công ty mới rồi lưu: chỉ một request `POST /jobs`, danh sách hiện đúng công ty.
 - [ ] Link tin `javascript:` không thành link.
 - [ ] 1280×1024 khớp `jobs/screen.png` trừ khác biệt được phép; 390px lưới một cột, trang không cuộn ngang.
 
 ### 08: Danh sách và tạo hồ sơ ứng tuyển
-Trạng thái: blocked (AR-08)
+Trạng thái: todo
 Phụ thuộc: 07
 
 **Tài liệu cần đọc**
@@ -142,6 +177,8 @@ Phụ thuộc: 07
 - Nút thêm ở đầu cột mở dialog tạo hồ sơ với trạng thái của cột đó; "Tạo hồ sơ mới" dùng `preparing`.
 - `src/lib/status.ts` theo DESIGN.md mục 6, dùng chung với StatusPill.
 - Dialog tạo hồ sơ: chọn một cơ hội đã lưu, hoặc nhập mới; ngày ứng tuyển, đường dẫn, phiên bản CV, tài liệu đã dùng. `?new=1&job_id=…` mở sẵn dialog với cơ hội đó.
+- Cơ hội đã có hồ sơ (`application_count` lớn hơn 0): cảnh báo kèm link tới các hồ sơ đó (`?job_id=`), vẫn cho tạo.
+- Nhập mới gửi một request `POST /applications` kèm cơ hội và công ty.
 
 **Khác biệt được phép so với prototype**
 - Bỏ cột ô chọn: không có thao tác hàng loạt trong FEATURE.md.
@@ -163,8 +200,8 @@ Chi tiết, đổi trạng thái, lịch sử và ghi chú (task 09); kéo thả
 - [ ] 1280×1024 khớp `applications/screen.png` trừ khác biệt được phép; 390px bảng và các cột cuộn trong khung, trang không cuộn ngang.
 
 ### 09: Chi tiết hồ sơ: trạng thái, lịch sử, ghi chú
-Trạng thái: blocked (AR-09)
-Phụ thuộc: 08
+Trạng thái: todo
+Phụ thuộc: 08, 14
 
 **Tài liệu cần đọc**
 - `docs/FEATURE.md` mục 6.2, 6.3, 11, 12
@@ -172,14 +209,15 @@ Phụ thuộc: 08
 - `docs/prototype/applications/` (`screen-detail.png`)
 
 **Endpoint**
-- Chi tiết, sửa, đổi trạng thái, lịch sử, ghi chú, lưu trữ hồ sơ (AR-09)
+- Chi tiết, sửa, đổi trạng thái, lịch sử, ghi chú, lưu trữ hồ sơ (AR-09); `POST /api/v1/applications/{application_id}/restore` (AR-11)
 
 **Phạm vi**
 - Khung chi tiết là dialog ba phần như prototype: menu trái (Tổng quan, Công ty, Ghi chú, Tài liệu), nội dung, dòng thời gian. Mở từ thẻ kanban hoặc dòng trong danh sách, nằm trên URL; đóng lại thì chế độ xem, bộ lọc và vị trí giữ nguyên.
 - Sửa thông tin hồ sơ. Đổi trạng thái: chỉ cho chọn các bước backend trả về; danh sách phía sau cập nhật theo.
 - Lịch sử thay đổi trạng thái, mới nhất ở trên.
 - Nhiều ghi chú cho mỗi hồ sơ: thêm, sửa, xoá (có xác nhận).
-- Lưu trữ hồ sơ, có xác nhận.
+- Lưu trữ hồ sơ, có xác nhận; "Hoàn tác" như task 14.
+- `/applications?archived=true`: xem hồ sơ đã lưu trữ, luôn ở chế độ Danh sách. Khung chi tiết của hồ sơ đã lưu trữ chỉ xem được, có nút "Khôi phục".
 
 **Khác biệt được phép so với prototype**
 - Nhiều ghi chú thay cho một ô duy nhất, theo FEATURE.md mục 6.3.
@@ -190,14 +228,15 @@ Kéo thả (task 12), lịch phỏng vấn, công việc, tự viết luật chu
 
 **Tiêu chí xong**
 - [ ] Mở thẳng URL chi tiết chạy được; Back đóng khung và giữ bộ lọc; hồ sơ không tồn tại có thông báo và đường quay lại.
-- [ ] Chỉ hiện các trạng thái được phép; trạng thái cuối không còn bước nào thì nói rõ. Backend từ chối bước chuyển thì báo và tải lại.
+- [ ] Chỉ hiện các trạng thái được phép; `allowed_transitions` rỗng (hồ sơ đã lưu trữ) thì nói rõ. Backend từ chối bước chuyển thì báo và tải lại.
 - [ ] Đổi trạng thái xong, lịch sử và danh sách cùng cập nhật; 409 không ghi đè.
+- [ ] Khôi phục xong hồ sơ về đúng cột cũ, lịch sử và ghi chú còn đủ, không thêm mục lịch sử.
 - [ ] Ghi chú thêm, sửa, xoá đúng; đóng khung khi ghi chú chưa lưu thì hỏi lại. Nội dung hiện dạng chữ, không render HTML.
 - [ ] Focus ở trong khung, Esc đóng, focus trả về nút đã mở.
 - [ ] 1280×1024 khớp `applications/screen-detail.png` trừ khác biệt được phép; 390px không cuộn ngang.
 
 ### 12: Kéo thả thẻ hồ sơ trên bảng kanban
-Trạng thái: blocked (AR-08, AR-09)
+Trạng thái: todo
 Phụ thuộc: 09
 
 **Tài liệu cần đọc**
@@ -226,11 +265,11 @@ Tự sắp thứ tự thẻ trong một cột, kéo nhiều thẻ, kéo bằng c
 - [ ] 409 (`version_conflict`, `invalid_transition`), 404, 500 hoặc mất mạng: thẻ về cột cũ, có thông báo; 409 và 404 thì tải lại.
 - [ ] Thẻ đang gửi không kéo tiếp được.
 - [ ] Chỉ dùng bàn phím, hoặc ở 390px, vẫn đổi được trạng thái qua menu; kết quả được đọc cho trình đọc màn hình.
-- [ ] Thẻ ở trạng thái cuối không kéo được và menu nói rõ lý do.
+- [ ] Thẻ có `allowed_transitions` rỗng thì không kéo được và menu nói rõ lý do.
 - [ ] 1280×1024 khớp `applications/screen.png` trừ khác biệt được phép; 390px trang không cuộn ngang.
 
 ### 10: Trang tổng quan
-Trạng thái: blocked (AR-10)
+Trạng thái: todo
 Phụ thuộc: 09
 
 **Tài liệu cần đọc**
@@ -259,26 +298,3 @@ Biểu đồ, thống kê theo thời gian, thông báo, tìm nhanh trên header
 - [ ] Số liệu lỗi mà bảng chạy, hoặc ngược lại: phần chạy được vẫn hiện, phần lỗi có nút thử lại.
 - [ ] Hai nút tạo mở đúng dialog; link "Xem toàn bộ" về `/applications`.
 - [ ] 1280×1024 khớp `dashboard/screen.png` trừ khác biệt được phép; 390px StatCard xếp gọn, trang không cuộn ngang.
-
-### 11: Sửa lỗi nhỏ sau task 04
-Trạng thái: todo
-Phụ thuộc: 04
-
-**Tài liệu cần đọc**
-- `docs/DESIGN.md` mục 5, 8 đến 11
-
-**Endpoint**
-Không có endpoint mới.
-
-**Phạm vi**
-- `SessionGate.tsx`: sau khi đăng xuất, Back ngay lúc form đăng nhập chưa kịp hiện thì trang trắng. `<Navigate>` cũ còn mount nên không điều hướng lại. Gợi ý chưa thử: đặt `key` theo location.
-- `CompanyViews.tsx`: độ rộng tối thiểu mới của các cột làm bảng tràn khung ở 1280px khi cột "Cơ hội / Hồ sơ" dài. Gợi ý chưa thử: giảm cột Công ty từ 240px xuống khoảng 200px.
-- `useLogout`: đăng xuất lỗi sau khi người dùng đã rời trang hoặc đóng drawer thì vẫn phải báo. Dùng `toast` có sẵn.
-
-**Ngoài phạm vi**
-Đổi giao diện hay hành vi khác của đăng nhập và trang công ty.
-
-**Tiêu chí xong**
-- [ ] Từ `/companies` sang `/settings`, đăng xuất rồi gọi `history.back()` trước khi form hiện: luôn về form đăng nhập, không trắng, không lộ dữ liệu.
-- [ ] `/companies?view=list` ở 1280×1024, 20 công ty, một công ty có 120 cơ hội và 45 hồ sơ: bảng không cuộn ngang, "Chỉnh sửa" hiện đủ; "Thương mại điện tử" vẫn không ngắt giữa từ khi có tên 200 ký tự.
-- [ ] Đăng xuất lỗi 500 hoặc mất mạng sau khi rời `/settings` hoặc đóng drawer: vẫn có thông báo, giữ phiên.

@@ -25,7 +25,7 @@ export function SessionGate() {
 
 export function RequireAuth({ children }: { children: ReactNode }) {
   const session = useSession()
-  const { pathname, search, hash } = useLocation()
+  const { pathname, search, hash, key } = useLocation()
   if (session.status === 'authenticated') {
     // Đổi tài khoản thì dựng lại cây, không giữ dữ liệu và form của người trước.
     return <Fragment key={session.user.id}>{children}</Fragment>
@@ -34,5 +34,13 @@ export function RequireAuth({ children }: { children: ReactNode }) {
   // Tự đăng xuất thì không để lại trang cũ cho người dùng máy sau.
   const signedOut = session.status === 'anonymous' && session.signedOut
   const returnTo = encodeURIComponent(pathname + search + hash)
-  return <Navigate to={signedOut ? '/login' : `/login?return_to=${returnTo}`} replace />
+  return (
+    <Navigate
+      // Navigate chỉ chạy lại khi đích đổi. Back trước khi rời trang thì phải dựng lại để chuyển tiếp;
+      // kèm URL vì các mục lịch sử do link #hash tạo ra có cùng key.
+      key={`${key} ${returnTo}`}
+      to={signedOut ? '/login' : `/login?return_to=${returnTo}`}
+      replace
+    />
+  )
 }

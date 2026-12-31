@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
-  title: CareerFlow API
+  title: NextOffer API
   version: 0.1.0-draft
-  summary: Bản nháp cho auth và companies, chờ chủ dự án duyệt.
+  summary: Bản nháp cho toàn bộ MVP, chờ chủ dự án duyệt.
   description: |
     Quy ước chung:
     - JSON dùng snake_case. Thời gian là RFC 3339, UTC.
@@ -24,6 +24,9 @@ security:
 tags:
   - name: auth
   - name: companies
+  - name: jobs
+  - name: applications
+  - name: dashboard
 
 paths:
   /api/v1/auth/register:
@@ -113,19 +116,20 @@ paths:
       summary: Chuyển trình duyệt sang Google
       description: |
         Mở bằng điều hướng cả trang, không gọi bằng fetch. Backend lo PKCE, `state` và `nonce`.
+        Cookie giữ `state` phải là SameSite=Lax thì Google chuyển về mới gửi kèm.
+        Lỗi thì chuyển về `/login?error=google_failed`, không trả JSON.
       security: []
       parameters:
         - name: return_to
           in: query
-          description: Đường dẫn nội bộ quay về sau khi đăng nhập. Backend từ chối URL tuyệt đối và `//`.
-          schema: { type: string, pattern: '^/([^/\\].*)?$', default: / }
+          description: Đường dẫn nội bộ quay về sau khi đăng nhập. URL tuyệt đối hoặc `//` thì dùng `/`.
+          schema: { type: string, default: / }
       responses:
         '302':
-          description: Chuyển sang trang đăng nhập Google
+          description: Chuyển sang trang đăng nhập Google, hoặc về `/login` khi lỗi
           headers:
-            Location: { schema: { type: string, format: uri } }
-        '422': { $ref: '#/components/responses/ValidationFailed' }
-        '500': { $ref: '#/components/responses/InternalError' }
+            Location: { schema: { type: string } }
+            Set-Cookie: { schema: { type: string } }
 
   /api/v1/auth/google/callback:
     get:
@@ -135,10 +139,18 @@ paths:
       description: |
         Thành công: đặt refresh cookie rồi chuyển về `return_to`; app gọi `/auth/refresh` để lấy access token.
         Thất bại: chuyển về `/login?error=<mã>` với mã `google_cancelled`, `google_failed`
-        hoặc `account_link_required` (email đã có tài khoản mật khẩu, phải đăng nhập trước rồi mới liên kết).
+        hoặc `account_link_required` (email đã có tài khoản mật khẩu, phải đăng nhập trước rồi mới liên kết),
+        kèm `return_to` đã nhận ở `/auth/google/start` nếu khác `/`.
+
+        Khi bắt đầu từ `/me/google/link`: thành công về `/settings?google=linked`; thất bại về
+        `/settings?error=<mã>` với `google_cancelled`, `google_failed` hoặc `google_in_use`
+        (Google này thuộc tài khoản khác).
+
+        Mọi lỗi, kể cả thiếu hoặc sai `state`, đều chuyển trang, không trả JSON.
+        Không đọc được `state` thì về `/login?error=google_failed`.
       security: []
       parameters:
-        - { name: state, in: query, required: true, schema: { type: string } }
+        - { name: state, in: query, schema: { type: string } }
         - { name: code, in: query, schema: { type: string } }
         - { name: error, in: query, schema: { type: string } }
       responses:
@@ -147,7 +159,6 @@ paths:
           headers:
             Location: { schema: { type: string } }
             Set-Cookie: { schema: { type: string } }
-        '400': { $ref: '#/components/responses/BadRequest' }
 
   /api/v1/me:
     get:
@@ -162,6 +173,73 @@ paths:
               schema: { $ref: '#/components/schemas/User' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '500': { $ref: '#/components/responses/InternalError' }
+    patch:
+      tags: [auth]
+      operationId: updateMe
+      summary: Sửa hồ sơ cá nhân
+      description: Chỉ đổi field được gửi. Gửi null để xoá giá trị của field tuỳ chọn. Không đổi được email.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UserUpdate' }
+      responses:
+        '200':
+          description: Người dùng sau khi sửa, `version` đã tăng
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/User' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '409': { $ref: '#/components/responses/VersionConflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '500': { $ref: '#/components/responses/InternalError' }
+
+  /api/v1/me/google/link:
+    post:
+      tags: [auth]
+      operationId: startGoogleLink
+      summary: Bắt đầu liên kết Google cho tài khoản đang đăng nhập
+      description: Client điều hướng cả trang tới `authorize_url`. Google gọi về `/auth/google/callback`.
+      responses:
+        '200':
+          description: Địa chỉ trang đăng nhập Google; cookie giữ `state` đã được đặt
+          headers:
+            Set-Cookie: { schema: { type: string } }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [authorize_url]
+                properties:
+                  authorize_url: { type: string, format: uri }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '409':
+          description: Tài khoản đã liên kết Google (`google_already_linked`)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example:
+                error: { code: google_already_linked, message: Tài khoản đã liên kết Google., request_id: req_01 }
+        '500': { $ref: '#/components/responses/InternalError' }
+
+  /api/v1/me/google:
+    delete:
+      tags: [auth]
+      operationId: unlinkGoogle
+      summary: Huỷ liên kết Google
+      description: Chưa liên kết thì vẫn trả 204.
+      responses:
+        '204': { description: Đã huỷ liên kết }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '409':
+          description: Google là cách đăng nhập duy nhất (`last_sign_in_method`)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example:
+                error: { code: last_sign_in_method, message: Đây là cách đăng nhập duy nhất của bạn., request_id: req_01 }
+        '500': { $ref: '#/components/responses/InternalError' }
 
   /api/v1/companies:
     get:
@@ -171,7 +249,7 @@ paths:
       parameters:
         - name: q
           in: query
-          description: Tìm theo tên, không phân biệt hoa thường
+          description: Tìm theo tên, không phân biệt hoa thường và dấu
           schema: { type: string, maxLength: 200 }
         - name: industry
           in: query
@@ -183,7 +261,9 @@ paths:
           schema: { type: boolean, default: false }
         - name: sort
           in: query
-          description: Dấu trừ là giảm dần
+          description: |
+            Dấu trừ là giảm dần. `industry` null luôn ở cuối, cả hai chiều.
+            Trùng giá trị thì xếp theo `id`; riêng `industry` xếp theo `name` rồi `id`.
           schema:
             type: string
             enum: [name, -name, industry, -industry, created_at, -created_at, updated_at, -updated_at]
@@ -323,6 +403,499 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
         '500': { $ref: '#/components/responses/InternalError' }
 
+  /api/v1/companies/{company_id}/restore:
+    parameters:
+      - $ref: '#/components/parameters/CompanyId'
+    post:
+      tags: [companies]
+      operationId: restoreCompany
+      summary: Khôi phục công ty đã lưu trữ
+      description: |
+        Đưa về danh sách mặc định, giữ nguyên thông tin và ghi chú.
+        Không kéo theo bản ghi liên quan. Chưa lưu trữ thì vẫn trả 200, không đổi gì.
+      responses:
+        '200':
+          description: Công ty, `archived_at` là null
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Company' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/InternalError' }
+
+  /api/v1/jobs:
+    get:
+      tags: [jobs]
+      operationId: listJobs
+      summary: Danh sách cơ hội của người dùng
+      parameters:
+        - name: q
+          in: query
+          description: Tìm theo vị trí hoặc tên công ty, không phân biệt hoa thường và dấu
+          schema: { type: string, maxLength: 200 }
+        - { name: company_id, in: query, schema: { type: string, format: uuid } }
+        - name: location
+          in: query
+          description: Địa điểm có chứa chuỗi này, không phân biệt hoa thường và dấu
+          schema: { type: string, maxLength: 200 }
+        - { name: status, in: query, schema: { $ref: '#/components/schemas/JobStatus' } }
+        - { name: employment_type, in: query, schema: { $ref: '#/components/schemas/EmploymentType' } }
+        - name: source
+          in: query
+          description: Đúng tên nguồn, không phân biệt hoa thường
+          schema: { type: string, maxLength: 100 }
+        - $ref: '#/components/parameters/Archived'
+        - name: sort
+          in: query
+          description: Dấu trừ là giảm dần. `deadline` null luôn ở cuối; `id` là khoá phụ cuối.
+          schema:
+            type: string
+            enum: [created_at, -created_at, updated_at, -updated_at, deadline, -deadline, title, -title]
+            default: -created_at
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Một trang cơ hội
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/JobList' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '500': { $ref: '#/components/responses/InternalError' }
+    post:
+      tags: [jobs]
+      operationId: createJob
+      summary: Lưu cơ hội, có thể kèm công ty mới
+      description: Công ty mới và cơ hội được tạo trong cùng một transaction.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/JobCreate' }
+      responses:
+        '201':
+          description: Đã tạo
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Job' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '500': { $ref: '#/components/responses/InternalError' }
+
+  /api/v1/jobs/filters:
+    get:
+      tags: [jobs]
+      operationId: getJobFilters
+      summary: Địa điểm và nguồn người dùng đã nhập, để làm bộ lọc và gợi ý khi gõ
+      description: Lấy từ cơ hội chưa lưu trữ, bỏ trùng không phân biệt hoa thường, xếp theo tên.
+      responses:
+        '200':
+          description: Các giá trị đang có
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [locations, sources]
+                properties:
+                  locations: { type: array, items: { type: string } }
+                  sources: { type: array, items: { type: string } }
+                example:
+                  locations: [Hà Nội, TP. Hồ Chí Minh]
+                  sources: [LinkedIn, TopCV]
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '500': { $ref: '#/components/responses/InternalError' }
+
+  /api/v1/jobs/{job_id}:
+    parameters:
+      - $ref: '#/components/parameters/JobId'
+    get:
+      tags: [jobs]
+      operationId: getJob
+      summary: Chi tiết cơ hội
+      responses:
+        '200':
+          description: Cơ hội
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Job' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/InternalError' }
+    patch:
+      tags: [jobs]
+      operationId: updateJob
+      summary: Sửa cơ hội
+      description: Chỉ đổi field được gửi. Gửi null để xoá giá trị của field tuỳ chọn.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/JobUpdate' }
+      responses:
+        '200':
+          description: Cơ hội sau khi sửa, `version` đã tăng
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Job' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/VersionConflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '500': { $ref: '#/components/responses/InternalError' }
+
+  /api/v1/jobs/{job_id}/archive:
+    parameters:
+      - $ref: '#/components/parameters/JobId'
+    post:
+      tags: [jobs]
+      operationId: archiveJob
+      summary: Lưu trữ cơ hội
+      description: Hồ sơ liên quan giữ nguyên. Gọi lại lần nữa vẫn trả 200.
+      responses:
+        '200':
+          description: Cơ hội, `archived_at` đã có giá trị
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Job' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/InternalError' }
+
+  /api/v1/jobs/{job_id}/restore:
+    parameters:
+      - $ref: '#/components/parameters/JobId'
+    post:
+      tags: [jobs]
+      operationId: restoreJob
+      summary: Khôi phục cơ hội đã lưu trữ
+      description: |
+        Đưa về danh sách mặc định, giữ nguyên thông tin; `status` tính lại như bình thường.
+        Không kéo theo bản ghi liên quan. Chưa lưu trữ thì vẫn trả 200, không đổi gì.
+      responses:
+        '200':
+          description: Cơ hội, `archived_at` là null
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Job' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/InternalError' }
+
+  /api/v1/applications:
+    get:
+      tags: [applications]
+      operationId: listApplications
+      summary: Danh sách hồ sơ ứng tuyển
+      parameters:
+        - name: q
+          in: query
+          description: Tìm theo tên công ty hoặc vị trí, không phân biệt hoa thường và dấu
+          schema: { type: string, maxLength: 200 }
+        - { name: status, in: query, schema: { $ref: '#/components/schemas/ApplicationStatus' } }
+        - { name: company_id, in: query, schema: { type: string, format: uuid } }
+        - { name: job_id, in: query, schema: { type: string, format: uuid } }
+        - name: applied_from
+          in: query
+          description: Tính cả ngày này. Lớn hơn `applied_to` thì trả 422.
+          schema: { type: string, format: date }
+        - name: applied_to
+          in: query
+          description: Tính cả ngày này
+          schema: { type: string, format: date }
+        - $ref: '#/components/parameters/Archived'
+        - name: sort
+          in: query
+          description: Dấu trừ là giảm dần. `applied_on` null luôn ở cuối; `id` là khoá phụ cuối.
+          schema:
+            type: string
+            enum: [created_at, -created_at, applied_on, -applied_on, updated_at, -updated_at]
+            default: -created_at
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Một trang hồ sơ
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ApplicationList' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '500': { $ref: '#/components/responses/InternalError' }
+    post:
+      tags: [applications]
+      operationId: createApplication
+      summary: Tạo hồ sơ từ cơ hội đã lưu hoặc nhập mới
+      description: |
+        Công ty mới, cơ hội mới, hồ sơ và mục lịch sử đầu tiên được tạo trong cùng một transaction.
+        Một cơ hội được có nhiều hồ sơ; client cảnh báo dựa vào `application_count` của cơ hội.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ApplicationCreate' }
+      responses:
+        '201':
+          description: Đã tạo
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Application' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '500': { $ref: '#/components/responses/InternalError' }
+
+  /api/v1/applications/{application_id}:
+    parameters:
+      - $ref: '#/components/parameters/ApplicationId'
+    get:
+      tags: [applications]
+      operationId: getApplication
+      summary: Chi tiết hồ sơ
+      responses:
+        '200':
+          description: Hồ sơ
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Application' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/InternalError' }
+    patch:
+      tags: [applications]
+      operationId: updateApplication
+      summary: Sửa thông tin hồ sơ
+      description: Không đổi trạng thái ở đây. Vị trí, công ty và mức lương sửa ở cơ hội.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ApplicationUpdate' }
+      responses:
+        '200':
+          description: Hồ sơ sau khi sửa, `version` đã tăng
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Application' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/VersionConflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '500': { $ref: '#/components/responses/InternalError' }
+
+  /api/v1/applications/{application_id}/archive:
+    parameters:
+      - $ref: '#/components/parameters/ApplicationId'
+    post:
+      tags: [applications]
+      operationId: archiveApplication
+      summary: Lưu trữ hồ sơ
+      description: Lịch sử và ghi chú giữ nguyên. Gọi lại lần nữa vẫn trả 200.
+      responses:
+        '200':
+          description: Hồ sơ, `archived_at` đã có giá trị
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Application' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/InternalError' }
+
+  /api/v1/applications/{application_id}/restore:
+    parameters:
+      - $ref: '#/components/parameters/ApplicationId'
+    post:
+      tags: [applications]
+      operationId: restoreApplication
+      summary: Khôi phục hồ sơ đã lưu trữ
+      description: |
+        Đưa về danh sách mặc định, giữ nguyên trạng thái, lịch sử và ghi chú; không ghi thêm mục lịch sử.
+        Không kéo theo bản ghi liên quan. Chưa lưu trữ thì vẫn trả 200, không đổi gì.
+      responses:
+        '200':
+          description: Hồ sơ, `archived_at` là null
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Application' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/InternalError' }
+
+  /api/v1/applications/{application_id}/status:
+    parameters:
+      - $ref: '#/components/parameters/ApplicationId'
+    post:
+      tags: [applications]
+      operationId: changeApplicationStatus
+      summary: Đổi trạng thái hồ sơ
+      description: |
+        Được chuyển giữa mọi trạng thái, kể cả quay lại; hồ sơ đã lưu trữ thì không.
+        Đổi trạng thái và ghi lịch sử trong cùng một transaction.
+        Gửi đúng trạng thái hiện tại thì trả 200, không đổi gì và không ghi lịch sử.
+        Chuyển sang `applied` khi `applied_on` còn null thì đặt là hôm nay theo Asia/Ho_Chi_Minh.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [version, status]
+              properties:
+                version: { type: integer, minimum: 1 }
+                status: { $ref: '#/components/schemas/ApplicationStatus' }
+      responses:
+        '200':
+          description: Hồ sơ sau khi đổi, `version` đã tăng
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Application' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409':
+          description: Dữ liệu đã đổi (`version_conflict`) hoặc bước chuyển không được phép (`invalid_transition`)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example:
+                error: { code: invalid_transition, message: Không chuyển được sang trạng thái này., request_id: req_01 }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '500': { $ref: '#/components/responses/InternalError' }
+
+  /api/v1/applications/{application_id}/events:
+    parameters:
+      - $ref: '#/components/parameters/ApplicationId'
+    get:
+      tags: [applications]
+      operationId: listApplicationEvents
+      summary: Lịch sử trạng thái, mới nhất ở trên, không phân trang
+      responses:
+        '200':
+          description: Lịch sử trạng thái
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/ApplicationEvent' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/InternalError' }
+
+  /api/v1/applications/{application_id}/notes:
+    parameters:
+      - $ref: '#/components/parameters/ApplicationId'
+    get:
+      tags: [applications]
+      operationId: listApplicationNotes
+      summary: Ghi chú của hồ sơ, mới tạo ở trên, không phân trang
+      responses:
+        '200':
+          description: Ghi chú
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/Note' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/InternalError' }
+    post:
+      tags: [applications]
+      operationId: createApplicationNote
+      summary: Thêm ghi chú
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [body]
+              properties:
+                body: { type: string, minLength: 1, maxLength: 10000 }
+      responses:
+        '201':
+          description: Đã tạo
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Note' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '500': { $ref: '#/components/responses/InternalError' }
+
+  /api/v1/applications/{application_id}/notes/{note_id}:
+    parameters:
+      - $ref: '#/components/parameters/ApplicationId'
+      - name: note_id
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    patch:
+      tags: [applications]
+      operationId: updateApplicationNote
+      summary: Sửa ghi chú
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [version, body]
+              properties:
+                version: { type: integer, minimum: 1 }
+                body: { type: string, minLength: 1, maxLength: 10000 }
+      responses:
+        '200':
+          description: Ghi chú sau khi sửa, `version` đã tăng
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Note' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/VersionConflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '500': { $ref: '#/components/responses/InternalError' }
+    delete:
+      tags: [applications]
+      operationId: deleteApplicationNote
+      summary: Xoá hẳn ghi chú
+      responses:
+        '204': { description: Đã xoá }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/InternalError' }
+
+  /api/v1/dashboard:
+    get:
+      tags: [dashboard]
+      operationId: getDashboard
+      summary: Số liệu trang tổng quan
+      description: Không tính bản ghi đã lưu trữ.
+      responses:
+        '200':
+          description: Số liệu
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Dashboard' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '500': { $ref: '#/components/responses/InternalError' }
+
 components:
   securitySchemes:
     bearerAuth: { type: http, scheme: bearer }
@@ -342,6 +915,21 @@ components:
       in: path
       required: true
       schema: { type: string, format: uuid }
+    JobId:
+      name: job_id
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    ApplicationId:
+      name: application_id
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    Archived:
+      name: archived
+      in: query
+      description: true chỉ trả bản ghi đã lưu trữ, false chỉ trả bản ghi chưa lưu trữ
+      schema: { type: boolean, default: false }
 
   responses:
     SessionCreated:
@@ -431,7 +1019,7 @@ components:
                 type: object
                 required: [field, code, message]
                 properties:
-                  field: { type: string, description: Tên field trong request }
+                  field: { type: string, description: Tên field trong request; field lồng nhau nối bằng dấu chấm }
                   code: { type: string }
                   message: { type: string }
 
@@ -443,11 +1031,12 @@ components:
         page_size: { type: integer, minimum: 1, maximum: 100 }
         total_items: { type: integer, minimum: 0 }
         total_pages: { type: integer, minimum: 0 }
+      example: { page: 1, page_size: 20, total_items: 1, total_pages: 1 }
 
     ApplicationStatus:
       type: string
       description: |
-        Khớp docs/DESIGN.md mục 6. Chưa endpoint nào trong bản nháp này dùng tới; chốt sẵn cho applications.
+        Khớp docs/DESIGN.md mục 6.
       enum: [preparing, applied, reviewing, interview, offer, rejected, withdrawn]
 
     RegisterRequest:
@@ -485,19 +1074,34 @@ components:
           id: 0192f0c1-0000-7000-8000-0000000000aa
           full_name: Người Dùng Mẫu
           email: ban@example.com
+          phone: null
+          portfolio_url: null
+          has_password: true
+          google_email: null
+          version: 1
           created_at: '2025-03-01T02:00:00Z'
     User:
       type: object
-      required: [id, full_name, email, created_at]
+      required: [id, full_name, email, phone, portfolio_url, has_password, google_email, version, created_at]
       properties:
         id: { type: string, format: uuid }
         full_name: { type: string }
         email: { type: string, format: email }
+        phone: { type: [string, 'null'] }
+        portfolio_url: { type: [string, 'null'], format: uri }
+        has_password: { type: boolean }
+        google_email: { type: [string, 'null'], format: email, description: null khi chưa liên kết Google }
+        version: { type: integer, minimum: 1 }
         created_at: { type: string, format: date-time }
       example:
         id: 0192f0c1-0000-7000-8000-0000000000aa
         full_name: Người Dùng Mẫu
         email: ban@example.com
+        phone: null
+        portfolio_url: null
+        has_password: true
+        google_email: null
+        version: 1
         created_at: '2025-03-01T02:00:00Z'
 
     CompanyCreate:
@@ -559,3 +1163,289 @@ components:
           type: array
           items: { $ref: '#/components/schemas/Company' }
         pagination: { $ref: '#/components/schemas/Pagination' }
+
+    UserUpdate:
+      type: object
+      additionalProperties: false
+      required: [version]
+      minProperties: 2
+      properties:
+        version: { type: integer, minimum: 1, description: Giá trị `version` client đang có }
+        full_name: { type: string, minLength: 1, maxLength: 100 }
+        phone: { type: [string, 'null'], maxLength: 20 }
+        portfolio_url: { type: [string, 'null'], format: uri, pattern: '^https?://', maxLength: 2048 }
+
+    CompanyRef:
+      description: |
+        Chọn công ty đã lưu bằng `id`, hoặc gõ tên mới bằng `name`. Tên trùng công ty chưa lưu trữ
+        (không phân biệt hoa thường) thì dùng lại công ty đó, không thì tạo mới.
+        `id` không tồn tại hoặc thuộc người khác thì trả 422 ở field `company`.
+      oneOf:
+        - type: object
+          additionalProperties: false
+          required: [id]
+          properties:
+            id: { type: string, format: uuid }
+        - type: object
+          additionalProperties: false
+          required: [name]
+          properties:
+            name: { type: string, minLength: 1, maxLength: 200 }
+
+    EmploymentType:
+      type: string
+      description: Thực tập, toàn thời gian, bán thời gian, hợp đồng, khác
+      enum: [internship, full_time, part_time, contract, other]
+    JobStatus:
+      type: string
+      description: |
+        Backend tính khi đọc, xét theo thứ tự:
+        1. Có hồ sơ khác `preparing` (kể cả đã lưu trữ): `applied`.
+        2. Người dùng đã chọn `not_interested` hoặc `expired`: giữ lựa chọn đó.
+        3. `deadline` trước hôm nay theo Asia/Ho_Chi_Minh: `expired`.
+        4. Còn lại: `interested`.
+        Bộ lọc `status` dùng cùng cách tính.
+      enum: [interested, applied, expired, not_interested]
+    JobStatusChoice:
+      type: string
+      description: Trạng thái người dùng tự chọn được; `applied` do backend đặt
+      enum: [interested, expired, not_interested]
+    JobCreate:
+      type: object
+      additionalProperties: false
+      required: [title, company]
+      properties:
+        title: { type: string, minLength: 1, maxLength: 200 }
+        company: { $ref: '#/components/schemas/CompanyRef' }
+        location: { type: [string, 'null'], maxLength: 200 }
+        url: { type: [string, 'null'], format: uri, pattern: '^https?://', maxLength: 2048 }
+        description: { type: [string, 'null'], maxLength: 20000 }
+        salary: { type: [string, 'null'], maxLength: 100, description: 'Chữ tự do, ví dụ "8–12 triệu"' }
+        employment_type:
+          oneOf: [{ $ref: '#/components/schemas/EmploymentType' }, { type: 'null' }]
+        source: { type: [string, 'null'], maxLength: 100, description: 'Nơi thấy tin, chữ tự do, ví dụ "LinkedIn"' }
+        deadline: { type: [string, 'null'], format: date }
+        status: { $ref: '#/components/schemas/JobStatusChoice' }
+    JobUpdate:
+      type: object
+      additionalProperties: false
+      required: [version]
+      minProperties: 2
+      properties:
+        version: { type: integer, minimum: 1, description: Giá trị `version` client đang có }
+        title: { type: string, minLength: 1, maxLength: 200 }
+        company: { $ref: '#/components/schemas/CompanyRef' }
+        location: { type: [string, 'null'], maxLength: 200 }
+        url: { type: [string, 'null'], format: uri, pattern: '^https?://', maxLength: 2048 }
+        description: { type: [string, 'null'], maxLength: 20000 }
+        salary: { type: [string, 'null'], maxLength: 100 }
+        employment_type:
+          oneOf: [{ $ref: '#/components/schemas/EmploymentType' }, { type: 'null' }]
+        source: { type: [string, 'null'], maxLength: 100 }
+        deadline: { type: [string, 'null'], format: date }
+        status: { $ref: '#/components/schemas/JobStatusChoice' }
+    Job:
+      type: object
+      required: [id, title, company, location, url, description, salary, employment_type, source, deadline, status, application_count, archived_at, version, created_at, updated_at]
+      properties:
+        id: { type: string, format: uuid }
+        title: { type: string }
+        company:
+          type: object
+          required: [id, name]
+          properties:
+            id: { type: string, format: uuid }
+            name: { type: string }
+        location: { type: [string, 'null'] }
+        url: { type: [string, 'null'], format: uri }
+        description: { type: [string, 'null'] }
+        salary: { type: [string, 'null'] }
+        employment_type:
+          oneOf: [{ $ref: '#/components/schemas/EmploymentType' }, { type: 'null' }]
+        source: { type: [string, 'null'] }
+        deadline: { type: [string, 'null'], format: date }
+        status: { $ref: '#/components/schemas/JobStatus' }
+        application_count: { type: integer, minimum: 0, description: Số hồ sơ chưa lưu trữ của cơ hội }
+        archived_at: { type: [string, 'null'], format: date-time }
+        version: { type: integer, minimum: 1 }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+      example:
+        id: 0192f0c1-0000-7000-8000-000000000101
+        title: Product Design Intern
+        company: { id: 0192f0c1-0000-7000-8000-000000000001, name: Công ty Mẫu A }
+        location: TP. Hồ Chí Minh
+        url: https://a.example.com/jobs/1
+        description: Nắm vững Figma, có portfolio dự án web hoặc mobile.
+        salary: 8–12 triệu
+        employment_type: internship
+        source: LinkedIn
+        deadline: '2025-03-28'
+        status: interested
+        application_count: 0
+        archived_at: null
+        version: 1
+        created_at: '2025-03-10T02:00:00Z'
+        updated_at: '2025-03-12T02:00:00Z'
+    JobList:
+      type: object
+      required: [data, pagination]
+      properties:
+        data:
+          type: array
+          items: { $ref: '#/components/schemas/Job' }
+        pagination: { $ref: '#/components/schemas/Pagination' }
+
+    ApplicationCreate:
+      type: object
+      additionalProperties: false
+      required: [job]
+      properties:
+        job:
+          description: |
+            Cơ hội đã lưu (`id`) hoặc cơ hội mới. `id` không hợp lệ thì trả 422 ở field `job`;
+            lỗi trong cơ hội mới dùng đường dẫn như `job.title`, `job.company`.
+          oneOf:
+            - type: object
+              additionalProperties: false
+              required: [id]
+              properties:
+                id: { type: string, format: uuid }
+            - $ref: '#/components/schemas/JobCreate'
+        status:
+          description: Trạng thái ban đầu, chọn được cả bảy; không gửi thì là `preparing`
+          $ref: '#/components/schemas/ApplicationStatus'
+        applied_on:
+          type: [string, 'null']
+          format: date
+          description: Không gửi mà `status` là `applied` thì backend đặt là hôm nay; gửi null thì để trống
+        url: { type: [string, 'null'], format: uri, pattern: '^https?://', maxLength: 2048 }
+        cv_version: { type: [string, 'null'], maxLength: 200 }
+        documents: { type: [string, 'null'], maxLength: 2000, description: Thư ứng tuyển và tài liệu đã dùng }
+    ApplicationUpdate:
+      type: object
+      additionalProperties: false
+      required: [version]
+      minProperties: 2
+      properties:
+        version: { type: integer, minimum: 1, description: Giá trị `version` client đang có }
+        applied_on: { type: [string, 'null'], format: date }
+        url: { type: [string, 'null'], format: uri, pattern: '^https?://', maxLength: 2048 }
+        cv_version: { type: [string, 'null'], maxLength: 200 }
+        documents: { type: [string, 'null'], maxLength: 2000 }
+    Application:
+      type: object
+      required: [id, job, company, status, allowed_transitions, applied_on, url, cv_version, documents, archived_at, version, created_at, updated_at]
+      properties:
+        id: { type: string, format: uuid }
+        job:
+          type: object
+          required: [id, title, salary]
+          properties:
+            id: { type: string, format: uuid }
+            title: { type: string }
+            salary: { type: [string, 'null'] }
+        company:
+          type: object
+          description: Công ty của cơ hội
+          required: [id, name, location]
+          properties:
+            id: { type: string, format: uuid }
+            name: { type: string }
+            location: { type: [string, 'null'] }
+        status: { $ref: '#/components/schemas/ApplicationStatus' }
+        allowed_transitions:
+          type: array
+          description: Các trạng thái chuyển tới được; hiện là sáu trạng thái còn lại, rỗng khi đã lưu trữ
+          items: { $ref: '#/components/schemas/ApplicationStatus' }
+        applied_on: { type: [string, 'null'], format: date }
+        url: { type: [string, 'null'], format: uri }
+        cv_version: { type: [string, 'null'] }
+        documents: { type: [string, 'null'] }
+        archived_at: { type: [string, 'null'], format: date-time }
+        version: { type: integer, minimum: 1 }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+      example:
+        id: 0192f0c1-0000-7000-8000-000000000201
+        job: { id: 0192f0c1-0000-7000-8000-000000000101, title: Product Design Intern, salary: 8–12 triệu }
+        company: { id: 0192f0c1-0000-7000-8000-000000000001, name: Công ty Mẫu A, location: TP. Hồ Chí Minh }
+        status: applied
+        allowed_transitions: [preparing, reviewing, interview, offer, rejected, withdrawn]
+        applied_on: '2025-03-12'
+        url: null
+        cv_version: CV_Design_v2.pdf
+        documents: null
+        archived_at: null
+        version: 2
+        created_at: '2025-03-10T02:00:00Z'
+        updated_at: '2025-03-12T02:00:00Z'
+    ApplicationList:
+      type: object
+      required: [data, pagination]
+      properties:
+        data:
+          type: array
+          items: { $ref: '#/components/schemas/Application' }
+        pagination: { $ref: '#/components/schemas/Pagination' }
+    ApplicationEvent:
+      type: object
+      required: [id, from_status, to_status, created_at]
+      properties:
+        id: { type: string, format: uuid }
+        from_status:
+          description: null ở mục đầu tiên, lúc tạo hồ sơ
+          oneOf: [{ $ref: '#/components/schemas/ApplicationStatus' }, { type: 'null' }]
+        to_status: { $ref: '#/components/schemas/ApplicationStatus' }
+        created_at: { type: string, format: date-time }
+      example:
+        id: 0192f0c1-0000-7000-8000-000000000301
+        from_status: preparing
+        to_status: applied
+        created_at: '2025-03-12T02:00:00Z'
+    Note:
+      type: object
+      required: [id, body, version, created_at, updated_at]
+      properties:
+        id: { type: string, format: uuid }
+        body: { type: string, description: 'Chữ thuần, không phải HTML' }
+        version: { type: integer, minimum: 1 }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+      example:
+        id: 0192f0c1-0000-7000-8000-000000000401
+        body: Nhà tuyển dụng hẹn trả lời trong tuần sau.
+        version: 1
+        created_at: '2025-03-12T02:00:00Z'
+        updated_at: '2025-03-12T02:00:00Z'
+
+    Dashboard:
+      type: object
+      required: [tracked_jobs, tracked_jobs_this_week, applications_applied, companies_applied, applications_waiting, applications_by_status]
+      properties:
+        tracked_jobs: { type: integer, minimum: 0, description: Cơ hội `interested` hoặc `applied` }
+        tracked_jobs_this_week:
+          type: integer
+          minimum: 0
+          description: Phần của `tracked_jobs` được lưu từ thứ Hai tuần này theo Asia/Ho_Chi_Minh
+        applications_applied: { type: integer, minimum: 0, description: Hồ sơ khác `preparing` }
+        companies_applied: { type: integer, minimum: 0, description: Số công ty của `applications_applied` }
+        applications_waiting: { type: integer, minimum: 0, description: Hồ sơ `applied` hoặc `reviewing` }
+        applications_by_status:
+          type: object
+          required: [preparing, applied, reviewing, interview, offer, rejected, withdrawn]
+          properties:
+            preparing: { type: integer, minimum: 0 }
+            applied: { type: integer, minimum: 0 }
+            reviewing: { type: integer, minimum: 0 }
+            interview: { type: integer, minimum: 0 }
+            offer: { type: integer, minimum: 0 }
+            rejected: { type: integer, minimum: 0 }
+            withdrawn: { type: integer, minimum: 0 }
+      example:
+        tracked_jobs: 14
+        tracked_jobs_this_week: 3
+        applications_applied: 26
+        companies_applied: 8
+        applications_waiting: 9
+        applications_by_status: { preparing: 2, applied: 4, reviewing: 5, interview: 4, offer: 3, rejected: 8, withdrawn: 2 }

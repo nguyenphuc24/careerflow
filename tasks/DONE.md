@@ -4,6 +4,7 @@ Mới nhất ở trên cùng. Chi tiết cũ của task 01 đến 03: `git show 
 
 | Task | Ngày | Mô tả | Vòng sửa | Còn lại |
 |---|---|---|---|---|
+| 15 | 2027-01-01 | Kéo thẻ kanban như thẻ thật, đặt đúng chỗ thả, đổi thứ tự trong cột bằng kéo hoặc menu "Đưa lên", "Đưa xuống" | 1 | Vị trí mất khi tải lại trang và cột hơn 100 hồ sơ có thể mất thẻ vừa đặt, chờ AR-13; lần đổi thứ tự đầu của cột vẫn tải lại danh sách; chưa thử Firefox, Safari và backend thật |
 | 10 | 2026-12-31 | Trang tổng quan: bốn số liệu, hồ sơ gần đây, hướng dẫn bước đầu, lỗi từng phần | 0 | Chưa thử với backend thật |
 | 12 | 2026-12-31 | Kéo thả thẻ kanban để đổi trạng thái, menu "Chuyển sang" cho bàn phím và cảm ứng | 0 | Chưa thử kéo thả trên Firefox và Safari; chưa thử với backend thật |
 | 09 | 2026-12-31 | Khung chi tiết hồ sơ: sửa, đổi trạng thái, lịch sử, ghi chú, lưu trữ và khôi phục | 0 | Thông báo đang hiện thì Esc đầu tiên đóng thông báo, Esc thứ hai mới đóng khung; chưa thử với backend thật |
@@ -25,3 +26,4 @@ Mới nhất ở trên cùng. Chi tiết cũ của task 01 đến 03: `git show 
 - **04**: padding card hồ sơ 20px theo DESIGN.md mục 5, prototype vẽ khoảng 24px.
 - **05**: ô email nền xám vì chỉ đọc; không có dòng mô tả dưới tên vì contract không có field.
 - **06**: tiêu đề khối là "Liên kết tài khoản", bỏ "& Thông báo" vì hai tuỳ chọn nhắc nhở thuộc Release 2; hộp xác nhận dùng nút "Giữ liên kết".
+- **15**: thẻ đang kéo rõ nét, nghiêng nhẹ, có shadow; DESIGN.md mục 5 còn ghi mờ 50%.

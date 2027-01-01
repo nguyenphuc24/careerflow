@@ -4,7 +4,7 @@ import { createServer } from 'vite'
 
 const vite = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true, ws: false } })
 after(() => vite.close())
-const { applyMoves, lastSettled, settleMove } = await vite.ssrLoadModule('/src/lib/statusMoves.ts')
+const { applyMoves, applyOrder, lastSettled, settleMove } = await vite.ssrLoadModule('/src/lib/statusMoves.ts')
 
 const app = (id, status, day, version = 1) => {
   const time = `2025-03-${day}T02:00:00Z`
@@ -61,6 +61,16 @@ test('đã nhận: giữ tới khi cột có dữ liệu mới, chuyển tiếp 
   assert.equal(lastSettled(again), 2)
   assert.equal(show(applied, again, column('applied')), 'b1,a3 25')
   assert.equal(show(offer, again, column('offer')), 'c1,d1 2')
+})
+
+test('thứ tự tự đặt giữ nguyên khi cột tải lại, có thẻ mới hoặc mất thẻ', () => {
+  const order = (ids, placed) => applyOrder([...ids].map((id) => app(id, 'offer', '10')), placed).map(({ id }) => id).join('')
+  assert.equal(order('abc'), 'abc')
+  assert.equal(order('abc', ['c', 'a', 'b']), 'cab')
+  assert.equal(order('ab', ['c', 'b', 'a']), 'ba')
+  assert.equal(order('nabcm', ['c', 'a', 'b']), 'ncabm')
+  // "Xem thêm" sau khi đưa thẻ cuối lên đầu: các thẻ mới vẫn ở cuối.
+  assert.equal(order('abcdef', ['c', 'a', 'b']), 'cabdef')
 })
 
 test('hai hồ sơ chuyển cùng lúc không ảnh hưởng nhau', () => {

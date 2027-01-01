@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useRef } from 'react'
+import { useEffect, useEffectEvent, useRef, type DragEvent } from 'react'
 import { Link, type LinkProps } from 'react-router'
 import type { Application, ApplicationStatus } from '../../api/applications'
 import { formatDate } from '../../lib/date'
@@ -15,8 +15,12 @@ type ApplicationCardProps = {
   /** Đang gửi trạng thái mới: chưa chuyển tiếp được. */
   pending: boolean
   dragging: boolean
-  /** Bắt đầu kéo, hoặc thẻ đang kéo vừa có dữ liệu mới. */
-  onDrag: (application: Application) => void
+  onLift: (event: DragEvent<HTMLElement>) => void
+  /** Thẻ đang kéo vừa có dữ liệu mới. */
+  onDraggedUpdate: (application: Application) => void
+  /** Đổi chỗ trong cột; không có khi thẻ đã ở đầu hoặc cuối. */
+  onUp?: () => void
+  onDown?: () => void
   onMove: (status: ApplicationStatus) => void
 }
 
@@ -25,7 +29,10 @@ export function ApplicationCard({
   detailLink,
   pending,
   dragging,
-  onDrag,
+  onLift,
+  onDraggedUpdate,
+  onUp,
+  onDown,
   onMove,
 }: ApplicationCardProps) {
   const { id, job, company, applied_on, allowed_transitions } = application
@@ -33,21 +40,23 @@ export function ApplicationCard({
 
   // Tải lại giữa lúc kéo: thả thì gửi `version` mới nhất.
   const onUpdated = useEffectEvent((next: Application) => {
-    if (dragging) onDrag(next)
+    if (dragging) onDraggedUpdate(next)
   })
   useEffect(() => onUpdated(application), [application])
 
   return (
     <li
+      // Vẫn nằm trong trang để trình duyệt gửi `dragend`; bản sao đi theo con trỏ thay cho nó.
+      hidden={dragging}
       draggable={!pending && allowed_transitions.length > 0}
       aria-busy={pending}
       onDragStart={(event) => {
         event.dataTransfer.effectAllowed = 'move'
         // Firefox cần có dữ liệu mới cho kéo; kiểu riêng để thả vào ô nhập không chèn chữ.
         event.dataTransfer.setData('application/x-nextoffer', '')
-        onDrag(application)
+        onLift(event)
       }}
-      className={`relative flex flex-col gap-3 rounded-lg border border-border bg-card p-3.5 transition hover:border-muted ${dragging ? 'opacity-50' : ''}`}
+      className="relative flex flex-col gap-3 rounded-lg border border-border bg-card p-3.5 transition-colors hover:border-muted"
     >
       <div className="flex items-start justify-between gap-2">
         <h4 className="min-w-0 font-heading font-semibold wrap-anywhere">
@@ -67,6 +76,8 @@ export function ApplicationCard({
           pending={pending}
           // Qua link để đóng khung chi tiết thì focus về thẻ.
           onOpen={() => linkRef.current?.click()}
+          onUp={onUp}
+          onDown={onDown}
           onMove={onMove}
         />
       </div>

@@ -31,6 +31,22 @@ function insert(list: Application[], application: Application, sort: Application
   return list.toSpliced(index < 0 ? list.length : index, 0, application)
 }
 
+/** Xếp thẻ theo thứ tự người dùng đã đặt. Thẻ chưa có trong thứ tự đó đứng sau mọi thẻ đi trước nó trong danh sách. */
+export function applyOrder(applications: Application[], order: string[] | undefined) {
+  if (!order) return applications
+  const result = order.flatMap((id) => applications.find((item) => item.id === id) ?? [])
+  let last = -1
+  for (const application of applications) {
+    let index = result.indexOf(application)
+    if (index < 0) {
+      index = last + 1
+      result.splice(index, 0, application)
+    }
+    last = Math.max(last, index)
+  }
+  return result
+}
+
 type Column = {
   status: ApplicationStatus
   scope: string

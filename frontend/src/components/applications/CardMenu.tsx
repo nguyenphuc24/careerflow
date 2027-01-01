@@ -12,11 +12,14 @@ type CardMenuProps = {
   /** Đang gửi trạng thái mới. */
   pending: boolean
   onOpen: () => void
+  onUp?: () => void
+  onDown?: () => void
   onMove: (status: ApplicationStatus) => void
 }
 
-/** Menu của thẻ: cách đổi trạng thái không cần kéo, cho bàn phím và cảm ứng. */
-export function CardMenu({ application: { job, company, allowed_transitions }, pending, onOpen, onMove }: CardMenuProps) {
+/** Menu của thẻ: cách đổi trạng thái và thứ tự không cần kéo, cho bàn phím và cảm ứng. */
+export function CardMenu({ application, pending, onOpen, onUp, onDown, onMove }: CardMenuProps) {
+  const { job, company, allowed_transitions } = application
   // Chạy sau khi menu đã đóng hẳn: lúc còn mở, menu giữ focus nên không chuyển focus đi được.
   const chosen = useRef<() => void>(undefined)
 
@@ -46,6 +49,16 @@ export function CardMenu({ application: { job, company, allowed_transitions }, p
           <DropdownMenu.Item className={itemClass} onSelect={() => (chosen.current = onOpen)}>
             Xem chi tiết
           </DropdownMenu.Item>
+          {onUp && (
+            <DropdownMenu.Item className={itemClass} onSelect={onUp}>
+              Đưa lên
+            </DropdownMenu.Item>
+          )}
+          {onDown && (
+            <DropdownMenu.Item className={itemClass} onSelect={onDown}>
+              Đưa xuống
+            </DropdownMenu.Item>
+          )}
           <DropdownMenu.Separator className="my-1 border-t border-border" />
           <DropdownMenu.Group aria-label="Chuyển sang">
             <DropdownMenu.Label className="px-2 py-1 text-xs font-medium text-muted">Chuyển sang</DropdownMenu.Label>

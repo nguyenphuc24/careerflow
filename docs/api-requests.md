@@ -138,3 +138,12 @@ Contract đủ các quyết định dưới đây đã nằm trong `api/openapi.
 - Đề xuất: không tăng; `version` chỉ tăng khi `PATCH /api/v1/me` thành công.
 - Phần bị chặn: không. Nếu có tăng, frontend vẫn xử lý được như một 409 thường, chỉ phiền người dùng.
 - Quyết định (2026-12-31): không tăng. `version` của `User` chỉ tăng khi `PATCH /api/v1/me` thành công. Contract chưa ghi câu này.
+
+### AR-13: Lưu vị trí thẻ trong cột kanban
+- Trạng thái: mở
+- Task: 15
+- Cần gì: lưu thứ tự hồ sơ trong một trạng thái do người dùng tự đặt, và lấy danh sách theo thứ tự đó.
+- Vì sao: FEATURE.md mục 6 (kéo thẻ sang cột khác). Contract chỉ sắp xếp theo ngày, nên vị trí vừa thả mất khi tải lại trang; cột có hơn 100 hồ sơ thì thẻ cũ vừa thả còn có thể nằm ngoài phần đã tải.
+- Đề xuất: `POST …/status` nhận thêm `after_id` (uuid hoặc null là đầu cột, không gửi thì đứng đầu cột); gửi đúng trạng thái hiện tại kèm `after_id` là chỉ đổi vị trí, không ghi lịch sử. `GET /api/v1/applications` thêm `sort=position`.
+- Cần chốt: `sort=position` có là mặc định của bảng kanban không (đề xuất có); chỉ đổi vị trí thì có tăng `version` không (đề xuất không).
+- Phần bị chặn: việc giữ vị trí sau khi tải lại trang, và giữ thẻ vừa đặt trong cột hơn 100 hồ sơ.

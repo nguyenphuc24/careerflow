@@ -41,7 +41,7 @@ export function CardMenu({ application: { job, company, allowed_transitions }, p
             chosen.current()
             chosen.current = undefined
           }}
-          className="z-50 max-h-(--radix-dropdown-menu-content-available-height) min-w-52 overflow-y-auto rounded-md border border-border bg-card p-1 shadow-lg"
+          className="pop-in z-50 max-h-(--radix-dropdown-menu-content-available-height) min-w-52 overflow-y-auto rounded-md border border-border bg-card p-1 shadow-lg"
         >
           <DropdownMenu.Item className={itemClass} onSelect={() => (chosen.current = onOpen)}>
             Xem chi tiết

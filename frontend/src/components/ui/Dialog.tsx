@@ -2,9 +2,9 @@ import { Dialog as RadixDialog } from 'radix-ui'
 import type { ReactNode } from 'react'
 import { Icon } from './Icon'
 
-export const overlayClass = 'fixed inset-0 z-50 bg-ink/40'
+export const overlayClass = 'fixed inset-0 z-50 animate-in bg-ink/40 fade-in-0'
 export const dialogClass =
-  'fixed inset-0 z-50 m-auto flex h-fit max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] flex-col gap-4 overflow-y-auto rounded-lg border border-border bg-card p-5 shadow-lg outline-none'
+  'fixed inset-0 z-50 m-auto flex animate-in fade-in-0 zoom-in-95 slide-in-from-bottom-4 h-fit max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] flex-col gap-4 overflow-y-auto rounded-lg border border-border bg-card p-5 shadow-lg outline-none'
 
 type DialogProps = {
   title: string

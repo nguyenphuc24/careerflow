@@ -18,7 +18,7 @@ export function RecentTable({ applications }: { applications: Application[] }) {
             <th scope="col" className="px-5 py-3 font-medium">Trạng thái</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-border">
+        <tbody className="stagger divide-y divide-border">
           {applications.map(({ id, company, job, applied_on, cv_version, status }) => (
             <tr key={id} className="relative transition-colors hover:bg-subtle">
               <td className="min-w-50 px-5 py-3.5">

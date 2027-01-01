@@ -66,7 +66,7 @@ export function Login() {
     <main className="grid min-h-screen grid-cols-1 content-start lg:grid-cols-12 lg:content-stretch">
       <title>{`${tabs[tab].label} — NextOffer`}</title>
       <BrandPanel />
-      <section className="flex items-center justify-center p-6 lg:col-span-5 lg:p-10">
+      <section className="stagger flex items-center justify-center p-6 lg:col-span-5 lg:p-10">
         <div className="flex w-full max-w-md flex-col gap-6 rounded-lg border border-border bg-card p-5 sm:p-8">
           <div className="flex flex-col gap-1.5">
             <h2 className="font-heading text-2xl font-bold tracking-[-0.25px]">{tabs[tab].heading}</h2>
@@ -107,7 +107,7 @@ export function Login() {
 
 function BrandPanel() {
   return (
-    <section className="flex flex-col justify-between gap-6 border-b border-border bg-card p-6 lg:col-span-7 lg:gap-10 lg:border-r lg:border-b-0 lg:p-14">
+    <section className="stagger flex flex-col justify-between gap-6 border-b border-border bg-card p-6 lg:col-span-7 lg:gap-10 lg:border-r lg:border-b-0 lg:p-14">
       <p className="flex items-center gap-3 font-heading text-2xl font-bold tracking-[-0.25px]">
         <img src={logo} alt="" width={34} height={26} />
         nextoffer

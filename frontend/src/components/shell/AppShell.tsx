@@ -26,7 +26,7 @@ export function AppShell() {
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
         <Header />
-        <main id="main" tabIndex={-1} className="flex flex-1 flex-col gap-5 p-6 outline-none">
+        <main id="main" tabIndex={-1} className="stagger flex flex-1 flex-col gap-5 p-6 outline-none">
           <Outlet />
         </main>
       </div>

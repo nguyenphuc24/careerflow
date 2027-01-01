@@ -23,11 +23,11 @@ const textButtonClass =
 
 export function JobGrid({ jobs, ...actions }: ViewProps) {
   return (
-    <ul className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+    <ul className="stagger grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
       {jobs.map((job) => (
         <li
           key={job.id}
-          className="flex min-w-0 flex-col justify-between gap-4 rounded-lg border border-border bg-card p-5"
+          className="flex min-w-0 flex-col justify-between gap-4 rounded-lg border border-border bg-card p-5 transition hover:-translate-y-0.5 hover:border-muted"
         >
           <div className="flex flex-col gap-3">
             {/* Nhãn trạng thái dài thì xuống dòng, không bóp tên. */}
@@ -69,7 +69,7 @@ export function JobTable({ jobs, ...actions }: ViewProps) {
             <HeadCell className="text-right">Thao tác</HeadCell>
           </tr>
         </thead>
-        <tbody className="divide-y divide-border">
+        <tbody className="stagger divide-y divide-border">
           {jobs.map((job) => (
             <tr key={job.id} className="transition-colors hover:bg-subtle">
               <td className="px-3 py-3.5 font-heading font-semibold wrap-anywhere">{jobName(job)}</td>
@@ -96,7 +96,7 @@ export function JobTable({ jobs, ...actions }: ViewProps) {
 
 export function JobGroups({ jobs, ...actions }: ViewProps) {
   return (
-    <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-2">
+    <div className="stagger grid grid-cols-1 items-start gap-5 md:grid-cols-2">
       {groupByStatus(jobs).map(({ status, items }) => (
         <section key={status} className="flex min-w-0 flex-col gap-3 rounded-lg border border-border bg-card p-4">
           <div className="flex items-center justify-between gap-3 border-b border-border pb-2">

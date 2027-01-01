@@ -95,7 +95,7 @@ export function CompanyCombobox(props: CompanyComboboxProps) {
           onCloseAutoFocus={(event) => event.preventDefault()}
           onInteractOutside={(event) => event.preventDefault()}
           onMouseDown={(event) => event.preventDefault()}
-          className="z-50 max-h-(--radix-popover-content-available-height) w-(--radix-popover-trigger-width) overflow-y-auto rounded-md border border-border bg-card p-1 text-[13px]/[20px] shadow-lg"
+          className="pop-in z-50 max-h-(--radix-popover-content-available-height) w-(--radix-popover-trigger-width) overflow-y-auto rounded-md border border-border bg-card p-1 text-[13px]/[20px] shadow-lg"
         >
           <Suggestions
             text={text.trim()}

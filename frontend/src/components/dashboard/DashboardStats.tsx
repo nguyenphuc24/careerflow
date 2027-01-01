@@ -6,7 +6,7 @@ const percent = new Intl.NumberFormat('vi', { style: 'percent', maximumFractionD
 export function DashboardStats({ stats }: { stats: Dashboard }) {
   const { applications_applied: applied, applications_waiting: waiting } = stats
   return (
-    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="stagger grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
       <StatCard
         label="Cơ hội đang theo dõi"
         value={stats.tracked_jobs}

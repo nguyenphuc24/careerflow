@@ -11,7 +11,7 @@ type StatCardProps = {
 
 export function StatCard({ label, value, note, icon, iconColor }: StatCardProps) {
   return (
-    <div className="flex min-w-0 flex-col justify-between gap-3 rounded-lg border border-border bg-card p-5">
+    <div className="flex min-w-0 flex-col justify-between gap-3 rounded-lg border border-border bg-card p-5 transition hover:-translate-y-0.5 hover:border-muted">
       <div className="flex items-center justify-between gap-2">
         <p className="text-xs font-medium text-muted">{label}</p>
         <Icon name={icon} className={`text-[20px] ${iconColor}`} />

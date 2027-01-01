@@ -34,7 +34,7 @@ export function Button({
   return (
     <Component
       type={asChild ? undefined : 'button'}
-      className={`inline-flex items-center justify-center rounded-md font-medium transition disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 ${variants[variant]} ${sizes[size]} ${className}`}
+      className={`inline-flex items-center justify-center rounded-md font-medium transition not-disabled:not-aria-disabled:active:scale-97 disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 ${variants[variant]} ${sizes[size]} ${className}`}
       aria-disabled={locked || undefined}
       onClick={locked ? (event) => event.preventDefault() : onClick}
       {...props}

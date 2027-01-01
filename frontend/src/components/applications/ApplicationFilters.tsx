@@ -39,7 +39,7 @@ export function FilterMenu({ filters, onChange }: FilterProps) {
           align="end"
           sideOffset={4}
           collisionPadding={16}
-          className="z-50 flex max-h-(--radix-popover-content-available-height) w-80 max-w-[calc(100vw-2rem)] flex-col gap-4 overflow-y-auto rounded-lg border border-border bg-card p-4 shadow-lg outline-none"
+          className="pop-in z-50 flex max-h-(--radix-popover-content-available-height) w-80 max-w-[calc(100vw-2rem)] flex-col gap-4 overflow-y-auto rounded-lg border border-border bg-card p-4 shadow-lg outline-none"
         >
           <DateFilter
             label="Ứng tuyển từ ngày"

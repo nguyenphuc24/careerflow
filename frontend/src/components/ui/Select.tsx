@@ -38,7 +38,7 @@ export function Select({ id, label, value, options, disabled, locked, onChange }
         <RadixSelect.Content
           position="popper"
           sideOffset={4}
-          className="z-50 max-h-(--radix-select-content-available-height) max-w-(--radix-select-content-available-width) min-w-(--radix-select-trigger-width) rounded-md border border-border bg-card p-1 shadow-lg"
+          className="pop-in z-50 max-h-(--radix-select-content-available-height) max-w-(--radix-select-content-available-width) min-w-(--radix-select-trigger-width) rounded-md border border-border bg-card p-1 shadow-lg"
         >
           <RadixSelect.Viewport>
             {Object.entries(options).map(([option, text]) => (

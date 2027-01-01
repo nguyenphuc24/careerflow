@@ -64,7 +64,7 @@ export function ApplicationBoard({ filters, ...actions }: BoardActions & { filte
   const [moves, setMoves] = useState<StatusMove[]>([])
   const [drag, setDrag] = useState<Drag>()
   // shortcut: thứ tự tự đặt mất khi rời bảng hoặc tải lại trang, lưu qua API khi AR-13 có trong contract.
-  const [orders, setOrders] = useState<Record<string, string[]>>({})
+  const [orders, setOrders] = useState<Record<string, string[] | undefined>>({})
   const boardRef = useRef<HTMLDivElement>(null)
   /** Bản sao của thẻ, đi theo con trỏ. */
   const ghostRef = useRef<HTMLElement>(null)
@@ -136,7 +136,17 @@ export function ApplicationBoard({ filters, ...actions }: BoardActions & { filte
       const { order } = slot
       if (order) setOrders((current) => ({ ...current, [order.listKey]: order.ids }))
       // So với cột lúc nhấc: tab khác vừa đổi trạng thái thì thả tại chỗ không được đảo lại.
-      if (slot.status !== drag.origin.status) void moveTo(application, slot.status)
+      if (slot.status === drag.origin.status) return
+      const previous = order && orders[order.listKey]
+      void moveTo(application, slot.status, () => {
+        if (!order) return
+        setOrders((current) => {
+          const ids = current[order.listKey]
+          // Cột đã được xếp lại trong lúc chờ: giữ thứ tự mới, chỉ bỏ thẻ bị từ chối.
+          const restored = ids === order.ids ? previous : ids?.filter((id) => id !== application.id)
+          return { ...current, [order.listKey]: restored }
+        })
+      })
     }
     const target = boardRef.current?.querySelector('[data-slot]')?.getBoundingClientRect()
     if (!target) return finish()
@@ -152,7 +162,8 @@ export function ApplicationBoard({ filters, ...actions }: BoardActions & { filte
     if (slot.status !== drag.slot.status || slot.index !== drag.slot.index) setDrag({ ...drag, slot })
   }
 
-  async function moveTo(application: Application, status: ApplicationStatus) {
+  /** `onReject` chạy khi backend từ chối, để trả thứ tự của cột đích về như trước lần thả. */
+  async function moveTo(application: Application, status: ApplicationStatus, onReject?: () => void) {
     const notify = sessionToast()
     const name = `“${application.job.title}”`
     const move = { application: { ...application, status, updated_at: new Date().toISOString() }, scope }
@@ -165,6 +176,7 @@ export function ApplicationBoard({ filters, ...actions }: BoardActions & { filte
       notifyChanged([application.status, status])
     } catch (error) {
       setMoves((current) => current.filter((item) => item !== move))
+      onReject?.()
       notify(`${name}: ${statusErrorMessage(error)}`)
       if (isStale(error)) notifyChanged()
     }
@@ -190,7 +202,8 @@ export function ApplicationBoard({ filters, ...actions }: BoardActions & { filte
         event.preventDefault()
         land(true)
       }}
-      className="relative flex gap-3.5 overflow-x-auto p-4"
+      // Chặn chiều dọc: thẻ đang trượt tràn khỏi khung sẽ làm chớp thanh cuộn.
+      className="relative flex gap-3.5 overflow-x-auto overflow-y-hidden p-4"
     >
       {statuses.map((status) => (
         <BoardColumn
@@ -228,7 +241,7 @@ type BoardColumnProps = BoardActions & {
   scope: string
   moves: StatusMove[]
   /** Thứ tự thẻ người dùng đã đặt, theo đường dẫn danh sách của cột. */
-  orders: Record<string, string[]>
+  orders: Record<string, string[] | undefined>
   drag: Drag | undefined
   onLift: (application: Application, index: number, event: DragEvent<HTMLElement>) => void
   onSlot: (slot: Slot) => void
@@ -353,7 +366,8 @@ function BoardColumn(props: BoardColumnProps) {
           </div>
         ) : (
           applications.length < total &&
-          (size < maxPageSize ? (
+          // Đang tải thì chưa biết còn thiếu hồ sơ hay không: giữ nút khoá.
+          (loading || size < maxPageSize ? (
             <Button
               variant="secondary"
               locked={loading}

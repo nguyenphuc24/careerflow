@@ -26,7 +26,7 @@ export function Toaster() {
           // Bấm chuột không lấy focus: Radix không tự đóng thông báo khi focus còn ở trong khung.
           onMouseDown={(event) => event.preventDefault()}
           // Radix chặn chuột trên thông báo khi có dialog mở sau nó; nút trên đó vẫn phải bấm được.
-          className="pointer-events-auto! flex animate-in fade-in-0 slide-in-from-bottom-4 items-start justify-between gap-3 rounded-lg border border-border bg-card p-4 shadow-lg"
+          className="pointer-events-auto! flex animate-in ease-out fade-in-0 slide-in-from-bottom-4 items-start justify-between gap-3 rounded-lg border border-border bg-card p-4 shadow-lg"
         >
           <Toast.Description className="min-w-0 flex-1 wrap-anywhere">{toast.message}</Toast.Description>
           {toast.action && (

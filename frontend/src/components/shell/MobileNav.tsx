@@ -23,7 +23,7 @@ export function MobileNav() {
         <Icon name="menu" className="text-[20px]" />
       </Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-40 animate-in bg-ink/40 fade-in-0" />
+        <Dialog.Overlay className="fixed inset-0 z-40 animate-in ease-out bg-ink/40 fade-in-0" />
         <Dialog.Content
           data-drawer
           aria-describedby={undefined}

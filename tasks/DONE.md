@@ -4,6 +4,7 @@ Mới nhất ở trên cùng. Chi tiết cũ của task 01 đến 03: `git show 
 
 | Task | Ngày | Mô tả | Vòng sửa | Còn lại |
 |---|---|---|---|---|
+| 16 | 2027-01-01 | Hiệu ứng chuyển động toàn app bằng `tw-animate-css`: trang, card, dòng bảng hiện dần; dialog, menu, thông báo có hiệu ứng khi mở | 1 | Chưa có hiệu ứng khi đóng; chưa thử Firefox, Safari |
 | 15 | 2027-01-01 | Kéo thẻ kanban như thẻ thật, đặt đúng chỗ thả, đổi thứ tự trong cột bằng kéo hoặc menu "Đưa lên", "Đưa xuống" | 1 | Vị trí mất khi tải lại trang và cột hơn 100 hồ sơ có thể mất thẻ vừa đặt, chờ AR-13; lần đổi thứ tự đầu của cột vẫn tải lại danh sách; chưa thử Firefox, Safari và backend thật |
 | 10 | 2026-12-31 | Trang tổng quan: bốn số liệu, hồ sơ gần đây, hướng dẫn bước đầu, lỗi từng phần | 0 | Chưa thử với backend thật |
 | 12 | 2026-12-31 | Kéo thả thẻ kanban để đổi trạng thái, menu "Chuyển sang" cho bàn phím và cảm ứng | 0 | Chưa thử kéo thả trên Firefox và Safari; chưa thử với backend thật |
@@ -27,3 +28,4 @@ Mới nhất ở trên cùng. Chi tiết cũ của task 01 đến 03: `git show 
 - **05**: ô email nền xám vì chỉ đọc; không có dòng mô tả dưới tên vì contract không có field.
 - **06**: tiêu đề khối là "Liên kết tài khoản", bỏ "& Thông báo" vì hai tuỳ chọn nhắc nhở thuộc Release 2; hộp xác nhận dùng nút "Giữ liên kết".
 - **15**: thẻ đang kéo rõ nét, nghiêng nhẹ, có shadow; DESIGN.md mục 5 còn ghi mờ 50%.
+- **16**: nội dung hiện dần trong 300ms, card nhấc lên 2px khi hover; DESIGN.md mục 8 còn ghi 150ms.

@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/go-chi/chi/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/nguyenphuc24/nextoffer/backend/internal/config"
 )
 
@@ -23,10 +24,19 @@ func main() {
 		os.Exit(1)
 	}
 
+	// New không chờ kết nối: database chưa chạy thì API vẫn khởi động, /health/ready trả 503.
+	pool, err := pgxpool.New(context.Background(), cfg.DatabaseURL)
+	if err != nil {
+		logger.Error("create database pool", "error", err)
+		os.Exit(1)
+	}
+	defer pool.Close()
+
 	router := chi.NewRouter()
 	router.Get("/health/live", func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusOK)
 	})
+	router.Get("/health/ready", readyHandler(pool.Ping, logger))
 
 	srv := &http.Server{
 		Addr:              cfg.HTTPAddr,
@@ -60,4 +70,18 @@ func main() {
 		os.Exit(1)
 	}
 	logger.Info("server stopped")
+}
+
+func readyHandler(ping func(context.Context) error, logger *slog.Logger) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		ctx, cancel := context.WithTimeout(r.Context(), 2*time.Second)
+		defer cancel()
+
+		if err := ping(ctx); err != nil {
+			logger.Warn("database not ready", "error", err)
+			w.WriteHeader(http.StatusServiceUnavailable)
+			return
+		}
+		w.WriteHeader(http.StatusOK)
+	}
 }

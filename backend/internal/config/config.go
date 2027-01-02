@@ -6,8 +6,8 @@ import (
 )
 
 type Config struct {
-	HTTPAddr string
-	// Add other configuration fields as needed
+	HTTPAddr    string
+	DatabaseURL string
 }
 
 func Load() (Config, error) {
@@ -15,8 +15,12 @@ func Load() (Config, error) {
 	if httpAddr == "" {
 		return Config{}, fmt.Errorf("HTTP_ADDR environment variable is not set")
 	}
+	databaseURL := os.Getenv("DATABASE_URL")
+	if databaseURL == "" {
+		return Config{}, fmt.Errorf("DATABASE_URL environment variable is not set")
+	}
 	return Config{
-		HTTPAddr: httpAddr,
+		HTTPAddr:    httpAddr,
+		DatabaseURL: databaseURL,
 	}, nil
-
 }
